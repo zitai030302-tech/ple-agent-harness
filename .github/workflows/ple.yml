@@ -148,7 +148,7 @@ jobs:
             echo "Specific tasks requested; skipping ${{ matrix.batch }}."
             exit 0
           fi
-          uv run python eval/run.py ../entry --env-file local.env --tasks "$TASKS" --trials 1
+          uv run python eval/run.py ../entry --env-file local.env --tasks "$TASKS" --trials 1 || { echo "=== builder.log ==="; cat ~/.cache/plebench/*/builder.log 2>/dev/null | tail -50; exit 1; }
       - name: Upload artifacts and run output
         if: always()
         uses: actions/upload-artifact@v4
