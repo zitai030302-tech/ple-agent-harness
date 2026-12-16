@@ -1,0 +1,150 @@
+name: PLE harness CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_dev:
+        description: "Run batched dev-set evaluation (needs HF_TOKEN + MODEL_BASE_URL + MODEL_API_KEY secrets)"
+        type: boolean
+        default: false
+      tasks:
+        description: "Optional comma-separated dev task ids (empty = all 29, batched)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: kit validate (static)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: entry
+      - uses: actions/checkout@v4
+        with:
+          repository: google-research/ple
+          path: ple
+      - uses: astral-sh/setup-uv@v5
+      - name: Validate submission.yaml
+        working-directory: ple
+        run: uv run python -m kit validate ../entry
+      - name: Byte-compile harness
+        run: python3 -m py_compile entry/serve.py entry/taskbridge.py entry/ci/smoke.py
+
+  docker-smoke:
+    name: docker build + websocket smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build smoke image (evaluator-style install)
+        run: docker build -f ci/Dockerfile.smoke -t ple-harness-smoke .
+      - name: Start harness container
+        run: docker run -d --name ple-smoke -p 8765:8765 ple-harness-smoke
+      - uses: astral-sh/setup-uv@v5
+      - name: WebSocket listen check (120s budget)
+        run: uv run --with websockets python ci/smoke.py ws://127.0.0.1:8765
+      - name: Container logs
+        if: always()
+        run: docker logs ple-smoke || true
+
+  dev-preflight:
+    name: dev-eval secrets preflight
+    if: github.event_name == 'workflow_dispatch' && inputs.run_dev
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - id: check
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          MODEL_BASE_URL: ${{ secrets.MODEL_BASE_URL }}
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+        run: |
+          missing=""
+          [ -z "$HF_TOKEN" ] && missing="$missing HF_TOKEN"
+          [ -z "$MODEL_BASE_URL" ] && missing="$missing MODEL_BASE_URL"
+          [ -z "$MODEL_API_KEY" ] && missing="$missing MODEL_API_KEY"
+          if [ -n "$missing" ]; then
+            echo "::warning::Dev evaluation skipped, missing secrets:$missing"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "All dev-eval secrets present."
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  dev-eval:
+    name: dev eval (${{ matrix.batch }})
+    needs: dev-preflight
+    if: needs.dev-preflight.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - batch: batch-1
+            tasks: data-hall-mep-routing,fire-test-validation-memo,data-hall-mep-routing-offset,eor-review-corrections,foundation-strategy
+          - batch: batch-2
+            tasks: landscape-sheet-revision,data-center-site-model,engineers-estimate-check,footing-settlement-verification,solar-supplemental-review
+          - batch: batch-3
+            tasks: solar-witness-test-package,frame-extension-method,fire-solve-convergence,les-mesh-resolution,mv-conveyance-study
+          - batch: batch-4
+            tasks: data-hall-device-takeoff,division-26-specifications,heat-rejection-life-cycle-cost,cooling-water-flush-plan,wind-diaphragm-shear
+          - batch: batch-5
+            tasks: seismic-diaphragm-shear,roof-deck-design,fill-compaction-acceptance,shoring-design-verification,emergency-spillway-check
+          - batch: batch-6
+            tasks: pre-application-capacity-response,permission-to-operate-memo,backfeed-energization-reply,lv-cable-sizing
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: entry
+      - uses: actions/checkout@v4
+        with:
+          repository: google-research/ple
+          path: ple
+      - uses: astral-sh/setup-uv@v5
+      - name: Install Harbor
+        run: uv tool install harbor==0.20.0 --with websockets
+      - name: Write local.env from secrets (never committed)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          MODEL_BASE_URL: ${{ secrets.MODEL_BASE_URL }}
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+        run: |
+          umask 077
+          {
+            echo "HF_TOKEN=$HF_TOKEN"
+            echo "MODEL_PROXY_URL=$MODEL_BASE_URL"
+            echo "MODEL_PROXY_KEY=$MODEL_API_KEY"
+          } > ple/local.env
+      - name: Run dev tasks (${{ matrix.batch }})
+        working-directory: ple
+        env:
+          INPUT_TASKS: ${{ inputs.tasks }}
+          MATRIX_TASKS: ${{ matrix.tasks }}
+        run: |
+          TASKS="${INPUT_TASKS:-$MATRIX_TASKS}"
+          # When specific tasks are requested, only batch-1 runs them.
+          if [ -n "$INPUT_TASKS" ] && [ "${{ matrix.batch }}" != "batch-1" ]; then
+            echo "Specific tasks requested; skipping ${{ matrix.batch }}."
+            exit 0
+          fi
+          uv run python eval/run.py ../entry --env-file local.env --tasks "$TASKS" --trials 1
+      - name: Upload artifacts and run output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ple-dev-${{ matrix.batch }}
+          path: |
+            entry/artifacts
+            ple/runs
+          if-no-files-found: ignore
+          retention-days: 30
