@@ -1,0 +1,10 @@
+# Smoke image mirroring the evaluator build: debian:bookworm + uv, the
+# submission.yaml install command, then serve.py on $PORT.
+FROM debian:bookworm
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+COPY . /opt/harness/src
+RUN uv venv --python 3.12 /opt/harness/venv \
+ && uv pip install --python /opt/harness/venv/bin/python -r /opt/harness/src/requirements.txt
+WORKDIR /opt/harness/src
+ENV PORT=8765 MODEL_NAME=claude-opus-5-5 MODEL_BASE_URL=http://127.0.0.1:9/v1 MODEL_API_KEY=dummy
+CMD ["/opt/harness/venv/bin/python", "/opt/harness/src/serve.py"]
