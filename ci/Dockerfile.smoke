@@ -1,8 +1,10 @@
-# Smoke image mirroring the evaluator build: debian:bookworm + uv, the
+# Smoke image mirroring the evaluator build: bookworm + uv, the
 # submission.yaml install command, then serve.py on $PORT.
-FROM debian:bookworm
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+# Base image bundles uv and CPython 3.12 so the install command runs
+# without downloading an interpreter at build time.
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
 COPY . /opt/harness/src
+ENV UV_LINK_MODE=copy
 RUN uv venv --python 3.12 /opt/harness/venv \
  && uv pip install --python /opt/harness/venv/bin/python -r /opt/harness/src/requirements.txt
 WORKDIR /opt/harness/src
