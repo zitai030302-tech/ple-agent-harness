@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       run_dev:
-        description: "Run batched dev-set evaluation (needs HF_TOKEN + MODEL_API_KEY secrets)"
+        description: "Run dev-set evaluation, one job per task (needs HF_TOKEN + MODEL_API_KEY secrets)"
         type: boolean
         default: false
       tasks:
-        description: "Optional comma-separated dev task ids (empty = all 29, batched)"
+        description: "Optional comma-separated dev task ids (empty = all 29)"
         type: string
         default: ""
 
@@ -61,11 +61,14 @@ jobs:
     timeout-minutes: 5
     outputs:
       ready: ${{ steps.check.outputs.ready }}
+      tasks: ${{ steps.check.outputs.tasks }}
     steps:
       - id: check
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+          INPUT_TASKS: ${{ inputs.tasks }}
+          ALL_TASKS: "data-hall-mep-routing,fire-test-validation-memo,data-hall-mep-routing-offset,eor-review-corrections,foundation-strategy,landscape-sheet-revision,data-center-site-model,engineers-estimate-check,footing-settlement-verification,solar-supplemental-review,solar-witness-test-package,frame-extension-method,fire-solve-convergence,les-mesh-resolution,mv-conveyance-study,data-hall-device-takeoff,division-26-specifications,heat-rejection-life-cycle-cost,cooling-water-flush-plan,wind-diaphragm-shear,seismic-diaphragm-shear,roof-deck-design,fill-compaction-acceptance,shoring-design-verification,emergency-spillway-check,pre-application-capacity-response,permission-to-operate-memo,backfeed-energization-reply,lv-cable-sizing"
         run: |
           missing=""
           [ -z "$HF_TOKEN" ] && missing="$missing HF_TOKEN"
@@ -73,33 +76,34 @@ jobs:
           if [ -n "$missing" ]; then
             echo "::warning::Dev evaluation skipped, missing secrets:$missing"
             echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo 'tasks=[]' >> "$GITHUB_OUTPUT"
           else
             echo "All dev-eval secrets present."
             echo "ready=true" >> "$GITHUB_OUTPUT"
+            python3 -c '
+          import json, os
+          raw = os.environ["INPUT_TASKS"].strip() or os.environ["ALL_TASKS"]
+          tasks = [t.strip() for t in raw.split(",") if t.strip()]
+          print("tasks=" + json.dumps(tasks))
+          ' >> "$GITHUB_OUTPUT"
           fi
 
+  # One job per dev task. Calibration (foundation-strategy) took ~3.15 h
+  # for a single task, so batching several tasks into one 350-minute job
+  # would time out; --trials only parallelises trials inside one runner,
+  # which would also share its CPU/RAM. max-parallel caps concurrent model
+  # streams against the upstream router (7 agent + judge streams).
   dev-eval:
-    name: dev eval (${{ matrix.batch }})
+    name: dev eval (${{ matrix.task }})
     needs: dev-preflight
     if: needs.dev-preflight.outputs.ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
+      max-parallel: 7
       matrix:
-        include:
-          - batch: batch-1
-            tasks: data-hall-mep-routing,fire-test-validation-memo,data-hall-mep-routing-offset,eor-review-corrections,foundation-strategy
-          - batch: batch-2
-            tasks: landscape-sheet-revision,data-center-site-model,engineers-estimate-check,footing-settlement-verification,solar-supplemental-review
-          - batch: batch-3
-            tasks: solar-witness-test-package,frame-extension-method,fire-solve-convergence,les-mesh-resolution,mv-conveyance-study
-          - batch: batch-4
-            tasks: data-hall-device-takeoff,division-26-specifications,heat-rejection-life-cycle-cost,cooling-water-flush-plan,wind-diaphragm-shear
-          - batch: batch-5
-            tasks: seismic-diaphragm-shear,roof-deck-design,fill-compaction-acceptance,shoring-design-verification,emergency-spillway-check
-          - batch: batch-6
-            tasks: pre-application-capacity-response,permission-to-operate-memo,backfeed-energization-reply,lv-cable-sizing
+        task: ${{ fromJSON(needs.dev-preflight.outputs.tasks) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -111,6 +115,12 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - name: Install Harbor
         run: uv tool install harbor==0.20.0 --with websockets
+      - name: Pre-pull builder base image (with retries)
+        run: |
+          for i in 1 2 3; do
+            docker pull debian:bookworm && break
+            echo "pull attempt $i failed; retrying"; sleep 20
+          done
       - name: Start model-name rewriting proxy (Verdent upstream)
         env:
           MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
@@ -136,24 +146,21 @@ jobs:
             echo "MODEL_PROXY_URL=http://127.0.0.1:4000"
             echo "MODEL_PROXY_KEY=local-dummy"
           } > ple/local.env
-      - name: Run dev tasks (${{ matrix.batch }})
+      - name: Run dev task (${{ matrix.task }})
         working-directory: ple
-        env:
-          INPUT_TASKS: ${{ inputs.tasks }}
-          MATRIX_TASKS: ${{ matrix.tasks }}
+        run: >
+          uv run python eval/run.py ../entry --env-file local.env
+          --tasks "${{ matrix.task }}" --trials 1
+      - name: Show builder log on failure
+        if: failure()
         run: |
-          TASKS="${INPUT_TASKS:-$MATRIX_TASKS}"
-          # When specific tasks are requested, only batch-1 runs them.
-          if [ -n "$INPUT_TASKS" ] && [ "${{ matrix.batch }}" != "batch-1" ]; then
-            echo "Specific tasks requested; skipping ${{ matrix.batch }}."
-            exit 0
-          fi
-          uv run python eval/run.py ../entry --env-file local.env --tasks "$TASKS" --trials 1 || { echo "=== builder.log ==="; cat ~/.cache/plebench/*/builder.log 2>/dev/null | tail -50; exit 1; }
+          find ~/.cache/plebench -name builder.log -exec echo "== {}" \; -exec tail -60 {} \; || true
+          tail -30 proxy.log || true
       - name: Upload artifacts and run output
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ple-dev-${{ matrix.batch }}
+          name: ple-dev-${{ matrix.task }}
           path: |
             entry/artifacts
             ple/runs
