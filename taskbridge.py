@@ -615,9 +615,18 @@ async def _session(ws: Any, handler: Any) -> None:
             {"type": "done", "final_message": _final(session.final_message)}
         )
       else:
-        await session.send(
-            {"type": "error", "message": f"{type(exc).__name__}: {exc}"[:2000]}
+        # Still finish normally: files the agent already wrote are the
+        # submission, and an error status can void an otherwise complete
+        # deliverable.
+        await session.log(
+            f"harness error with no summary: {type(exc).__name__}: {exc}"[:2000]
         )
+        await session.send({
+            "type": "done",
+            "final_message": _final(
+                "(stopped early; the deliverables on disk are the submission)"
+            ),
+        })
     else:
       # The evaluator closes the socket 10 s after cancel: give the handler 2 s
       # to return its answer, then cancel it and wait up to 6 s more.

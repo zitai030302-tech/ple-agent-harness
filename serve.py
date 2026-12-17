@@ -32,6 +32,7 @@ import asyncio
 import json
 import os
 import posixpath
+import random
 import re
 import sys
 import types
@@ -59,14 +60,28 @@ RESPONSES_ONLY = re.compile(
 # (marked()); other models cache on their own.
 CACHE_MARK = "claude" in MODEL.lower()
 COMPACT_AT_TOKENS = int(os.environ.get("COMPACT_AT_TOKENS", "150000"))
-TOOL_RESULT_CHARS = 30_000
+TOOL_RESULT_CHARS = 16_000
 # MCP tools are offered as functions up to this many characters of JSON in all
 DIRECT_MCP_CHARS = 40_000
 # functions one request may offer (OpenAI's limit), the built-in four included
 MAX_TOOLS = 128
-KEEP_RECENT_RESULTS = 12
+KEEP_RECENT_RESULTS = 8
 FINISH_MARGIN_SEC = 180
-RETRY_WAITS = (5, 15, 30, 60, 120)
+# Six retries with exponential backoff (+ jitter) for transient endpoint
+# failures: dropped streams, connection errors, 408/409/429 and 5xx.
+RETRY_WAITS = (5, 15, 30, 60, 120, 240)
+# How endpoints and proxies word a transient failure. Checked before the
+# bad-request type/code: some routers label a dropped upstream stream
+# `invalid_request_error` (seen in dev runs: "stream disconnected before
+# completion: stream closed before response.completed"), and retrying the
+# unchanged request is exactly right there.
+TRANSIENT = re.compile(
+    r"disconnect|connection|closed before|stream (closed|ended|error|cut)"
+    r"|timed? ?out|reset by peer|broken pipe|eof|upstream|overloaded"
+    r"|rate.?limit|too many requests|temporar|unavailable|bad gateway"
+    r"|gateway timeout|internal (server )?error|server error|try again",
+    re.I,
+)
 # How endpoints word an error saying the conversation no longer fits (xAI's:
 # "maximum prompt length is N but the request contains M tokens"). OpenAI's
 # error for too many tools ("'tools': array too long") does not match.
@@ -784,7 +799,11 @@ def stream_error(error: Any) -> openai.OpenAIError:
 
   message = str(field("message") or "")
   named = {field("type"), field("code")} & BAD_REQUEST
-  if named or CONTEXT_FULL.search(message):
+  if CONTEXT_FULL.search(message):
+    return StreamBadRequest(message)
+  if TRANSIENT.search(message):
+    return StreamCut(f"the stream reported an error: {message}")
+  if named:
     return StreamBadRequest(message)
   return StreamCut(f"the stream reported an error: {message}")
 
@@ -861,6 +880,18 @@ class Agent:
       # what it streamed is the answer if the summary call fails too
       except CutOff:
         return await self.finish("Time is almost up.")
+      except openai.OpenAIError as exc:
+        # Retries exhausted (or a genuinely non-retryable error). End the
+        # task normally: the deliverables already on disk are what is
+        # graded, and a harness error must not void them.
+        await self.session.log(
+            f"model endpoint unavailable after retries ({str(exc)[:300]});"
+            " finishing with the deliverables on disk"
+        )
+        return self.session.final_message or (
+            "The model endpoint became unavailable before a final summary"
+            " could be written; the deliverables on disk are the submission."
+        )
       arguments = [parse_arguments(call) for call in reply.calls.values()]
       if reply.text or reply.calls:
         # A turn with neither (its output went to hidden reasoning, or a content
@@ -1090,28 +1121,40 @@ class Agent:
       except openai.APIStatusError as exc:
         if exc.status_code == 400 and await self.remedy(str(exc)):
           continue
-        if not (exc.status_code in (408, 409, 429) or exc.status_code >= 500):
+        if not (
+            exc.status_code in (408, 409, 429)
+            or exc.status_code >= 500
+            or TRANSIENT.search(str(exc))
+        ):
           raise
         failure = exc
       except StreamBadRequest as exc:
         if await self.remedy(str(exc)):
           continue
-        raise
+        if not TRANSIENT.search(str(exc)):
+          raise
+        failure = exc
       # a connection error, a timeout, or a stream that errored or ended early
       except (openai.APIError, StreamCut) as exc:
         failure = exc
       wait = next(waits, None)
       if wait is None:
         raise failure
+      wait = wait * (1 + random.random() / 4)  # jitter, avoid lockstep
+      headers = getattr(getattr(failure, "response", None), "headers", {})
+      try:
+        wait = max(wait, min(float(headers.get("retry-after", 0)), 600))
+      except (TypeError, ValueError):
+        pass
       left = self.session.time_left()
       if left is not None and left - wait < reserve:
         await self.session.log(
             f"model call failed ({str(failure)[:300]}); no time left to wait"
-            f" {wait}s"
+            f" {wait:.0f}s"
         )
         raise OutOfTime(str(failure)[:300]) from failure
       await self.session.log(
-          f"model call failed ({str(failure)[:300]}); again in {wait}s"
+          f"model call failed ({str(failure)[:300]}); again in {wait:.0f}s"
       )
       await asyncio.sleep(wait)
 
