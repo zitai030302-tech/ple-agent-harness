@@ -154,7 +154,7 @@ jobs:
             "$AGENT_TOOLSDIRECTORY" 2>/dev/null || true
           docker system prune -af || true
           df -h /
-- name: Run dev task (${{ matrix.task }})
+  - name: Run dev task (${{ matrix.task }})
         working-directory: ple
         run: >
           uv run python eval/run.py ../entry --env-file local.env
