@@ -22,8 +22,14 @@ message. Calls go to the Chat Completions API, or to the Responses API for
 OpenAI's GPT-6 models (`RESPONSES_MODELS`).
 
 Optional environment variables: `MAX_OUTPUT_TOKENS` (default `32000`),
-`COMPACT_AT_TOKENS` (default `150000`), and `REASONING_EFFORT` (default `max`
-for Claude, GLM, GPT-6 and DeepSeek-V4, `high` for other models).
+`COMPACT_AT_TOKENS` (default `150000`), `REASONING_EFFORT` (default `max`
+for Claude, GLM, GPT-6 and DeepSeek-V4, `high` for other models), and
+`AGENT_BUDGET_SEC` (default `16200`): the agent's own work budget. The
+official per-task limit is 6 h, but an agent that works right up to it
+risks being cut off mid-deliverable (and CI jobs may cap lower), so the
+harness plans to finish inside its budget: graded reminders at 50/75/90%
+of the budget, wrap-up from 75%, and a graceful finish at the budget
+instead of at the task deadline. `0` disables the cap.
 """
 
 from __future__ import annotations
@@ -35,6 +41,7 @@ import posixpath
 import random
 import re
 import sys
+import time
 import types
 from typing import Any
 
@@ -66,7 +73,84 @@ DIRECT_MCP_CHARS = 40_000
 # functions one request may offer (OpenAI's limit), the built-in four included
 MAX_TOOLS = 128
 KEEP_RECENT_RESULTS = 8
-FINISH_MARGIN_SEC = 180
+FINISH_MARGIN_SEC = 600
+# The agent's own work budget (see module docstring). 4.5 h against the
+# official 6 h per-task limit leaves room for image builds before the
+# agent starts, grading after it finishes, and lower CI job caps.
+AGENT_BUDGET_SEC = float(os.environ.get("AGENT_BUDGET_SEC", "16200"))
+# Seconds held back from the task deadline itself when the deadline, not
+# the budget, is the binding constraint.
+DEADLINE_RESERVE_SEC = 1800
+# Graded time reminders, as (fraction of work budget, message). The 75%
+# one is the soft deadline: stop exploring and finish the deliverables.
+TIME_REMINDERS = (
+    (
+        0.5,
+        "Half your time budget is used. Make sure a complete, submittable"
+        " version of every deliverable exists on disk now, then improve it"
+        " in the remaining time.",
+    ),
+    (
+        0.75,
+        "Soft deadline: three quarters of your time budget is used. Stop"
+        " exploring new approaches. Finish every deliverable, run your"
+        " final checks, and prepare to submit; only fix defects from here.",
+    ),
+    (
+        0.9,
+        "90% of your time budget is used. Final checks only: verify every"
+        " deliverable opens and is complete, then answer with your summary."
+        " Do not start anything new.",
+    ),
+)
+
+
+def work_budget(left: float | None, cap: float = AGENT_BUDGET_SEC) -> float:
+  """Seconds the agent may spend working before it must finish.
+
+  The binding constraint is whichever comes first: the agent's own budget
+  cap, or the task deadline minus a reserve for finishing and grading.
+  A cap of 0 (or negative) means no self-imposed budget.
+
+  Args:
+    left: Seconds until the task deadline, or `None` if unlimited.
+    cap: Self-imposed budget in seconds.
+
+  Returns:
+    Work budget in seconds; at least 60 so a nearly-expired task still
+    gets a chance to write its summary.
+  """
+  candidates = []
+  if cap > 0:
+    candidates.append(cap)
+  if left is not None:
+    candidates.append(left - DEADLINE_RESERVE_SEC)
+  if not candidates:
+    return float("inf")
+  return max(60.0, min(candidates))
+
+
+def reminders_due(
+    elapsed: float, budget: float, sent: set[float]
+) -> list[tuple[float, str]]:
+  """Time reminders whose threshold has passed and not yet been sent.
+
+  Args:
+    elapsed: Seconds since the agent started working.
+    budget: Work budget in seconds (see `work_budget`).
+    sent: Fractions already reminded; updated in place.
+
+  Returns:
+    `(fraction, message)` pairs to inject now, in order.
+  """
+  due = []
+  if budget == float("inf") or budget <= 0:
+    return due
+  for fraction, message in TIME_REMINDERS:
+    if fraction not in sent and elapsed >= fraction * budget:
+      sent.add(fraction)
+      due.append((fraction, message))
+  return due
 # Six retries with exponential backoff (+ jitter) for transient endpoint
 # failures: dropped streams, connection errors, 408/409/429 and 5xx.
 RETRY_WAITS = (5, 15, 30, 60, 120, 240)
@@ -156,7 +240,9 @@ improve it.
 - Produce office and binary formats (docx, xlsx, pdf, ...) with code, such as python3 and the libraries in the \
 container, so they are real files of that format.
 - Before you finish, open every deliverable again and check that it is complete and readable.
-- You have about {minutes} minutes in total; the time left is shown after the results of your tools.
+- You have a time budget of about {minutes} minutes; the budget left is shown after the results of your tools, \
+and you will be reminded at 50%, 75% and 90%. Plan to have complete deliverables well before it runs out: a \
+finished, checked result inside the budget beats a better one that is cut off.
 
 When the work is done, answer without calling a tool: a short summary of what you delivered (the path of each file) \
 and the key results. That answer is graded together with your files."""
@@ -838,6 +924,10 @@ class Agent:
     # whether calls go to the Responses API rather than Chat Completions
     self.responses = MODEL.lower().startswith(RESPONSES_MODELS)
     self.finish_margin = FINISH_MARGIN_SEC
+    # Set in run(): monotonic start, work budget, reminders already sent.
+    self.started = 0.0
+    self.budget = float("inf")
+    self.reminded: set[float] = set()
 
   async def run(self) -> str:
     """Runs the agent tool-calling loop until the task is complete.
@@ -847,6 +937,15 @@ class Agent:
     """
     mcp = await self.connect_mcp()
     left = self.session.time_left()
+    self.started = time.monotonic()
+    self.budget = work_budget(left)
+    # Pull the session deadline in to budget + finish margin so stream
+    # cutoffs and retry waits also respect the budget, not just the loop.
+    if self.budget != float("inf"):
+      budget_deadline = self.started + self.budget + FINISH_MARGIN_SEC
+      if self.session.deadline is None or budget_deadline < self.session.deadline:
+        self.session.deadline = budget_deadline
+      left = self.session.time_left()
     # time kept for the final summary: FINISH_MARGIN_SEC, or a quarter of a
     # short task's time
     self.finish_margin = (
@@ -854,13 +953,23 @@ class Agent:
         if left is None
         else min(FINISH_MARGIN_SEC, max(left, 0) / 4)
     )
+    await self.session.log(
+        f"time budget: work {self.budget / 60:.0f} min"
+        f" (cap {AGENT_BUDGET_SEC / 60:.0f} min,"
+        f" task left {left / 60:.0f} min)" if left else
+        f"time budget: work {self.budget / 60:.0f} min (no task deadline)"
+    )
     self.messages = [
         {
             "role": "system",
             "content": SYSTEM.format(
                 workdir=self.session.workdir,
                 mcp=mcp,
-                minutes=int(left / 60) if left else "unlimited",
+                minutes=(
+                    int(self.budget / 60)
+                    if self.budget != float("inf")
+                    else "unlimited"
+                ),
             ),
         },
         {"role": "user", "content": self.session.instruction},
@@ -868,9 +977,15 @@ class Agent:
     # head: the text of an answer cut off at the output limit
     nudges, head = 0, ""
     while True:
+      if time.monotonic() - self.started >= self.budget:
+        return await self.finish("Your time budget is used up.")
       left = self.session.time_left()
       if left is not None and left < self.finish_margin:
         return await self.finish("Time is almost up.")
+      for _fraction, message in reminders_due(
+          time.monotonic() - self.started, self.budget, self.reminded
+      ):
+        self.messages.append({"role": "user", "content": message})
       try:
         reply = await self.complete(head=head)
       except OutOfTime:
@@ -941,9 +1056,12 @@ class Agent:
         self.messages.append(
             {"role": "tool", "tool_call_id": call["id"], "content": result}
         )
-      left = self.session.time_left()
-      if left is not None:
-        self.messages[-1]["content"] += f"\n[{int(left // 60)} minutes left]"
+      if self.budget != float("inf"):
+        budget_left = self.budget - (time.monotonic() - self.started)
+        self.messages[-1]["content"] += (
+            f"\n[{max(0, int(budget_left // 60))} minutes of your"
+            " time budget left]"
+        )
       if self.prompt_tokens > self.compact_at():
         await self.compact()
 

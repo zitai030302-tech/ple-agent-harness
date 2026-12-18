@@ -20,3 +20,4 @@ install: >-
 serve: /opt/harness/venv/bin/python {src}/serve.py
 env:
   COMPACT_AT_TOKENS: "100000"
+  AGENT_BUDGET_SEC: "16200"
