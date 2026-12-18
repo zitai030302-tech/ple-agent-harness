@@ -146,14 +146,14 @@ jobs:
             echo "MODEL_PROXY_URL=http://127.0.0.1:4000"
             echo "MODEL_PROXY_KEY=local-dummy"
           } > ple/local.env
-    - name: Free runner disk (dataset + verifier images are large)
-      run: |
+      - name: Free runner disk (dataset + verifier images are large)
+        run: |
           df -h /
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android \
             /usr/local/share/boost /opt/hostedtoolcache/CodeQL \
             "$AGENT_TOOLSDIRECTORY" 2>/dev/null || true
-        docker system prune -af || true
-        df -h /
+          docker system prune -af || true
+          df -h /
 - name: Run dev task (${{ matrix.task }})
         working-directory: ple
         run: >
