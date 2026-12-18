@@ -150,9 +150,7 @@ jobs:
         run: |
           df -h /
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android \
-            /usr/local/share/boost /opt/hostedtoolcache/CodeQL \
-            "$AGENT_TOOLSDIRECTORY" 2>/dev/null || true
-          docker system prune -af || true
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL 2>/dev/null || true
           df -h /
       - name: Run dev task (${{ matrix.task }})
         working-directory: ple
