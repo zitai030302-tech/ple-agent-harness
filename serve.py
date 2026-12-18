@@ -94,12 +94,15 @@ TIME_REMINDERS = (
         0.75,
         "Soft deadline: three quarters of your time budget is used. Stop"
         " exploring new approaches. Finish every deliverable, run your"
-        " final checks, and prepare to submit; only fix defects from here.",
+        " final checks, and prepare to submit; only fix defects from here."
+        " List every deliverable file with ls -l at the exact path the"
+        " task requires and confirm each one exists and is non-empty.",
     ),
     (
         0.9,
-        "90% of your time budget is used. Final checks only: verify every"
-        " deliverable opens and is complete, then answer with your summary."
+        "90% of your time budget is used. Final checks only: run ls -l on"
+        " every deliverable at its required path, verify each exists, is"
+        " non-empty and opens, then answer with your summary."
         " Do not start anything new.",
     ),
 )
@@ -151,6 +154,35 @@ def reminders_due(
       sent.add(fraction)
       due.append((fraction, message))
   return due
+# Injected once when the agent first tries to finish voluntarily: some
+# graders read only files under the required output paths and never see
+# the final summary, so an unverified finish can score zero with the
+# work done but not on disk (seen in dev runs).
+DELIVERABLE_GATE = (
+    "Before finishing, verify your deliverables on disk. Run ls -l on"
+    " every file the task requires, at the exact path, name and format"
+    " it specifies, and open each one to confirm it is complete and"
+    " readable. The grader may read only those files and never see your"
+    " summary, so anything not written to the required path scores"
+    " zero. If anything is missing, empty or in the wrong place, fix it"
+    " now. Then answer with your final summary listing each delivered"
+    " path."
+)
+
+
+def should_gate(gated: bool, budget_left: float) -> bool:
+  """Whether to intercept a voluntary finish for deliverable checks.
+
+  Args:
+    gated: Whether the gate already fired this run.
+    budget_left: Seconds of work budget remaining (inf if unlimited).
+
+  Returns:
+    True once, and only with at least 10 minutes left to act on it.
+  """
+  return not gated and budget_left >= 600
+
+
 # Six retries with exponential backoff (+ jitter) for transient endpoint
 # failures: dropped streams, connection errors, 408/409/429 and 5xx.
 RETRY_WAITS = (5, 15, 30, 60, 120, 240)
@@ -235,17 +267,20 @@ How to work:
 - Read the whole task, then look at the files you were given before choosing an approach.
 - Work in small, verified steps. Compute numbers with code rather than by hand, and check units.
 - When the task says how the result is checked (a time limit, a format, a test), check it that way yourself.
-- Write each deliverable exactly where, under the name and in the format the task asks for. Write it early, then \
-improve it.
+- Only files on disk are graded. Your final summary message may not be read by the grader at all, so a \
+deliverable that exists only in your reply scores zero. Write each deliverable exactly where, under the name \
+and in the format the task asks for. Write it early, then improve it. If the task names an output path, that \
+exact path must hold the finished file; a copy elsewhere does not count.
 - Produce office and binary formats (docx, xlsx, pdf, ...) with code, such as python3 and the libraries in the \
 container, so they are real files of that format.
-- Before you finish, open every deliverable again and check that it is complete and readable.
+- Before you finish, run ls -l on every deliverable at its required path, confirm each exists and is \
+non-empty, and open every deliverable again to check that it is complete and readable.
 - You have a time budget of about {minutes} minutes; the budget left is shown after the results of your tools, \
 and you will be reminded at 50%, 75% and 90%. Plan to have complete deliverables well before it runs out: a \
 finished, checked result inside the budget beats a better one that is cut off.
 
 When the work is done, answer without calling a tool: a short summary of what you delivered (the path of each file) \
-and the key results. That answer is graded together with your files."""
+and the key results. Remember the files, not this summary, are what is graded."""
 
 MCP_DIRECT = """
 
@@ -928,6 +963,7 @@ class Agent:
     self.started = 0.0
     self.budget = float("inf")
     self.reminded: set[float] = set()
+    self.gated = False
 
   async def run(self) -> str:
     """Runs the agent tool-calling loop until the task is complete.
@@ -1031,6 +1067,13 @@ class Agent:
           })
           continue
         if visible(reply.text) or nudges >= 2:
+          budget_left = self.budget - (time.monotonic() - self.started)
+          if should_gate(self.gated, budget_left):
+            self.gated = True
+            self.messages.append(
+                {"role": "user", "content": DELIVERABLE_GATE}
+            )
+            continue
           return text or self.session.final_message
         nudges += 1  # only consecutive empty turns end the run
         self.messages.append({
