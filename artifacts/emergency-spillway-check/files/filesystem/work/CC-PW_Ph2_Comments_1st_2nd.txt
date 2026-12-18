@@ -1,0 +1,341 @@
+CLARK COUNTY PUBLIC WORKS Development Review Division 500 S. Grand Central Parkway, 3rd Floor
+Las Vegas, Nevada 89155 Tel (702) 455-6000
+
+
+September 28, 2022
+
+Max Braddock, PM Sundial Engineering & Survey 4720 South Rainbow Boulevard, Suite 210 Las Vegas, NV
+89103
+
+Re: Plan Check Comments — First Review Project: Desert Sage Ranch — Phase 2 Improvement Plans and
+Phases 1–2 Final Map Job / File: TM-22-500041 (parent); IP-22-100156 (Phase 2 Improvement Plans);
+FM-22-100158 (Phases 1–2 Final Map) Submittal received: August 15, 2022 Applicant / Engineer of Record:
+Sundial Engineering & Survey (NV COA #C-3874) Owner / Developer: Callaway Land Partners
+
+Mr. Braddock:
+
+Development Review has completed the first-round plan check of the referenced Phase 2 Improvement Plans
+and the accompanying Phases 1–2 Final Map. Comments follow in two sections:
+
+    • General Comments are binding and must be addressed prior to plan approval. Return a response column
+    against each item at resubmittal.
+    • Advisory Comments identify items that will benefit the plan but are not, by themselves, cause for holding
+    approval. Confirm intent at resubmittal.
+
+Comments are grouped by discipline and numbered within discipline (e.g., G-1, U-1, M-1, F-1, L-1). All sheet
+references are to the submittal received August 15, 2022. Where a comment lists more than one sheet, the
+response shall address each occurrence.
+
+
+
+                                          GENERAL COMMENTS
+
+
+Grading and Drainage (G)
+
+G-1. Sheets C-2 through C-4: Provide a project-wide contour interval statement in the general notes and confirm
+that spot elevations shown at the north property boundary tie to Phase 3 concept grades within ±0.10 ft.
+Boundary conditions at the future Phase 3 line shall be shown as "future match — see Phase 3 improvement
+plans" and dimensioned from the recorded lot line.
+
+G-2. Sheet C-2, Detention Basin DB-2: The basin outlet structure detail (Detail 4/C-8) does not match the sizing
+indicated in the drainage study. Reconcile the orifice diameter and weir crest elevation between the plan sheet,
+the detail, and Table 3 of the master drainage study prepared for the tentative map. Provide corrected detail with
+revision cloud.
+
+G-3. Sheets C-3 and C-4: Show the 100-year water surface elevation and freeboard at each detention basin on
+plan. Freeboard shall be a minimum of 1.0 ft above the design HGL and shall be dimensioned.
+
+G-4. Sheet C-3: Add cross-lot drainage arrows on Lots 22–31 where finish-floor differentials exceed 2.5 ft.
+Provide swale sections at typical locations and reference the swale detail on Sheet C-8.
+G-5. Sheet C-4: Storm drain pipe SD-14 is shown crossing the proposed sanitary sewer main between MH-8
+and MH-9. Verify the vertical separation and provide a crossing detail with clearances called out. Note in the
+profile view that the sewer is the lower utility and shall be encased where separation is less than 18 inches.
+
+G-6. Sheet C-5: Pavement section for the private drives does not match the geotechnical report
+recommendation of 3.0" AC over 6.0" ATB over 12" Type II. Confirm the pavement callout and add a reference
+to the geotechnical report of record.
+
+G-7. Sheet C-8, Detail 2 (curb and gutter): Reference the current Clark County Uniform Standard Drawing
+number and confirm dimensions. The 6" vertical curb detail as shown does not match Standard Drawing No.
+200.1.
+
+G-8. Provide a signed and sealed drainage certification statement on the cover sheet in the standard form ("I
+hereby certify that the drainage design conforms to the approved master drainage study for Desert Sage
+Ranch…"). The engineer's seal shall be signed at plan approval, not on the review copy.
+
+
+
+Utilities (U)
+
+U-1. Sheet C-6, water plan: Fire hydrant spacing along "A" Street exceeds 500 ft between HYD-04 and HYD-05.
+Add an intermediate hydrant or demonstrate compliance with the local water purveyor spacing table. Coordinate
+with LVVWD prior to resubmittal.
+
+U-2. Sheet C-6: Show the connection to the existing 12" transmission main on Windmill Lane with a call-out for
+the wet tap, valve, and thrust restraint. Provide the wet tap detail (LVVWD Standard) on Sheet C-9.
+
+U-3. Sheet C-7, sanitary sewer plan: Sanitary sewer profile between MH-12 and MH-13 shows a slope of 0.38%.
+Minimum design slope for an 8" main is 0.40%. Revise to meet CCWRD Design and Construction Standards. If
+the profile constraint is a boundary condition to future Phase 3, note this at MH-13 as a "stub for future Phase 3
+extension" and coordinate the invert with the Phase 3 concept.
+
+U-4. Sheet C-7: The manhole schedule (Schedule 2, Sheet C-9) is missing rim and invert elevations for MH-9
+and MH-14. Provide.
+
+U-5. Dry utility joint trench: The composite dry utility plan referenced on the cover sheet was not included in the
+submittal package. Provide the joint-trench composite plan showing NV Energy, Southwest Gas, telephone, and
+cable, with clearances to wet utilities. Confirm that the 20-foot dry utility easement shown along the north (future
+Phase 3) boundary matches the easement dimensioned on the final map.
+
+
+
+Mapping (M)
+
+M-1. Final map Sheet 1, Owner's Certificate and Dedication: The dedication language does not include the
+standard easement dedication for "public utility, drainage, sewer and access easements as shown on this map."
+Revise the certificate wording to the Clark County template on file with the County Surveyor.
+
+M-2. Final map Sheet 1, Notary acknowledgment: The Nevada notary acknowledgment shall be the
+"all-purpose" form with a stated county of acknowledgment. The submitted form omits the county line. Correct.
+
+M-3. Final map Sheet 2: The Basis of Bearings statement is set as N 00°00'00" E along the west line of Section
+27. Provide the record of survey or filed map reference from which the basis is taken, in the standard form.
+M-4. Final map Sheet 3: A 20-foot dry utility easement is called out along the north boundary of the Phase 3
+remainder but is not dimensioned from the section line. Add the perpendicular offset and confirm the width at
+each break point.
+
+M-5. Final map Sheet 3, lot dimensions: Lot 47 closes with an unbalanced traverse of 0.06 ft. Adjust the
+least-squares closure or the boundary bearing and resubmit the closure sheet.
+
+M-6. Final map Sheet 4: Provide the recorder's note per N.R.S. 278.5695 in the standard form. Confirm the filing
+block leaves room for book and page reference to be entered at recordation.
+
+
+
+Fire Access (F)
+
+F-1. Sheet C-2: The turnaround at the west end of "C" Street is shown as a hammerhead with a 60-ft throat.
+Confirm dimensions against the current Clark County Fire Department (CCFD) Fire Code Amendments and
+provide the CCFD-standard turnaround detail on Sheet C-9. Aerial apparatus access from the hammerhead to
+Lots 51–56 shall be shown by clear line-of-approach.
+
+F-2. Sheet C-2 and Sheet C-4: The plan shows a temporary construction stub extending north from the
+terminus of "B" Street across the future Phase 3 parcel to Windmill Lane, labeled "Temporary Secondary
+Access — Phase 2 Only." The improvement is graded, base-coursed and provided with a 26-ft aggregate driving
+surface and turnouts. Development Review notes that (i) the stub crosses ground that is not part of the Phase 2
+final map area, and (ii) the plan sheet does not indicate the mechanism by which the access is legally
+established (temporary construction easement, license, or dedicated access) or the date/event on which it
+expires. A formal Clark County Fire Department review and written determination is required regarding
+the temporary vs. permanent designation of this access, the acceptable duration of the temporary condition,
+and the trigger for its removal or conversion to a permanent facility. Refer to CCFD for a stand-alone letter.
+Coordinate resubmittal timing with CCFD so that the fire access determination is on record before final map
+recordation.
+
+F-3. Sheet C-6, fire hydrant locations: Two hydrants (HYD-02 and HYD-07) fall outside the 400-ft hose-lay
+coverage envelope for Lots 8 and 33 respectively. Relocate, or add hydrants, to bring all lots within the required
+coverage. Show the hose-lay envelope on the water plan for review.
+
+
+
+Landscape (L)
+
+L-1. Sheet L-1: The street tree schedule for "A" Street and Windmill Lane frontage shows a mixed palette of
+desert-adapted species (Prosopis chilensis, Acacia stenophylla, Chilopsis linearis). Provide caliper size and root
+barrier detail. Root barriers shall be provided where trees are within 5 ft of sidewalks or curbs. Reference the
+standard root barrier detail on Sheet L-3.
+
+L-2. Sheet L-2, common-area park plan: Provide plant quantities in a summary schedule and confirm that the
+shade tree count over the designated play area meets the Title 30 canopy target. Add the standard general note
+that the HOA is responsible for common-area landscape maintenance in perpetuity.
+
+
+
+                                         ADVISORY COMMENTS
+
+A-1. The cover sheet vicinity map is at a scale that makes the section/township/range hard to read. Consider a
+larger inset for clarity.
+A-2. Recommend adding a general note referencing the approved master drainage study by title, date, and
+preparer on the cover sheet, in addition to the certification called for in G-8.
+
+A-3. For readability, the sanitary sewer profile (Sheet C-7) would benefit from a break at MH-11 rather than the
+current single continuous scale run. Optional.
+
+A-4. Consider labelling the future Phase 3 boundary on Sheet C-2 with an explanatory note ("Phase 3 not part of
+this submittal — see future improvement plans") to avoid confusion during construction inspection.
+
+A-5. The joint trench composite (see U-5) may be submitted as a separate exhibit rather than an additional plan
+sheet if that is preferred by the dry utility coordinator.
+
+
+Resubmit the plan set and final map with a response column indicating action taken against each numbered
+general comment, together with any revised sheets clouded and triangled. Advisory comments do not require a
+written response but any changes taken in response to them shall be clouded.
+
+Direct questions on this letter to the undersigned.
+
+Sincerely,
+
+Dale Yeoman, PE Civil Plans Examiner Clark County Public Works — Development Review Direct: (702)
+555-4110 dale.yeoman@clarkcountynv.gov
+
+cc: File — TM-22-500041 / IP-22-100156 / FM-22-100158 Clark County Fire Department (Attn: Plan Review) —
+re Comment F-2 Clark County Surveyor — re Mapping comments
+
+
+
+CLARK COUNTY PUBLIC WORKS Development Review Division 500 S. Grand Central Parkway, 3rd Floor
+Las Vegas, Nevada 89155 Tel (702) 455-6000
+
+
+December 14, 2022
+
+Max Braddock, PM Sundial Engineering & Survey 4720 South Rainbow Boulevard, Suite 210 Las Vegas, NV
+89103
+
+Re: Plan Check Comments — Second Review Project: Desert Sage Ranch — Phase 2 Improvement Plans
+and Phases 1–2 Final Map Job / File: TM-22-500041 (parent); IP-22-100156 (Phase 2 Improvement Plans);
+FM-22-100158 (Phases 1–2 Final Map) Resubmittal received: November 7, 2022 Applicant / Engineer of
+Record: Sundial Engineering & Survey (NV COA #C-3874) Owner / Developer: Callaway Land Partners
+
+Mr. Braddock:
+
+Development Review has completed the second-round plan check of the referenced resubmittal. The applicant's
+response column, dated November 7, 2022, has been reviewed against the marked-up sheets. Comment
+dispositions from the September 28, 2022 first-round letter are summarised below in the same General
+Comments / Advisory Comments structure. Only open items and new items require a written response at the
+next round.
+
+Legend:
+    • Resolved — response and revised sheet accepted, no further action required.
+    • Open — item is not resolved; refer to the specific note.
+    • Refer to CCFD — item is deferred to the Clark County Fire Department for a stand-alone written
+    determination.
+
+
+
+                                          GENERAL COMMENTS
+
+
+Grading and Drainage (G) — First-round items G-1 through G-8
+
+G-1. Resolved. Boundary condition note added at the north property line. Phase 3 match line labelling accepted.
+
+G-2. Resolved. Detention Basin DB-2 outlet detail and drainage study table reconciled; revised Detail 4/C-8
+accepted.
+
+G-3. Resolved. WSEL and freeboard annotated on Sheets C-3 and C-4.
+
+G-4. Resolved. Cross-lot drainage arrows and swale sections added.
+
+G-5. Resolved. Storm/sewer crossing detail added; separation and encasement note accepted.
+
+G-6. Resolved. Pavement section revised to 3.0" AC / 6.0" ATB / 12" Type II per geotech report, referenced on
+Sheet C-5.
+
+G-7. Resolved. Curb and gutter detail replaced with reference to current Standard Drawing No. 216.
+
+G-8. Resolved. Drainage certification block added to cover sheet in the standard form. Engineer's seal shall be
+signed at plan approval.
+
+
+
+Utilities (U) — First-round items U-1 through U-5
+
+U-1. Resolved. Intermediate fire hydrant added between HYD-04 and HYD-05; LVVWD coordination memo
+included in the resubmittal.
+
+U-2. Resolved. Wet tap detail added on Sheet C-9 with LVVWD standard reference.
+
+U-3. Resolved. Sanitary sewer profile revised to 0.42% between MH-12 and MH-13. MH-13 labelled "stub for
+future Phase 3 extension" with coordinated invert.
+
+U-4. Resolved. Manhole schedule complete with rim and invert elevations for MH-9 and MH-14.
+
+U-5. Resolved. Joint-trench composite provided as separate exhibit; 20-ft dry utility easement dimensions on
+plan and final map now match.
+
+
+
+Mapping (M) — First-round items M-1 through M-6
+M-1. Resolved. Owner's Certificate and Dedication language updated to the Clark County template.
+
+M-2. Resolved. Notary acknowledgment corrected to the Nevada all-purpose form with county line.
+
+M-3. Resolved. Basis of Bearings reference to Record of Survey provided.
+
+M-4. Resolved. Dry utility easement dimensioned and offset from section line on Sheet 3.
+
+M-5. Resolved. Lot 47 traverse closed; revised closure sheet accepted.
+
+M-6. Resolved. Recorder's note added per N.R.S. 278.5695; filing block sized for recordation entry.
+
+
+
+Fire Access (F) — First-round items F-1 through F-3
+
+F-1. Resolved. Hammerhead turnaround dimensions confirmed against the CCFD detail; aerial line-of-approach
+shown on Sheet C-2.
+
+F-2. Refer to CCFD — temporary access approval pending; permanent Phase 3 buildout condition to be
+addressed at Phase 3 submittal. The applicant's response documents that the temporary construction stub
+across the future Phase 3 parcel is intended to serve as secondary fire access during Phase 2 build-out only,
+that a temporary access easement is being processed by the owner across the Phase 3 remainder, and that the
+stub will be removed or converted to a permanent street segment when Phase 3 is developed. Development
+Review accepts the design representation subject to a stand-alone written determination from the Clark County
+Fire Department covering (a) approval of the temporary access configuration for the duration of Phase 2
+construction and initial occupancy, (b) the mechanism and duration of the temporary condition, and (c) the
+permanent fire-access condition that will be required at Phase 3 buildout. This determination shall be issued by
+CCFD prior to Phase 2 improvement acceptance and shall be carried into the Phase 3 improvement plan
+submittal as a documented boundary condition. Open pending CCFD letter.
+
+F-3. Resolved. Fire hydrant relocations bring Lots 8 and 33 within the required hose-lay coverage; envelope
+shown on Sheet C-6.
+
+
+
+Landscape (L) — First-round items L-1 and L-2
+
+L-1. Resolved. Caliper sizes and root barrier details added on Sheet L-3.
+
+L-2. Resolved. Plant quantities summary and HOA maintenance note added on Sheet L-2.
+
+
+
+                                         ADVISORY COMMENTS
+
+A-1. Cover sheet vicinity map enlarged; accepted.
+
+A-2. Master drainage study reference added to cover sheet; accepted.
+
+A-3. Sewer profile break at MH-11 applied; accepted.
+
+A-4. "Phase 3 not part of this submittal" note added; accepted.
+A-5. Joint trench composite provided as separate exhibit; accepted.
+
+A-6 (new, this round). As Phase 2 approaches plan approval, coordinate the Phase 2 improvement acceptance
+schedule with the Phase 1–2 Final Map recordation sequence. Development Review recommends the applicant
+confirm surety amounts with the County prior to submitting the performance bond so that the bond form and face
+amount can be entered on the improvement agreement without a subsequent rider.
+
+A-7 (new, this round). For construction inspection purposes, provide a set of "construction reference" prints of
+the temporary access facility identified in F-2 to the Development Review inspector once CCFD has issued its
+determination. This is a courtesy request; not a condition of plan approval.
+
+
+Open items are limited to F-2, which is deferred to CCFD as noted. Subject to receipt of the CCFD written
+determination on F-2, Development Review anticipates the next resubmittal will be closed out and the plans
+forwarded for approval signature. The Phases 1–2 Final Map is ready to be routed for utility and agency
+signatures in parallel with resolution of F-2, provided that the temporary access shown on the improvement
+plans is not a mapped feature on the final map.
+
+Direct questions on this letter to the undersigned.
+
+Sincerely,
+
+Dale Yeoman, PE Civil Plans Examiner Clark County Public Works — Development Review Direct: (702)
+555-4110 dale.yeoman@clarkcountynv.gov
+
+cc: File — TM-22-500041 / IP-22-100156 / FM-22-100158 Clark County Fire Department (Attn: Plan Review) —
+re Comment F-2 (open) Clark County Surveyor — re Final Map routing
+

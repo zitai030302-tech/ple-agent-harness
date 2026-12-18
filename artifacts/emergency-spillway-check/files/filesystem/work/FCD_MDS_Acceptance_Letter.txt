@@ -1,0 +1,111 @@
+              CLARK COUNTY REGIONAL FLOOD CONTROL DISTRICT
+                    600 S. Grand Central Parkway, Suite 300 • Las Vegas, Nevada 89106
+                                         Telephone: (702) 685-0000
+
+
+
+ February 28, 2022
+
+ Mr. Max Braddock, Project Manager
+ Sundial Engineering & Survey
+ 4720 South Rainbow Boulevard, Suite 210
+ Las Vegas, NV 89103
+
+  Re:     Desert Sage Ranch Master Drainage Study — Acceptance
+               CCRFCD Master Drainage Study Log
+               Project: Desert Sage Ranch, 140 acres, Phases 1, 2 and 3
+               Applicant: Callaway Land Partners
+               Location: Portion of Section 27, T. 22 S., R. 60 E., M.D.M.
+               Enterprise, unincorporated Clark County, Nevada
+
+ Dear Mr. Braddock:
+
+ The Clark County Regional Flood Control District (CCRFCD) has completed its review of the Master
+ Drainage Study for the Desert Sage Ranch subdivision, prepared by Sundial Engineering & Survey
+ (Revision 1, dated February 2022, issued in response to first-round District review comments). Receipt of
+ the revised submittal, together with the accompanying appendices (rainfall depth-duration data, sub-basin
+ delineation maps, runoff computation tabulations, storage-indication routing output, and phasing exhibit),
+ is hereby acknowledged.
+
+ Acceptance. On the basis of that review, the District accepts the Master Drainage Study as the basis of
+ drainage design for the phased development of the 140-acre Desert Sage Ranch subdivision. The accepted
+ document is the Master Drainage Study, Desert Sage Ranch, Revision 1 dated February 2022, prepared
+ and sealed by Jonathan R. Kessler, PE (Nevada PE No. 14203), Principal-in-Charge, Sundial Engineering
+ & Survey. A CCRFCD acceptance stamp will be affixed to the cover sheet of the record set upon
+ transmittal of the final signed original to the District.
+
+ Upon this acceptance, the study serves as the master planning document governing all subsequent
+ improvement plan submittals for the Desert Sage Ranch subdivision — including the Phase 1, Phase 2 and
+ Phase 3 grading, drainage, storm drain and detention plan sets and their supporting hydrologic and
+ hydraulic worksheets. Phase-level submittals will be reviewed for consistency with the tributary
+ breakdown, detention allocations by phase, and shared outfall allowance established in the study.
+
+ Detention Allocations by Phase. The District confirms the detention volume allocations set forth in
+ Table 4-1 of the study, allocated among the three phases in proportion to phase acreage and assumed
+ impervious cover at build-out:
+
+        Phase          Tributary Area (ac)        Impervious (%)        Allocated Detention Volume
+
+    Phase 1                    45.0                      39                     4.2 acre-feet
+
+    Phase 2                    55.0                      41                     5.8 acre-feet
+
+    Phase 3                    40.0                      42                     6.4 acre-feet
+
+
+Desert Sage Ranch MDS — Acceptance • February 28, 2022                                                Page 1
+           CLARK COUNTY REGIONAL FLOOD CONTROL DISTRICT
+                    600 S. Grand Central Parkway, Suite 300 • Las Vegas, Nevada 89106
+                                         Telephone: (702) 685-0000
+
+
+
+    Total Site                140.0                      —                        16.4 acre-feet
+
+ Each phase's allocated volume is to be provided within the shared onsite detention facility as that phase is
+ constructed, in accordance with the phasing exhibit (Appendix E of the study).
+
+ Shared Outfall Allowance. The District confirms the allowance for the full 140 acres at the shared outfall
+ to the downstream regional facility at the southwest corner of the site, subject to the maximum permitted
+ 100-year peak discharge cap of Q100 ≤ 78 cfs at the shared outfall, as set forth in Section 5 of the study.
+ Because the cap applies to the shared outfall for the full 140-acre site and not to any single phase,
+ phase-level improvement plan sets shall not compute or reserve a phase-specific outfall discharge; each
+ phase's contribution is to be routed to the shared detention system, and the shared outfall discharge remains
+ subject to the 78 cfs cap at build-out.
+ Amendments. Changes to the accepted detention allocations, outfall allowance, or the tributary area
+ assumptions require a formal amendment to the study and district re-review prior to construction plan
+ approval. This includes, without limitation, any proposed revision of phase tributary area, impervious
+ cover assumption, hydrologic methodology, storage-indication input, phase boundary, detention basin
+ location, or shared outfall discharge cap. Phase-level improvement plans that propose to depart from the
+ accepted allocations or allowance shall be preceded by an accepted amendment; no phase-level plan set
+ will be approved by CCRFCD on the basis of a departure that has not been separately submitted to and
+ accepted by the District.
+
+ The District appreciates Sundial Engineering & Survey's responsiveness to the first-round comments and
+ the quality of the resubmittal. Please transmit one (1) signed and sealed original and one (1) electronic
+ copy of the final Revision 1 report to this office for the record; the acceptance stamp will be affixed and a
+ stamped copy returned for the project file.
+
+ Questions regarding this acceptance, the accepted allocations or allowance, or the amendment procedure
+ may be directed to the undersigned at (702) 685-0000, extension 214, or by e-mail at tanders@ccrfcd.org.
+
+ Sincerely,
+
+ CLARK COUNTY REGIONAL FLOOD CONTROL DISTRICT
+
+
+
+
+ Timothy L. Anders, PE
+ Senior Engineer, Development Review
+ Nevada Professional Engineer No. 15884
+
+ cc: Callaway Land Partners — Garrett Nokes, VP Land Development
+    Clark County Public Works, Development Review — Plan Check File
+    CCRFCD Master Drainage Study Log — Desert Sage Ranch (140 acres)
+    Project File 2201-03
+
+
+
+Desert Sage Ranch MDS — Acceptance • February 28, 2022                                                   Page 2
+

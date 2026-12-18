@@ -1,0 +1,56 @@
+FILE: /filesystem/Studies/Bramwick_Commons_Screening_Memo_v1.docx
+--- PARAGRAPHS ---
+P1: Alleniom Utilities — DER Program Office
+P3: 4200 Veldmere Boulevard, Halston, Alleron 01HA  ·  (612) 555-0100  ·  alleniom.com
+P6: SUPPLEMENTAL REVIEW SCREEN DETERMINATION
+P8: To:      Meera Vellanki, Manager, Interconnection Studies
+P9: From:   Priya Ranganathan, Interconnection Studies
+P10: Date:   06/25/2025
+P11: Subject: Bramwick Commons Solar (1.8 MW, Feeder ALN-214) — Supplemental Review Screen Determination
+P13: 1. Project
+P15: The application was routed to supplemental review following failure of an initial fast-track screen. This memo records the disposition of the 100%-of-minimum-load screen applied under SRP-3 Rev 3.
+P16: 2. Screen applied
+P17: 100%-of-minimum-load screen for solar, per §4 of SRP-3 (Rev 3, effective 02/10/2025). Under this screen, the requested DER capacity is compared against the minimum load observed on the subject feeder from AMI interval data.
+P18: 3. Analysis
+P19: Reviewed AMI interval load data for Feeder ALN-214 from the Alleniom AMI Data Warehouse and identified a minimum feeder load of 1.1 MW. The value was drawn from the feeder AMI record available on file for ALN-214. No intervals were excluded for known feeder outages, load transfers, or planned switching during the period reviewed.
+P21: 4. Comparison
+P22: 1.8 MW requested exceeds 1.1 MW minimum feeder load — screen FAILED.
+P24: 5. Recommendation
+P25: Study Agreement required prior to advancement. The application should not proceed on the supplemental-review track. A Study Agreement should be offered to Bramwick Commons Solar LLC, with the scope covering the technical conditions that gave rise to the failed screen on Feeder ALN-214.
+P26: 6. Disposition
+P27: Return supplemental review file to Interconnection Studies queue with a failed-screen flag on Feeder ALN-214.
+P28: Notify the applicant of the screen result and forward the Study Agreement package.
+P29: Hold advancement of PXA record for Bramwick Commons Solar until Study Agreement is executed.
+P32: Signed:
+P33: Priya Ranganathan
+P34: Staff Analyst, Interconnection Studies
+P35: Alleniom Utilities
+P36: priya.ranganathan@alleniom.com
+P37: 06/25/2025
+P38: Reviewed by:
+P39: /s/ Meera Vellanki
+P40: Meera Vellanki
+P41: Manager, Interconnection Studies
+P42: 06/25/2025
+P43: File: /DER_Program/Studies/Bramwick_Commons_Screening_Memo_v1.docx
+P44: Reference standard: SRP-3 Rev 3 §4 (Supplemental Review Procedure)
+--- TABLE 1 ---
+Doc no. | Rev | Date | Owner
+IS-BRAM-2025-06-25 | v1 | 06/25/2025 | Interconnection Studies
+--- TABLE 2 ---
+Item | Value
+Applicant | Bramwick Commons Solar LLC
+Project | Bramwick Commons Solar
+Requested capacity | 1.8 MW
+Point of interconnection | Feeder ALN-214
+Resource type | Solar photovoltaic
+--- TABLE 3 ---
+Parameter | Value
+Subject feeder | ALN-214
+Data source | Alleniom AMI Data Warehouse — feeder-aggregate interval data
+Data window | 06/24/2024 – 06/24/2025 (12 months of AMI data available on file)
+Interval cadence | Sixty (60) minutes
+Feeder minimum load identified | 1.1 MW
+--- TABLE 4 ---
+Requested capacity | Feeder minimum load | Result
+1.8 MW | 1.1 MW | FAILED

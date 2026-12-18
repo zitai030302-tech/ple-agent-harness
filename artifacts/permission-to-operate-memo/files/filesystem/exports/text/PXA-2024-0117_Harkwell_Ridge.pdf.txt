@@ -1,0 +1,207 @@
+FILE: /filesystem/Applications/PXA-2024-0117_Harkwell_Ridge.pdf
+PAGES: 4
+--- PAGE 1 ---
+ALLENIOM UTILITIES — DER PROGRAM OFFICE
+DER INTERCONNECTION APPLICATION (COMMERCIAL, ≥ 500
+kW)
+Form DIS-APP-01 · governed by DIS-01 Rev 4 · Alleniom DER Interconnection Standard
+Application ID: PXA-2024-0117
+Received (utility use only)
+Application version
+Program scope
+Processing track
+Intake channel
+Section 1 — Applicant Information
+Legal name of applicant
+Entity type
+Mailing address
+Main phone
+Website
+Primary technical contact
+Contact email
+Contact direct line
+Authorized signatory
+Section 2 — Site Information
+Site name
+Site address
+Land use
+Host customer of record
+Retail account type
+Section 3 — Proposed DER
+DER technology
+Facility type
+Nameplate capacity (AC)
+DC installed capacity
+Alleniom Utilities · DER Program Office
+PXA-2024-0117  |  DIS-APP-01  |  Page 1
+06/17/2024
+DIS-APP-01 (DIS-01 Rev 4)
+Medium-Scale (1 MW - 5 MW)
+Standard technical screening + medium-scale studies (see Section 7)
+Portal upload (der.program@alleniom.com)
+Hailbouy Solar
+Solar developer (independent power producer)
+2200 Ridge Point Road, Suite 400, Halston, Alleron 03HA
+(612) 817-0554
+hailbouysolar.com
+Corey Lindqvist, Project Director
+corey.lindqvist@hailbouysolar.com
+(612) 817-0554 x114
+Corey Lindqvist, Project Director
+Harkwell Ridge Solar
+Harkwell Ridge parcel, County Road 14 at Harkwell Ridge Access, Alleron
+Undeveloped agricultural - private lease
+Hailbouy Solar (project SPE - front-of-the-meter export)
+New service - generator interconnection (no coincident load)
+Photovoltaic - crystalline silicon modules
+Single-axis-tracker ground mount
+2.2 MW
+2.86 MW (DC/AC ratio 1.30)
+
+--- PAGE 2 ---
+Number of tracker rows
+Row spacing (GCR)
+Module count
+Module rating
+Interconnection topology
+Operating mode requested
+Expected in-service date
+Section 4 — Point of Interconnection
+Distribution feeder
+Voltage class at POI
+Nearest three-phase tap
+Distance to nearest tap
+(approx.)
+Utility interconnection facility
+scope requested
+Aggregation at POI
+Section 5 — Equipment Schedule
+The equipment listed below is the schedule submitted for study and, if approved, will be reflected without
+change in the Interconnection Service Agreement.
+5.1 Inverters
+Qty
+Manufacturer / Model
+AC rating (kW)
+Standards
+Total inverter AC rating: 2,200 kW.
+5.2 Modules
+Qty
+Manufacturer / Model
+DC rating (W)
+5.3 Tracker
+Qty
+Manufacturer / Model
+Notes
+5.4 Medium-Voltage Equipment
+Item
+Rating
+Manufacturer / Model
+Alleniom Utilities · DER Program Office
+PXA-2024-0117  |  DIS-APP-01  |  Page 2
+44 rows, N-S row axis, ±60° rotation
+0.35 ground coverage ratio
+5,148
+555 W
+Three-phase, four-wire; utility-grade step-up transformer to 13.2 kV
+Export (no on-site load)
+Q3 2025
+ALN-042
+13.2 kV (three-phase, four-wire, wye-grounded)
+Structure ALN-042-P1147, County Road 14
+380 ft
+Underbuild getaway, POI recloser, revenue-metering CT/PT cabinet, utility RTU cabinet, fiber drop
+None - new POI, no existing DER behind common coupling
+8
+Solmery Power SM-275K-3P
+275
+UL 1741-SB / IEEE 1547-2018
+5,148
+Meridyne MRX-555M bifacial
+555
+44 rows
+Torvane Electric Rail-TX single-axis tracker
+Independent-row driven, backtracking enabled
+Pad-mount step-up transformer
+2,500 kVA, 480 V Delta / 13.2 kV Y
+Halcrest HX-2500-MV
+MV switchgear
+15 kV class, three-way
+Halcrest HXG-15
+
+--- PAGE 3 ---
+POI recloser (utility-owned)
+15 kV, 630 A, three-phase electronic
+Per Alleniom standard - utility
+furnished
+5.5 Protection & Controls
+Item
+Manufacturer / Model
+Function
+27/59, 81O/U, 32, 25, 50/51,
+anti-islanding coordination
+Section 6 — Construction and Commissioning Milestones (Applicant Estimate)
+Expected in-service date
+Milestone schedule
+Milestones are applicant estimates and are subject to Alleniom study outcomes, equipment scheduling,
+and construction work-order execution under the Interconnection Service Agreement.
+Section 7 — Studies Requested and Application Fee
+7.1 Studies Requested
+Feasibility screening (DIS-01)
+System impact study
+Facilities study
+Pre-application report on file
+7.2 Application Fee
+Medium-scale application fee
+Payment method
+Payment date
+Section 8 — Applicant Certification and Signature
+The applicant certifies that:
+1. The information provided in this application is true and correct to the best of the applicant's knowledge.
+2. The proposed facility will be designed, installed, and operated in conformance with the Alleniom DER
+Interconnection Standard (DIS-01, Rev 4) and IEEE 1547-2018.
+3. Post-execution changes to nameplate capacity or point of interconnection will be handled per DIS-01 §7
+(withdrawal and reapplication) and are not requested here.
+4. The applicant will notify the DER Program Office in writing of any change to the contact of record,
+project ownership, or site address.
+Applicant
+Signatory
+Alleniom Utilities · DER Program Office
+PXA-2024-0117  |  DIS-APP-01  |  Page 3
+DER protection relay
+Selvix SV-451-DER
+Communications
+Utility-furnished RTU + fiber to SCADA per TCS-02 Telemetry, status, control
+Q3 2025 (see Section 3)
+To be established following completion of the medium-scale study sequence in Section 7
+Requested
+Yes (medium-scale requirement)
+Yes
+No - none requested
+$6,500.00
+ACH - reference PXA-2024-0117
+06/17/2024
+Hailbouy Solar
+Corey Lindqvist, Project Director
+
+--- PAGE 4 ---
+Signature
+Date
+Email
+For DER Program Office Use Only
+Application ID
+Received
+Assigned reviewer
+Queue position (assigned on
+intake)
+Fee posted
+Alleniom Utilities · DER Program Office
+PXA-2024-0117  |  DIS-APP-01  |  Page 4
+Corey Lindqvist
+06/17/2024
+corey.lindqvist@hailbouysolar.com
+PXA-2024-0117
+06/17/2024
+Interconnection Studies - Meera Vellanki
+06/17/2024
+06/17/2024
+

@@ -1,0 +1,535 @@
+              Clark County Public Works — Development Review
+
+                         Construction Inspection Reports — Compilation
+
+Project: Desert Sage Ranch — Phase 2 (Subdivision Improvements) Subdivider: Callaway Land Partners
+Engineer of Record: Sundial Engineering & Survey (Job No. 2201-03) Contractor: Mesquite Basin
+Constructors, LLC Improvement Plans: IP-22-100156 (Phase 2) Recorded Final Map (Phases 1 & 2):
+NFM-24-0118 (Book 175, Page 60) Bond: SU-2222-2023-Ph2 (Aegis Surety Company) Location: Desert Sage
+Ranch, north of Windmill Ln., east of Rainbow Blvd., Enterprise, unincorporated Clark County, NV
+
+Compiled inspection records issued by Clark County Public Works construction inspection staff over the course
+of Phase 2 improvement construction, from initial rough grading through Final Inspection of the offsite
+improvements. Each entry is transcribed from the Clark County Public Works Construction Inspection Report
+form (CC-PW Form CI-24).
+
+
+
+                  Clark County Public Works — Construction Inspection Report
+
+ Field                     Entry
+
+ Report No.                CI-2023-0417-01
+
+ Date                      04/17/2023
+
+ Site                      DSR Ph. 2 — Roadway A, Sta. 10+00 to 25+80
+
+ Item Inspected            Rough grading — mass excavation and fill placement, Roadway A prism
+
+ Result                    Pass
+
+ Inspector                 H. Zamora, Sr. Construction Inspector
+
+ Notes                     Cut and fill placed to lines and grades on approved Sheet C-4. Import material source
+                           verified against geotechnical acceptance. Density testing by contractor's independent
+                           testing lab, results on file. Ready to proceed to Roadway B/C rough grading.
+
+
+
+
+                  Clark County Public Works — Construction Inspection Report
+
+ Field                     Entry
+
+ Report No.                CI-2023-0508-02
+
+ Date                      05/08/2023
+
+ Site                      DSR Ph. 2 — Roadway B, Sta. 40+00 to 45+20
+
+ Item Inspected            Rough grading — subgrade preparation and compaction
+
+ Result                    Corrective Required
+
+ Inspector                 M. Delacroix, Construction Inspector II
+
+ Notes                     Nuclear gauge density tests at Sta. 41+50, 43+00, and 44+80 returned 91.4%, 92.1%, and
+                           93.6% of modified Proctor maximum dry density. Specification requires 95%. Contractor to
+                           rework and moisture-condition subgrade prior to reinspection. Roadway B subgrade fails to
+                           receive aggregate base.
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2023-0515-03
+
+Date                     05/15/2023
+
+Site                     DSR Ph. 2 — Roadway B, Sta. 40+00 to 45+20
+
+Item Inspected           Reinspect — subgrade compaction, Roadway B
+
+Result                   Pass (Reinspect)
+
+Inspector                M. Delacroix, Construction Inspector II
+
+Notes                    Reworked and moisture-conditioned. Density tests at prior failing stations returned 96.2%,
+                         96.8%, and 95.9%. Item CI-2023-0508-02 closed. Roadway B released for aggregate base
+                         placement.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2023-0620-04
+
+Date                     06/20/2023
+
+Site                     DSR Ph. 2 — Storm drain trunk, Sta. 20+45 to 25+80
+
+Item Inspected           Storm drain structures SD-5, SD-4, SD-3, SD-2, SD-1 — precast set, joint mortar, ladder
+                         rungs, frame and cover
+
+Result                   Pass
+
+Inspector                R. Tobin, Construction Inspector II
+
+Notes                    72" precast manholes set true and plumb. Base grout and lift joints inspected prior to
+                         backfill. Outfall headwall (SD-2) forms verified against Sheet C-8 detail. Rim elevations to
+                         be verified at final grade.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2023-0714-05
+
+Date                     07/14/2023
+
+Site                     DSR Ph. 2 — Storm drain trunk, Sta. 15+80 to 17+22 (SD-8 to SD-7)
+
+Item Inspected           RCP pipe laying — 30" trunk, bell-and-spigot joints, bedding and haunching
+
+Result                   Corrective Required
+
+Inspector                R. Tobin, Construction Inspector II
+Field                    Entry
+
+Notes                    Two joints between SD-8 and SD-7 exhibited gasket roll on lamp check. Contractor to pull
+                         and reset with new gaskets. No backfill above spring line until reinspection.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2023-0728-06
+
+Date                     07/28/2023
+
+Site                     DSR Ph. 2 — Storm drain trunk, Sta. 15+80 to 17+22 (SD-8 to SD-7)
+
+Item Inspected           Reinspect — RCP joints, SD-8 to SD-7
+
+Result                   Pass (Reinspect)
+
+Inspector                R. Tobin, Construction Inspector II
+
+Notes                    Joints reset with new gaskets. Lamp check clear. Item CI-2023-0714-05 closed. Contractor
+                         released to backfill and proceed to CB laterals.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2023-0822-07
+
+Date                     08/22/2023
+
+Site                     DSR Ph. 2 — Water distribution, Roadway A and Roadway B
+
+Item Inspected           Pressure test — 8" ductile iron water main, 200 psi for 2 hr
+
+Result                   Pass
+
+Inspector                P. Kessling, Construction Inspector II (Utilities)
+
+Notes                    Test held 200 psi over 2 hr with pressure drop within AWWA C600 allowance.
+                         Bacteriological samples pulled by LVVWD; chlorination residuals within spec. LVVWD
+                         witness present.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2023-0906-08
+
+Date                     09/06/2023
+
+Site                     DSR Ph. 2 — Sanitary sewer, Roadway B, MH-B3
+
+Item Inspected           Vacuum test — sanitary manhole MH-B3, 10 in. Hg per ASTM C1244
+
+Result                   Corrective Required
+Field                    Entry
+
+Inspector                P. Kessling, Construction Inspector II (Utilities)
+
+Notes                    Vacuum drop exceeded 1 in. Hg in less than 60 seconds at MH-B3. Suspected leak at boot
+                         on incoming 8" lateral. Contractor to reset boot and reseal chimney; reinspect. All other MH
+                         tests on Roadway B (MH-B1, MH-B2, MH-B4) passed.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2023-0919-09
+
+Date                     09/19/2023
+
+Site                     DSR Ph. 2 — Sanitary sewer, Roadway B, MH-B3
+
+Item Inspected           Reinspect — vacuum test MH-B3
+
+Result                   Pass (Reinspect)
+
+Inspector                P. Kessling, Construction Inspector II (Utilities)
+
+Notes                    Boot replaced, chimney resealed. Vacuum held 10 in. Hg with drop of 0.4 in. Hg over 90
+                         seconds. Item CI-2023-0906-08 closed.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2023-1025-10
+
+Date                     10/25/2023
+
+Site                     DSR Ph. 2 — Roadways A, B, and C
+
+Item Inspected           Aggregate base course — placement, moisture, compaction
+
+Result                   Pass
+
+Inspector                H. Zamora, Sr. Construction Inspector
+
+Notes                    8.0" Type II aggregate base placed in two lifts on all three roadways. Density tests at 20
+                         randomly selected stations returned 96.1% to 98.4% of maximum. String-line and rolling
+                         straightedge checks within tolerance.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2023-1114-11
+
+Date                     11/14/2023
+
+Site                     DSR Ph. 2 — Roadway A, Sta. 10+00 to 25+80
+Field                    Entry
+
+Item Inspected           Curb and gutter — line, grade, and finish
+
+Result                   Pass
+
+Inspector                M. Delacroix, Construction Inspector II
+
+Notes                    Curb and gutter set to line and grade. Weep holes at low points verified. Cold-joint locations
+                         conform to plan. Compressive strength break at 28 days on file.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2023-1205-12
+
+Date                     12/05/2023
+
+Site                     DSR Ph. 2 — Roadway B, Sta. 42+80 to 43+40
+
+Item Inspected           Curb and gutter — line, grade, and finish
+
+Result                   Corrective Required
+
+Inspector                M. Delacroix, Construction Inspector II
+
+Notes                    Top-of-curb grade at Sta. 43+00 to 43+20 constructed 0.09 ft below plan, exceeding ±0.05
+                         ft tolerance and creating a reverse drainage segment of approximately 40 ft. Contractor to
+                         remove and replace the affected panels.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2024-0318-13
+
+Date                     03/18/2024
+
+Site                     DSR Ph. 2 — Roadways A, B, and C
+
+Item Inspected           Bituminous paving — 4.0" Type II base course and 3.0" Type III surface course
+
+Result                   Pass
+
+Inspector                H. Zamora, Sr. Construction Inspector
+
+Notes                    Plant tickets reviewed on site. Mat temperatures within spec at breakdown rolling. Cores
+                         pulled at 6 random locations returned thickness within +0.15 / −0.05 in. of design. Rolling
+                         straightedge deviations under 3/16 in. over 10 ft. Ride bond samples retained.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2024-0612-14
+Field                    Entry
+
+Date                     06/12/2024
+
+Site                     DSR Ph. 2 — Roadway B, sidewalk NW corner intersection at Sta. 42+15
+
+Item Inspected           Sidewalk and ADA ramp — cross slope, detectable warnings
+
+Result                   Corrective Required
+
+Inspector                J. Fenwick, Construction Inspector II (ADA/PROWAG)
+
+Notes                    Sidewalk panel at Sta. 42+15 cross slope measured 2.4% in three locations, exceeding
+                         PROWAG 2.0% maximum. Detectable warning dome spacing at ramp inconsistent.
+                         Corrective punch item RB-07 opened. Contractor to grind and replace 20-ft sidewalk panel
+                         and reset warning field.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2024-1218-15
+
+Date                     12/18/2024
+
+Site                     DSR Ph. 2 — Roadway B, sidewalk NW corner intersection at Sta. 42+15
+
+Item Inspected           Reinspect — sidewalk panel replacement and ramp detectable warning, punch item RB-07
+
+Result                   Pass (Reinspect)
+
+Inspector                J. Fenwick, Construction Inspector II (ADA/PROWAG)
+
+Notes                    Replacement panel cross slope measured 1.8% at three locations. Detectable warning field
+                         reset to spec. Punch item RB-07 closed. Item CI-2024-0612-14 closed.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2025-0122-16
+
+Date                     01/22/2025
+
+Site                     DSR Ph. 2 — Detention basin outfall, SD-2 headwall
+
+Item Inspected           Outfall headwall placement, wing wall embedment, slope armoring
+
+Result                   Pass
+
+Inspector                R. Tobin, Construction Inspector II
+
+Notes                    Wing walls constructed with an additional 6 in. of embedment into basin side slope beyond
+                         plan detail to improve toe fixity in the soft basin cut. Deviation reviewed and approved on
+                         site by EOR representative present at inspection; to be shown on record drawings. Slope
+                         armoring D50 verified.
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2025-0129-17
+
+Date                     01/29/2025
+
+Site                     DSR Ph. 2 — Roadway A at collector connection (Windmill Ln.), curb tie-in T-1
+
+Item Inspected           Curb and gutter tie-in to existing offsite curb — longitudinal joint, transition taper
+
+Result                   Pass
+
+Inspector                H. Zamora, Sr. Construction Inspector
+
+Notes                    12-ft grind-and-pave taper set and rolled without vertical bump at joint. Longitudinal joint
+                         between new Phase 2 curb and existing offsite curb sealed with hot-pour joint sealant (not
+                         on plans) per inspector direction for durability; contractor to add sealant note to record
+                         drawings. Offsite tie-in item cleared.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2025-0204-18
+
+Date                     02/04/2025
+
+Site                     DSR Ph. 2 — south terminus of Roadway A, temporary construction stub, Sta. 10+00 to
+                         11+80
+
+Item Inspected           Temporary construction stub — pavement section, drainage, signage and barricading
+
+Result                   Pass
+
+Inspector                H. Zamora, Sr. Construction Inspector
+
+Notes                    Stub pavement section matches Roadway A structural section. South 40 ft graded 0.3 ft
+                         above preliminary blueline to shed water back to CB-1 rather than pond onto Phase 3
+                         ground; approved on site. 50-ft graded gravel turnaround at south terminus, Type 3
+                         barricade with reflectorized panels, "NO OUTLET" (W14-2) and "EMERGENCY /
+                         CONSTRUCTION ACCESS ONLY" placard installed. Configuration approved by CCFD
+                         under Phase 2 access approval dated 06/12/2023 (CCFD File FPB-2023-0417).
+                         Element designated TEMPORARY pending Phase 3 development.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2025-0210-19
+
+Date                     02/10/2025
+
+Site                     DSR Ph. 2 — all lot corners and interior street monuments
+
+Item Inspected           Monumentation — set and witnessed per recorded final map NFM-24-0118
+
+Result                   Pass
+Field                    Entry
+
+Inspector                H. Zamora, Sr. Construction Inspector
+
+Notes                    Interior monuments set by Ilse Rodriguez, PLS (Sundial), witnessed by County. Boundary
+                         control ties verified against recorded final map. Corner records to be filed with County
+                         Surveyor.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2025-0212-20
+
+Date                     02/12/2025
+
+Site                     DSR Ph. 2 — OFFSITE improvements (collector tie-in at Windmill Ln., offsite curb/sidewalk,
+                         water and sewer main tie-ins at Windmill Ln., offsite pavement restoration, offsite signage
+                         and striping)
+
+Item Inspected           PREFINAL INSPECTION — OFFSITE improvements
+
+Result                   Pass
+
+Inspector                H. Zamora, Sr. Construction Inspector (walk-through with M. Delacroix, R. Tobin, P.
+                         Kessling, J. Fenwick, and D. Yeoman, PE, Development Review)
+
+Notes                    Prefinal walk of the Phase 2 OFFSITE improvement scope with subdivider, EOR, and
+                         contractor. All prior corrective items closed (CI-2023-0508-02, -0714-05, -0906-08,
+                         -1205-12, -2024-0612-14 reference the Roadway B sidewalk item CI-2024-1218-15). Punch
+                         list issued at walk contained three minor items: (a) reset of one street name blade at
+                         Roadway A/Windmill Ln.; (b) touch-up of pavement striping at offsite tie-in; (c) filing of
+                         manufacturer certification for water main tie-in fittings. All punch items to be closed
+                         prior to Final Inspection.
+
+
+
+
+                 Clark County Public Works — Construction Inspection Report
+
+Field                    Entry
+
+Report No.               CI-2025-0305-21
+
+Date                     03/05/2025
+
+Site                     DSR Ph. 2 — OFFSITE improvements
+
+Item Inspected           FINAL INSPECTION — OFFSITE improvements
+
+Result                   Pass
+
+Inspector                H. Zamora, Sr. Construction Inspector; countersigned D. Yeoman, PE (Development
+                         Review)
+ Field                       Entry
+
+ Notes                       Final walk of the Phase 2 OFFSITE improvement scope. Prefinal punch items (a), (b), (c)
+                             from Report CI-2025-0212-20 verified closed. Street name blade reset; pavement striping
+                             touch-up complete; manufacturer certification received and filed. No open corrective items
+                             on OFFSITE scope. Refer to offsite improvement acceptance letter, Clark County Public
+                             Works to Callaway Land Partners, for acceptance record (issued separately). ONSITE
+                             improvement warranty inspection is pending and to be scheduled at the 6-month warranty
+                             check.
+
+
+
+
+                                             Compilation Footer
+
+Onsite improvements — status at compilation. ONSITE Phase 2 improvements (interior roadways A, B, and
+C internal to the subdivision; storm drain trunk internal to the subdivision; internal water and sewer distribution
+within the subdivision; sidewalks, curb, and ADA ramps internal to the subdivision; and detention basin) remain
+under warranty observation. The warranty inspection is pending and is to be scheduled at 6-month warranty
+check per Section 4 of the Phase 2 Subdivision Improvement Agreement.
+
+Reference documents.
+    • Clark County Public Works, Offsite Improvement Acceptance Letter — Desert Sage Ranch Phase 2,
+    issued separately following Final Inspection CI-2025-0305-21 (Correspondence/Agency).
+    • Phase 2 Subdivision Improvement Agreement and Performance Bond, Aegis Surety Company Bond No.
+    SU-2222-2023-Ph2 (Tenders-Contracts).
+    • Phase 2 Record Drawings (As-Built), Sheets RD-1 through RD-5, cover date 02/2025
+    (Design-Drafting/Phase 2 As-Builts).
+
+Compiled by: Clark County Public Works, Development Review — Construction Inspection.
+
+— End of compilation —
+

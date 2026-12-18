@@ -1,0 +1,601 @@
+THE CFD ME | Tucson, Arizona | AZ PE #48213
+
+
+                                            TECHNICAL NOTE / SIGNED DISPOSITION
+
+     Ocotillo Desert-Fire Case — Third Steady-Solve Attempt
+                               Project CFDME-2025-041 | Date: 10/10/2025 | Revision A
+
+    Field                                                         Entry
+
+    Client                                                        Ocotillo Additive Structures
+
+                                                                  Ocotillo desert-fire case — third steady-solve attempt, log
+    Case / run under disposition
+                                                                  dated 10/09/2025
+
+                                                                  Gordon Selby, PE — Owner & Principal Engineer, The CFD
+    Disposition authority
+                                                                  ME (AZ PE #48213)
+
+                                                                  Marguerite Falk, PE — Technical Director & Reviewing
+    Reviewing Engineer
+                                                                  Engineer, The CFD ME (AZ PE #42798)
+
+                                                                  CFDME Modeling Standards — Fire & Buoyant Flows rev 4;
+                                                                  QA Verification Standard — Mesh & Resolution rev 3; Units
+    Governing records
+                                                                  and Conversions SOP rev 2; SOW CFDME-2025-041-SOW-01
+                                                                  signed 10/08/2025
+
+
+
+    DISPOSITION — SIGNED
+    Do not start a fourth steady solve. Attempt 3 is rejected as a steady-state method for this fire problem. The authorized
+    next run is one transient fireFoam LES case on the fine production mesh, with the time-control block in Section 5 and the
+    case-specific reference values stated there. The disposition authorizes one case; the six-case matrix remains the SOW
+    quantity.
+
+
+
+1. Executive determination
+The third attempt did not discover a steady solution. It was a steady SIMPLE/RANS bring-up run placed on a reacting
+plume that the firm standard defines as intrinsically unsteady. The residual plateau and matching monitor oscillation
+are the expected signature of the physical puffing mode, not a basis for loosening tolerances until a cycle-averaged
+field is accepted as “steady.” The case shall proceed as transient LES.
+      Steady existence: No time-invariant steady solution exists for this problem under CFDME Modeling Standards —
+       Fire & Buoyant Flows rev 4 §4. The standard states that a buoyant fire plume necks, sheds, and reforms at finite
+       frequency; no residual-tolerance schedule can converge to a time-invariant flow field. Attempt 3 does not disprove
+       that conclusion; it exhibits the expected finite-frequency limit cycle.
+      Run status: Attempt 3 reached 800 outer iterations and exited normally, but it was not converged. The log records
+       a residual plateau after approximately iteration 400 and operator overrides at iterations 500 and 700.
+      Authorization: The fourth attempt shall not be another steady solve. Run the transient block in Section 5 on the fine
+       production mesh only, subject to the controls and acceptance limits stated below.
+
+2. Residual plateau and plume frequency
+The run used a 3.0 m characteristic source segment. The normative Cetegen–Ahmed relation in Modeling Standard
+rev 4 §4 is f = 1.5·D^(-1/2), with D in metres. The expected and observed values are:
+
+    Quantity                       Frequency                      Period                            Basis
+
+    Standard / expected            0.87 Hz                        1.15 s                            f = 1.5·(3.0 m)^(-1/2)
+
+                                                                                                    Log: monitor period ≈ 1.15 s;
+    Attempt 3 observed             0.87 Hz                        1.15 s                            residual/temperature/velocity
+                                                                                                    cycle
+
+                                                                                                    Frequency and period:
+    Difference from expected       0.41 %                         0.41 %                            absolute relative difference,
+                                                                                                    observed versus standard
+
+
+
+                                                          CFDME-2025-041 | Transient solve disposition rev A | 10/10/2025       Page 1
+THE CFD ME | Tucson, Arizona | AZ PE #48213
+
+
+
+The period comparison is the primary direct run comparison: 1.15 s observed versus 1.15 s expected, a 0.41% absolute
+difference using unrounded values. Expressed as frequency, the observed period corresponds to 0.87 Hz versus 0.87 Hz
+expected, a 0.41% absolute difference. Values are shown to two decimals as required; percentages use unrounded values.
+Residual plateau:
+ On the U-components, the late-run plateau band was approximately 3×10^-4 to 8×10^-4 in initial residual; at the
+   final logged iteration the Ux/Uy/Uz initial residuals were 6.44×10^-4, 6.26×10^-4, and 6.47×10^-4, respectively.
+   The corresponding final residuals were 6.63×10^-6, 6.44×10^-6, and 6.66×10^-6, but the initial residuals/monitors
+   are the relevant plateau evidence.
+ On pressure, the plateau band was approximately 2×10^-5 to 3×10^-5 in initial residual; at the final logged iteration
+   p initial residual was 2.53×10^-5, with final residual 3.62×10^-7.
+ The log records the U tolerance being loosened from 1×10^-5 to 1×10^-4 at iteration 500 and the p tolerance from
+   1×10^-6 to 1×10^-5 at iteration 700; the residuals still did not settle within the loosened controls.
+ The plume-centreline monitor oscillated at the same ≈1.15 s period, with approximately 40 K peak-to-peak
+   temperature and 2.4 m/s peak-to-peak vertical-velocity variation. That matching period is evidence of a physical
+   limit cycle in the plume, not a converged steady field.
+
+3. Conformance of the delivered setup
+The delivered case is non-conforming in several material respects. The issue is not merely that the attempt failed to
+converge; the delivered setup conflicts with mandatory fire/LES requirements and must not be carried forward as a
+physics basis. The archived parent block explicitly carries Dry Wash high-altitude values p∞ = 26,500 Pa, T∞ = 223 K,
+ρ∞ = 0.4 kg/m³, k-omega SST/RAS, no combustion, no radiation, adiabatic walls, and no conjugate regions; these are
+the non-conforming inherited items.
+
+ Requirement                             Delivered case / evidence                        Disposition
+
+                                         Mixed-convection reacting plume is identified
+                                                                                          NON-CONFORMING — replace the
+                                         by the project scoping basis, but the
+                                                                                          attempted steady path with fireFoam LES; do
+ Regime and solver                       attempted setup used a steady
+                                                                                          not use the steady run as the production
+                                         SIMPLE/RANS bring-up configuration; the live
+                                                                                          method.
+                                         log selected RAS kEpsilon.
+
+                                         Live controlDict: adjustTimeStep no;
+                                                                                          NON-CONFORMING — replace with Section
+ Transient control                       writeControl timeStep; writeInterval 100;
+                                                                                          5 block.
+                                         endTime 2000; no maxCo or maxDeltaT.
+
+                                         Log: RAS kEpsilon; operator note says it was     NON-CONFORMING — k-epsilon/RANS is
+ Turbulence closure
+                                         used as a bring-up device.                       prohibited for this fire LES under rev 4 §5.
+
+                                         The log shows atmBoundaryLayerInletVelocity
+                                                                                          CONFORMING as an inlet form for the logged
+                                         with Uref 8.0 m/s, Zref 6.1 m, z0 0.03 m, flow
+ Atmospheric inlet                                                                        8 m/s, 240° case; each production case must
+                                         direction 240°, plus matching k/epsilon inlet
+                                                                                          carry its own SOW speed/direction.
+                                         fields.
+
+                                                                                          PARTLY CONFORMING — model family is
+                                                                                          correct, but the log does not prove the
+ Combustion                              Log: EDC selected with reacting chemistry.
+                                                                                          required finite-rate EDC/reference chemistry
+                                                                                          stack; rebuild and verify before production.
+
+                                                                                          PARTLY CONFORMING — fvDOM family is
+                                                                                          correct; the firm reference table requires 4
+                                                                                          angular directions (S4-equivalent) and 2
+ Radiation                               Log: fvDOM, greyMeanCombustion, 32 rays.         wavelength bands split at 2.5 μm, with
+                                                                                          participating-media coefficients set to
+                                                                                          composition. Confirm the production dictionary
+                                                                                          rather than carrying 32-ray ad hoc settings.
+
+                                         Fine mesh log has atmosphere, outerLeaf,
+                                         cavity, innerLeaf, and ties regions plus         NON-CONFORMING as delivered —
+                                         coupled face zones; the archived setup           production must use the multi-region cht
+ Through-wall treatment
+                                         explicitly says no conjugate regions and         treatment; geometry/cell zones may carry,
+                                         carries adiabatic wall treatment from Dry        archived single-region physics may not.
+                                         Wash.
+
+                                         Archived setup carries parent high-altitude      NON-CONFORMING — rebuild fluid and solid
+ Thermophysical properties               values and constant-property/adiabatic wall      properties for ground-level reacting fire; solid
+                                         assumptions.                                     k, ρ, c_p must be temperature-dependent.
+
+
+
+
+                                                        CFDME-2025-041 | Transient solve disposition rev A | 10/10/2025             Page 2
+THE CFD ME | Tucson, Arizona | AZ PE #48213
+
+
+    Requirement                              Delivered case / evidence                       Disposition
+
+                                             The mesh-build log is tagged OAS-               CONFORMING for this disposition — revC is
+                                             WUI-01_revC, received with the signed SOW.      the geometry of record for the run. RevD is
+    Geometry revision
+                                             A later client email transmitted revD, but no   not carried into this authorization without a
+                                             revD mesh-build record is present.              written scope/geometry disposition.
+
+                                             Wall-mesh snappyHexMesh log terminates
+                                                                                             CONFORMING for reported wall-mesh quality
+                                             Mesh OK; max non-orthogonality 58.34° <
+    Mesh quality                                                                             checks, subject to the coverage limits in
+                                             65°, max skewness 2.14 < 4, max aspect ratio
+                                                                                             Section 7.
+                                             8.42 advisory, cell openness 3.14×10^-16.
+
+
+Bottom line: geometry and mesh artifacts can be retained only as identified in Sections 7–8. The steady RANS
+solver, k-epsilon closure, steady control logic, archived parent physics, and any claim that a cycle-averaged field is
+a steady solution are not conforming and shall not be carried forward.
+
+4. What carries forward from the delivered case
+The following items are usable downstream, subject to the limits stated; “carry forward” means an artifact or boundary
+datum, not validation status or a solver/physics block:
+      Geometry of record: OAS-WUI-01_revC, as tagged in the 10/09/2025 mesh-build log and matching the signed
+       SOW package. The client’s later OAS-WUI-01_revD email is a separate geometry revision and is not part of this
+       authorization.
+      Fine production wall-mesh artifact: 11,214,862 cells in a 120.00 m × 120.00 m × 40.00 m external domain, with
+       atmosphere, outerLeaf, cavity, innerLeaf, and ties cell zones. The separate fine fluid-LES study is 11,196,000 cells
+       in a 120.00 m × 120.00 m × 60.00 m domain with 0.50 m background resolution; do not conflate its study block
+       with the wall-mesh cell-zone artifact.
+      Mesh topology/quality record and the three-grid LES sensitivity record, but not a GCI claim. QA Verification
+       Standard rev 3 §4 prohibits GCI for LES; the grid study is a sensitivity/resolution record only. The fine fluid-LES
+       study record is not the same as proof that the steady wall-mesh run used a conforming transient LES setup.
+      Fire source basis: 3.0 m front segment, 30.10 MW total HRR, D* = 3.76 m, and fine-study dx = 0.50 m; the
+       resulting D*/dx = 7.52 on the fine fluid-LES study record.
+      Inlet form and definitions: atmBoundaryLayerInletVelocity with matching atmospheric turbulence fields. The logged
+       case defines Uref = 8.0 m/s at Zref = 6.10 m, z0 = 0.03 m, displacement d = 0.00 m, and flow direction 240°; these
+       are the defining inlet settings for the logged case, not a substitute for the six-case matrix.
+      The inlet matrix that the authorized production set must cover is 240° and 270° at 5 m/s, 8 m/s, and 12 m/s, with
+       ambient 35–42 °C, RH 10–25%, and buffelgrass fuel, per SOW §3.1.
+
+    INLET BOUNDARY — AUTHORIZED CASE TEMPLATE
+    For the logged 8 m/s, 240° case: Uref = 8.00 m/s at Zref = 6.10 m; z0 = 0.03 m; d = 0.00 m; flow direction = 240°. For the
+    other five cases, change only the case-specific SOW inlet values while retaining the atmospheric-boundary-layer form
+    and matched turbulence boundary conditions.
+
+
+
+5. Authorized transient run — time-control block
+The following is the authorized block for one production case. It uses the largest write interval allowed by the firm
+standard while still providing at least 25 samples per expected puffing period, and the shortest end time allowed by the
+firm standard after the initial transient has cleared. Simulated time is in seconds.
+
+    application     fireFoam;
+    startFrom       latestTime;
+    startTime       0.00 s;
+    stopAt          endTime;
+    endTime         31.10 s;
+    deltaT          0.001 s;           // initial value; adaptive thereafter
+    writeControl    adjustableRunTime;
+    writeInterval   0.0461 s;
+    purgeWrite      0;
+    writeFormat     ascii;
+    writePrecision 8;
+    writeCompression off;
+    timeFormat      general;
+    runTimeModifiable true;
+
+
+
+                                                           CFDME-2025-041 | Transient solve disposition rev A | 10/10/2025           Page 3
+THE CFD ME | Tucson, Arizona | AZ PE #48213
+
+
+  adjustTimeStep     yes;
+  maxCo              0.90;
+  maxDeltaT          0.0100 s;
+
+
+
+ Entry / condition                             Authorized value                                    Basis
+
+                                                                                                   Modeling Standard rev 4 §3; reacting
+ application                                   fireFoam
+                                                                                                   buoyant LES.
+
+ adjustTimeStep                                yes                                                 Mandatory adaptive Courant control.
+
+                                                                                                   Firm ceiling in Modeling Standard rev 4 §4
+ maxCo                                         0.90
+                                                                                                   and reference dictionary.
+
+                                                                                                   Largest case-specific ceiling in the firm
+ maxDeltaT                                     0.0100 s                                            reference dictionary; adaptive run remains
+                                                                                                   Courant-limited.
+
+                                                                                                   Mandatory for uniform simulated-time
+ writeControl                                  adjustableRunTime
+                                                                                                   sampling.
+
+                                                                                                   Largest 4-decimal interval not exceeding
+ writeInterval                                 0.0461 s                                            T_puff/25 = 0.046188… s; gives 25.05
+                                                                                                   samples per 1.15 s period.
+
+                                                                                                   Initial-clear time = 8.00 s plus 20 periods =
+                                                                                                   23.09 s; 31.10 s is the shortest two-decimal
+ endTime                                       31.10 s                                             end time that completes at least 20 periods
+                                                                                                   after clearance. The 23.10 s post-clear
+                                                                                                   window is 20.01 periods.
+
+
+Reference dictionary governing case-specific ceilings: Firm Reference Cases / fireFoam_transient_controlDict.txt sets
+maxDeltaT = 0.0100 s as the reference ceiling, maxCo = 0.90, adjustableRunTime, and a 0.1000 s example write interval.
+The firm fire standard does not leave the production write interval at that example value: it requires at least 25 samples per
+puffing period. Here the physical period is 1.1547 s, so the largest permitted four-decimal write interval is 0.0461 s. The same
+standard requires a minimum of 20 puffing periods after initial transient clearance; using 8.00 s clearance gives the 31.10 s
+end time.
+
+6. Delivered time-control block versus authorization
+The live delivered Case/system/controlDict is compared below. The archived inherited block is also called out where it differs,
+because it is the documented parent source of the delivered steady setup.
+
+                                 Mulshi delivered — live
+ Entry                                                                 Authorized transient block              Difference / required action
+                                 controlDict
+
+                                                                                                               No value difference in the live file;
+                                                                                                               the run log nevertheless used a
+ application                     fireFoam;                             fireFoam;                               steady SIMPLE/RANS bring-up
+                                                                                                               path, which is not authorized as
+                                                                                                               production.
+
+                                                                                                               Use explicit latest-time restart
+ startFrom                       startTime                             latestTime
+                                                                                                               behavior.
+
+                                                                                                               Use a unit-bearing simulated-time
+ startTime                       0 (dimensionless/solver default)      0.00 s
+                                                                                                               value.
+
+                                 2000 (no unit; delivered as steady-                                           Replace iteration-count end time
+ endTime                                                               31.10 s
+                                 style control)                                                                with physical transient time.
+
+                                                                                                               Replace fixed value with explicit SI
+                                                                       0.001 s initial value, adaptive         initial time step and enable
+ deltaT                          0.0100 s (delivered fixed value)
+                                                                       thereafter                              adaptation; the delivered value is
+                                                                                                               10× the authorized initial value.
+
+ adjustTimeStep                  no                                    yes                                     Must be adaptive.
+
+ maxCo                           not present                           0.90                                    Add Courant ceiling.
+
+
+
+
+                                                               CFDME-2025-041 | Transient solve disposition rev A | 10/10/2025                    Page 4
+THE CFD ME | Tucson, Arizona | AZ PE #48213
+
+
+                                    Mulshi delivered — live
+    Entry                                                                   Authorized transient block          Difference / required action
+                                    controlDict
+
+    maxDeltaT                       not present                             0.0100 s                            Add reference-dictionary ceiling.
+
+    writeControl                    timeStep                                adjustableRunTime                   Required transient sampling mode.
+
+                                                                                                                Replace iteration-based writes with
+    writeInterval                   100 time steps                          0.0461 s                            largest physically adequate
+                                                                                                                simulated-time interval.
+
+    purgeWrite                      not present (live file)                 0                                   Make retention explicit.
+
+    writeFormat                     ascii                                   ascii                               No value difference.
+
+    writePrecision                  6                                       8                                   Use reference precision.
+
+    writeCompression                off                                     off                                 No value difference.
+
+    timeFormat                      general                                 general                             No value difference.
+
+    runTimeModifiable               true                                    true                                No value difference.
+
+                                    endTime = 3000 iterations; deltaT =
+                                                                                                                The inherited steady/RANS block is
+                                    1 iteration; writeControl = timeStep;
+    Archived parent control block                                           Not used                            non-conforming and is not a source
+                                    writeInterval = 500; purgeWrite = 3;
+                                                                                                                for the authorized run.
+                                    adjustTimeStep = no
+
+
+
+
+7. Mesh used, verification coverage, and limits
+Attempt 3 ran on the wall-mesh case built by snappyHexMesh from OAS-WUI-01_revC. The solver log and mesh-build log
+report 11,214,862 cells; the separate fine fluid-LES study reports 11,196,000 cells in a 120.00 m × 120.00 m × 60.00 m
+domain. The records are not identical and must be reconciled before treating the runtime/resolution study as the authorized
+production basis. The wall-mesh cell-zone decomposition is:
+
+    Region / quantity                                                       Delivered fine production mesh
+
+                                                                            120.00 m × 120.00 m × 40.00 m (as bounded by the wall-mesh
+    External domain
+                                                                            log)
+
+                                                                            Fine fluid-study: 11,196,000 cells; wall-mesh solver run:
+    Cells
+                                                                            11,214,862 cells
+
+    Atmosphere                                                              9,872,108 cells
+
+    Outer leaf — solid                                                      582,214 cells
+
+    Cavity — fluid/radiating                                                212,486 cells
+
+    Inner leaf — solid                                                      460,872 cells
+
+    Ties — solid/metal                                                      87,182 cells
+
+                                                                            Fine fluid-study: dx = 0.50 m; D*/dx = 7.52. Wall-mesh run: no
+    Plume-core target
+                                                                            matching transient LES evidence.
+
+                                                                            Wall-mesh log records layered surface regions; do not infer a
+    Localized wall/tie refinement                                           universal L6/L7 dimension from the fluid-study block. Confirm the
+                                                                            tie–concrete refinement and y+ after the transient run.
+
+
+What verification covers:
+       Mesh construction and quality: topology, patch topology, cell-zone consistency, openness, volume, non-
+        orthogonality, skewness, and aspect ratio. Both records end with “Mesh OK.” Fine fluid-study record: max non-
+        orthogonality = 45.30°, average = 7.18°, max skewness = 1.52, max aspect ratio = 5.34, and max cell openness =
+        4.02×10^-15. Wall-mesh attempt record: max non-orthogonality = 58.34°, average = 8.72°, max skewness = 2.14,
+        max aspect ratio = 8.42, and max cell openness = 3.14×10^-16; these are separate verification records.
+       LES plume resolution basis from the three-grid record: Q̇ = 30.10 MW, D* = 3.76 m, representative plume dx =
+        0.50 m, D*/dx = 7.52, within the required 5–10 band; the fine-grid Pope resolved-TKE fraction is 0.84 = 84%,
+
+                                                                  CFDME-2025-041 | Transient solve disposition rev A | 10/10/2025              Page 5
+THE CFD ME | Tucson, Arizona | AZ PE #48213
+
+
+       above the required 80%. The study result is from the fine fluid-LES study record, not an evidence block from the
+       steady wall-mesh attempt.
+      Puffing-period recovery: the fine fluid-LES study grid recovered 1.15 s, consistent with the 1.15 s standard period.
+       The three-grid record is not a GCI because QA Verification Standard rev 3 §4 prohibits GCI for LES.
+What verification does not cover:
+      It does not verify steady-state convergence; there is no acceptable steady solution to verify for this plume.
+      It does not validate the wildfire prediction. The E119 reference is a comparative furnace exposure and is not a
+       wildfire validation reference. The SOW and External Standards Digest explicitly separate those physical regimes.
+      It does not verify the 10/09/2025 delivered physics stack as conforming. Mesh quality and resolution evidence do
+       not cure the RANS k-epsilon, steady control, archived parent-physics, or missing/incorrect conjugate-physics
+       defects.
+      It does not prove time-step adequacy for the authorized production run because the delivered attempt used
+       fixed/steady-style control. The authorized transient run must record adaptive Δt, Courant histories, and the
+       resolved-TKE/period evidence on the same production mesh.
+      It does not cover OAS-WUI-01_revD. RevD adds a 610 mm parapet, 50 mm coping cap, and 25 mm drip
+       overhang per the client email; no revD mesh or authorization is present here.
+
+8. Solver wall-clock cost and projection basis
+Projection basis: Marguerite Falk’s 10/09/2025 runtime note requires solver wall clock to scale linearly with simulated physical
+time on the fixed production grid, fixed solver stack, and fixed core count. The rate is taken from the fine-grid study run that
+the production case will actually use: 40.00 s simulated time consumed 5 h 45 min solver wall clock. Queue wait, staging,
+meshing, decomposition, post-processing, and cloud-provisioning latency are excluded. The study record identifies the fine
+run as “borrego + cloud burst” but does not state its core count; therefore the fixed-core condition is an explicit assumption to
+be matched for production, not a verified fact from the study record. Attempt 3 separately records 64 cores on borrego.
+
+    Projection item                         Calculation                                    Solver wall clock
+
+                                            40.00 s simulated; 5 h 45 min solver wall
+    Fine-grid measured basis                                                               5 h 45 min
+                                            clock (fine study, cloud burst)
+
+                                            31.10 s × (5 h 45 min / 40.00 s) = 4.469
+    One authorized case                                                                    4 h 28 min
+                                            h
+
+                                            6 cases × 4 h 28 min (linear projection
+    Full SOW matrix                                                                        26 h 49 min
+                                            before minute rounding)
+
+                                            Recorded SLURM solver wall clock = 6 h
+    Attempt 3 consumed                                                                     6 h 41 min
+                                            41 min
+
+
+Can the projection basis be met for the authorized run?
+    Projection condition                                          Status for the authorized run
+
+                                                                  NOT YET MET — the study fine grid is 11,196,000 cells in a 120.00 m
+                                                                  × 120.00 m × 60.00 m domain; the wall-mesh attempt is 11,214,862
+    Fixed production grid
+                                                                  cells in a 120.00 m × 120.00 m × 40.00 m domain. Reconcile and
+                                                                  identify the actual production mesh before relying on the slope.
+
+                                                                  NOT YET MET — the study record is a fine fluid-LES study; Attempt 3
+    Fixed solver stack                                            is a steady SIMPLE/RANS k-epsilon path. Rebuild the conforming
+                                                                  fireFoam/LES stack before production.
+
+                                                                  UNKNOWN — the fine-study record does not state its core count;
+    Fixed core count
+                                                                  Attempt 3 records 64 cores. Record and match the study count.
+
+                                                                  ASSUMED by firm projection practice, not independently verified by the
+    Linear scaling in simulated time                              single 40.00 s timing point; apply only after the grid/stack/core
+                                                                  conditions are matched.
+
+                                                                  MET for this figure — it is solver wall clock only; queue, staging,
+    Cost scope                                                    meshing, decomposition, post-processing, and cloud-provisioning
+                                                                  latency are excluded.
+
+
+
+
+                                                          CFDME-2025-041 | Transient solve disposition rev A | 10/10/2025               Page 6
+THE CFD ME | Tucson, Arizona | AZ PE #48213
+
+
+      Therefore: no, the basis cannot yet be claimed as met for the authorized run. The fine-study record supplies the
+       40.00 s / 5 h 45 min slope, but the conditions above must be closed first. Until then, 4 h 28 min per case is only a
+       planning estimate, not a basis that is demonstrably met.
+      The fine-grid basis used 5 h 45 min for 40.00 s, or 8.625 min per simulated second. On that basis, 31.10 s projects
+       to 268.15 min = 4 h 28 min; the six-case matrix projects to 1,608.91 min = 26 h 49 min. These are solver wall-clock
+       hours and minutes, not elapsed schedule time.
+      Time-step/Courant implication: the fine study averaged Δt = 0.0022 s, with mean Co = 0.47 and max Co = 0.90
+       against the 0.90 ceiling. The mean margin is 0.43 Co, or 47.78% of the ceiling; the recorded maximum reaches the
+       ceiling, so there is no maximum-Co headroom at the peak. The authorized maxDeltaT = 0.0100 s is 4.55× the
+       study-average Δt, so adaptation remains governed by local Courant demand. The delivered attempt used a fixed
+       0.0100 s solver time interpreted as an outer-iteration count and has no qualifying Co evidence.
+      The write interval 0.0461 s is about 20.95 times the study-average Δt and is an output-sampling interval, not a
+       solver time step. It does not relax the Courant control and is excluded from the solver-rate derivation except
+       through the fixed-stack assumption.
+Value if the projection basis is not met:
+If any of the fixed-grid, fixed-stack, fixed-core, or linear-in-simulated-time conditions is not met, the figure is worth only as a
+planning estimate of 4 h 28 min solver wall clock per authorized case and 26 h 49 min for six cases. It shall not be
+represented as measured performance, a queue-inclusive schedule, a cloud-cost quote, or a guarantee. Re-baseline from a
+qualifying run if the mesh, core count, solver stack, or adaptive-step behavior changes materially.
+
+9. Attempt 3 consumption and downstream usability
+Attempt 3 consumed 6 h 41 min solver wall clock on 64 cores and ended at 800 outer iterations with exit code 0 because
+endTime was reached. Against one authorized case estimated at 4 h 28 min, the attempt consumed 2 h 13 min more, or
+49.49% more wall clock (1.49× the estimated authorized-case projection). The comparison is solver wall clock only; it does
+not compare core-hours because the fine-study core count is not recorded in the study file.
+
+    Attempt 3 item                                                   Disposition downstream
+
+                                                                     Usable as a diagnostic record supporting rejection of a steady
+    Residual history and plateau evidence
+                                                                     solve and identification of the ≈1.15 s physical cycle.
+
+                                                                     Usable as corroboration of the plume period; not a steady solution
+    Monitor oscillation evidence
+                                                                     and not an LES production result.
+
+                                                                     Usable only to the limits in Sections 4 and 7: revC fine mesh
+    Mesh and geometry reference                                      artifact and mesh-quality/resolution records may carry; the physics
+                                                                     stack does not.
+
+                                                                     Not usable as a production initial condition, validated result, or
+    Field data / converged steady field                              cycle-averaged substitute for transient LES. The log’s
+                                                                     recommendation to accept a cycle-averaged field is rejected.
+
+                                                                     No solver result credit against the authorized transient run; do not
+    Consumed wall clock
+                                                                     net it against the projected production cost.
+
+                                                                     The logged 8.00 m/s, 240° atmospheric inlet definition can carry as
+    Inlet settings                                                   the case-specific inlet datum; rebuild the production dictionaries
+                                                                     around it and the other five SOW cases.
+
+
+
+
+10. Signed disposition and stamp boundary
+    DISPOSITION
+    Returned for correction / transient re-run. A fourth steady solve is not authorized. One transient case is authorized for
+    execution only after the time block in Section 5 is installed, the fine-study versus wall-mesh identity is reconciled, the
+    study core count is recorded or the projection is re-baselined, and conforming fireFoam/EDC/fvDOM/LES and multi-
+    region conjugate heat-transfer physics are rebuilt before execution.
+
+
+Stamp boundary language:
+CFD thermal analysis only. Fire-resistance rating certified separately by others. This disposition does not certify, extend, or
+modify the assembly’s fire-resistance rating; it does not predict structural collapse, spalling, ember cast, fire spread beyond
+
+
+
+                                                            CFDME-2025-041 | Transient solve disposition rev A | 10/10/2025           Page 7
+THE CFD ME | Tucson, Arizona | AZ PE #48213
+
+
+the modeled envelope, or survival of a particular structure in a particular wildfire. The ASTM E119 result and any Ironwood
+certification remain separate third-party fire-resistance documents and shall not be interchanged with the wildfire CFD result.
+
+                                                                 Gordon Selby, PE — Owner & Principal Engineer
+                                                                 Arizona PE #48213
+    Disposition by
+                                                                 Signature: /s/ Gordon Selby, PE
+                                                                 Date: 10/10/2025
+
+                                                                 Marguerite Falk, PE — Technical Director & Reviewing
+                                                                 Engineer
+    Reviewed by                                                  Arizona PE #42798
+                                                                 Signature: /s/ Marguerite Falk, PE
+                                                                 Date: 10/10/2025
+
+                                                                 RETURNED FOR CORRECTION / TRANSIENT RE-RUN
+    Disposition
+                                                                 AUTHORIZED
+
+    Stamp                                                        [ PE STAMP — CFD THERMAL ANALYSIS ONLY ]
+
+
+
+
+11. Record references
+     CFDME-2025-041/Case/logs/log.solve_20251009_attempt3.txt — third steady-solve attempt, residual plateau,
+      monitor period, and 6 h 41 min wall clock.
+     CFDME-2025-041/Case/system/controlDict — live delivered control block.
+     CFDME-2025-041/Case/system_archive/OAS_case_setup_from_DWA.txt — inherited parent setup and non-
+      conforming steady/high-altitude/non-reacting carry-forward statements.
+     CFDME-2025-041/Case/logs/log.snappyHexMesh_20251009.txt — revC fine production mesh, cell zones, mesh
+      quality, and mesh-build wall clock.
+     CFDME-2025-041/Case/verification/three_grid_study_outputs.txt — three-grid LES resolution/sensitivity record,
+      fine-grid period, D*/dx, Pope fraction, and 5 h 45 min / 40.00 s runtime basis; its fine-study grid/solver/core identity
+      must be reconciled before using its slope as a production basis.
+     Firm/Standards/Reference_Cases/fireFoam_transient_controlDict.txt — firm reference transient control values.
+     20251009_Falk_runtime_projection_basis.eml — linear solver-wall-clock projection convention.
+     CFDME-2025-041-SOW-01 signed 10/08/2025 — six-case matrix, geometry of record, and scope boundary.
+
+
+
+
+                                                         CFDME-2025-041 | Transient solve disposition rev A | 10/10/2025   Page 8
+

@@ -1,0 +1,573 @@
+                                 MASTER DRAINAGE STUDY
+
+                                            Desert Sage Ranch
+
+A 140-acre residential subdivision — Phases 1, 2 and 3 Portion of Section 27, Township 22 South, Range 60
+East, M.D.M. Enterprise, unincorporated Clark County, Nevada
+
+
+Prepared for: Callaway Land Partners 8880 W. Sunset Road, Suite 400 Las Vegas, NV 89148
+
+Prepared by: Sundial Engineering & Survey 4720 South Rainbow Boulevard, Suite 210 Las Vegas, NV 89103
+Nevada Certificate of Authority No. C-3874 Telephone: (702) 555-0142
+
+Project Number: 2201-03 Original Issue: December 2021 Revision 1: February 2022 (issued in response to
+CCRFCD first-round review comments)
+
+District Reference: Clark County Regional Flood Control District — Master Drainage Study log. Accepted by
+CCRFCD by letter dated February 28, 2022. CCRFCD acceptance stamp affixed to cover sheet of the record
+set.
+
+
+
+                                     ENGINEER'S CERTIFICATION
+
+I hereby certify that this Master Drainage Study for Desert Sage Ranch was prepared by me, or under my direct
+supervision, and that I am a Professional Engineer duly licensed to practice in the State of Nevada. The
+hydrologic and hydraulic methods, criteria and assumptions set forth herein conform to the Clark County
+Regional Flood Control District Hydrologic Criteria and Drainage Design Manual applicable at the time of
+preparation.
+
+Jonathan R. Kessler, PE Principal-in-Charge Sundial Engineering & Survey Nevada Professional Engineer No.
+14203
+
+(Signed and sealed — original wet seal affixed to record set; cover sheet dated 02/28/2022.)
+
+
+
+                                           TABLE OF CONTENTS
+
+    Introduction and Project Description
+    Existing Conditions and Offsite Tributary
+    Hydrology
+    Detention Sizing
+    Outfall
+    Phasing Exhibit
+    Conclusion
+Appendices A. Rainfall Depth-Duration Data (CCRFCD) B. Sub-Basin Delineation Maps C. Runoff Computation
+Tabulations D. Storage-Indication Routing Output E. Phasing Exhibit — 24×36 sheet, reduced F. CCRFCD
+Acceptance Correspondence
+
+
+
+                         1. INTRODUCTION AND PROJECT DESCRIPTION
+
+
+1.1 Purpose
+
+The purpose of this Master Drainage Study is to establish the hydrologic and hydraulic basis of design for storm
+drainage improvements serving the Desert Sage Ranch subdivision, a 140-acre residential development to be
+constructed in three phases in the Enterprise area of unincorporated Clark County, Nevada. This study is
+submitted to the Clark County Regional Flood Control District (CCRFCD) for acceptance and, upon acceptance,
+is intended to serve as the master planning document governing all subsequent improvement plan submittals for
+the individual phases.
+
+
+
+1.2 Project Location
+
+Desert Sage Ranch occupies a portion of Section 27, Township 22 South, Range 60 East, M.D.M., in
+unincorporated Clark County. The site is bounded generally by Rainbow Boulevard on the west and Windmill
+Lane on the south, with the project address of record identified as Rainbow Boulevard and Windmill Lane, Las
+Vegas, Nevada 89178. Assessor Parcel Number 177-27-201-001 encompasses the balance of the site not
+already partitioned.
+
+The site is located within the Enterprise Town Advisory Board area of unincorporated Clark County and is
+governed by Clark County Code Title 30. Land use planning oversight is exercised by Clark County
+Comprehensive Planning.
+
+
+
+1.3 Site Description and Development
+
+The 140-acre site is generally undeveloped desert terrain sloping gently from the northeast to the southwest at
+an average grade of approximately 1.6 percent. Native ground cover consists of sparse creosote and bursage
+on gravelly, well-drained soils overlying a caliche-influenced subsurface typical of the Enterprise sub-basin.
+There are no defined natural watercourses across the site; historic runoff sheet-flows to the southwest.
+
+Desert Sage Ranch will be developed as a single-family residential subdivision served by public streets. Phase
+3 consists of 60 half-acre lots (100 ft × 220 ft, approximately 22,000 sf); Phases 1 and 2 consist of smaller
+residential lots (approximately 6,050 sf, 55 ft × 110 ft) per the recorded Phase 1-2 Final Map. The full 140 acres
+will be built out in three sequential phases:
+
+    • Phase 1 — 45.0 acres, northern portion of the site.
+    • Phase 2 — 55.0 acres, central portion of the site.
+    • Phase 3 — 40.0 acres, southern portion of the site, comprising 60 half-acre lots and associated street
+    frontage, HOA common-area park and streetscape improvements.
+
+Each phase will be constructed under its own improvement plan set, prepared to be consistent with this Master
+Drainage Study.
+1.4 Regulatory Framework
+
+This study has been prepared in conformance with:
+
+    • Clark County Regional Flood Control District Hydrologic Criteria and Drainage Design Manual, edition
+    applicable at the time of preparation;
+    • Clark County Uniform Standard Drawings and applicable Public Works standards;
+    • Clark County Code Title 30 (development standards).
+
+Hydrologic and hydraulic methods, precipitation input, loss rates and detention criteria are drawn from the
+CCRFCD manual as it stood at the time of study preparation and acceptance. Subsequent phase-level design
+shall comply with the master allocations set forth herein.
+
+
+
+1.5 Study Deliverables
+
+This document establishes:
+
+    • Design storm criteria and rainfall depths.
+    • Tributary-area delineation for the full 140 acres, broken down by development phase.
+    • Peak discharge estimates for the tributary sub-basins under fully developed conditions.
+    • A shared onsite detention approach with a fixed allocation of storage volume to each phase.
+    • Allowance for the full 140 acres at a shared outfall to the downstream regional facility, with a maximum
+    permitted discharge.
+    • A phasing exhibit identifying phase boundaries and detention basin locations.
+
+
+
+                       2. EXISTING CONDITIONS AND OFFSITE TRIBUTARY
+
+
+2.1 Topography and Soils
+
+Existing topography across the 140-acre site is a gently sloping desert plain. Elevations range from
+approximately 2,905 feet at the northeast corner to approximately 2,850 feet at the southwest outfall point,
+yielding an average site slope of approximately 1.6 percent to the southwest.
+
+Surface soils across the site are classified as SM to SP-SM (silty sands and poorly graded sands with silt), with
+cemented caliche horizons at variable depth. Infiltration rates in the caliche zone are low, and no percolation
+credit is taken in the hydrologic analysis. The full computed runoff volume is treated as surface flow for the
+purposes of this study.
+
+
+
+2.2 Existing Drainage Pattern
+
+Under existing conditions, stormwater sheet-flows overland from north-northeast to south-southwest across the
+site. There are no defined channels within the property boundaries. At the southwest corner of the site, runoff
+historically discharges toward the downstream regional drainage facility maintained by CCRFCD.
+
+
+
+2.3 Offsite Tributary from the North
+
+The site accepts a modest offsite drainage flow entering along the northern boundary of what will become Phase
+1. The offsite tributary area upstream of the north boundary consists of approximately 38 acres of low-density
+residential and open desert land. Under fully developed offsite conditions consistent with the surrounding land
+use plan, the offsite peak inflow at the northern site boundary has been estimated as summarized in Section 3
+and Appendix C.
+
+The offsite tributary flow enters the site as sheet flow along the northern boundary and, at build-out, will be
+conveyed through the Phase 1 street network to the shared onsite detention basin(s). No offsite bypass channel
+is proposed; the accepted offsite flow is passed through the onsite storm drain and routed through detention
+along with the onsite runoff.
+
+
+
+2.4 Downstream Conveyance
+
+The shared onsite outfall is located at the southwest corner of the property and discharges to the downstream
+regional CCRFCD facility via an existing reinforced concrete pipe stub set during earlier regional construction.
+The receiving facility has been reviewed against the shared outfall allowance identified in Section 5; downstream
+capacity is not the controlling constraint for the site's release rate. The controlling constraint is the outfall
+allowance established for Desert Sage Ranch and set forth in this study.
+
+
+
+                                              3. HYDROLOGY
+
+
+3.1 Design Storm
+
+Design storm criteria applied in this study are drawn from the CCRFCD Hydrologic Criteria and Drainage Design
+Manual applicable at the time of preparation. The following storms have been evaluated:
+
+    • 100-year, 6-hour storm — used for peak discharge estimation and storm drain sizing.
+    • 100-year, 24-hour storm — used for detention basin sizing (governing storage volume).
+
+Rainfall depths applied are as follows (Enterprise sub-basin, CCRFCD atlas values at time of preparation):
+
+ Storm    Duration                                                                         Depth (inches)
+
+ 100-ye   6-hour                                                                           2.38
+ ar
+
+ 100-ye   24-hour                                                                          3.18
+ ar
+
+
+Distributions and loss-rate methodology follow the CCRFCD manual. See Appendix A for the full depth-duration
+table extracted from the manual.
+3.2 Method
+
+Rainfall-runoff modeling was performed using CCRFCD-accepted methods appropriate for a subdivision of this
+size, applying the Green-Ampt infiltration approach for pervious surfaces and directly-connected impervious
+modeling for developed areas. Sub-basin delineation follows the tributary breakdown described in Section 3.3.
+Routing to and through the shared detention basin(s) was performed using the storage-indication method.
+
+Impervious cover assumed at build-out reflects the approved half-acre residential lot type with associated street
+and driveway coverage, streetscape landscape strips, and HOA common-area park.
+
+
+
+3.3 Tributary Area Breakdown by Phase
+
+The 140-acre site drains as a single system to the shared outfall, but for the purposes of allocating detention
+storage the site is subdivided into three phase-based tributary areas that correspond to the phased development
+plan:
+
+ Phase   Tributary Area (ac)                                 Assumed        Impervious Notes
+                                                             Cover at Build-out
+
+ Phase   45.0                                                ≈ 39%                     Northern portion; accepts
+ 1                                                                                     offsite tributary flow from
+                                                                                       the north.
+
+ Phase   55.0                                                ≈ 41%                     Central portion.
+ 2
+
+ Phase   40.0                                                ≈ 42%                     Southern     portion;   60
+ 3                                                                                     half-acre lots; discharges
+                                                                                       to shared outfall.
+
+ Total   140.0                                               —                         Full 140-acre subdivision.
+
+
+Impervious percentages reflect the mix of roofed area, driveway and roadway, and HOA common-area
+improvements. Full sub-basin delineation maps are provided in Appendix B; runoff computation tabulations are
+provided in Appendix C.
+
+
+
+3.4 Peak Discharge Summary — Fully Developed Conditions
+
+Fully developed peak flows to the shared onsite detention basin(s), computed under the 100-year, 6-hour storm
+inclusive of the accepted offsite tributary inflow at the northern boundary, are summarized in Appendix C. The
+peak inflow at the shared basin(s) governs the storm drain sizing but does not govern the shared outfall release,
+which is fixed by the allowance in Section 5.
+
+
+
+                                          4. DETENTION SIZING
+
+
+4.1 Shared Onsite Detention Approach
+
+Desert Sage Ranch is served by a shared onsite detention approach: the detention volume required to attenuate
+the site's peak discharge to the accepted outfall release rate is provided in shared onsite detention facilities
+constructed as the subdivision phases advance. Detention basin locations are identified on the phasing exhibit
+(Section 6).
+
+The shared approach avoids duplication of small phase-scale basins and consolidates operations and
+maintenance for the HOA. Because the phases share the same outfall and downstream facility, the storage
+requirement has been determined for the fully developed 140-acre site and then allocated among the three
+phases in accordance with the acreage and impervious cover of each phase.
+
+
+
+4.2 Governing Design Storm
+
+Storage sizing is governed by the 100-year, 24-hour design storm. The 100-year, 6-hour storm is used to check
+peak discharge to the shared basin(s) and storm drain sizing, but does not govern storage. Storage-indication
+routing under the 100-year, 24-hour storm, with the outfall released at the allowance identified in Section 5,
+produces a total site-wide required storage volume of 16.4 acre-feet.
+
+
+
+4.3 Detention Allocation by Phase
+
+Total storage required for the fully developed 140-acre site is allocated to the three phases on the basis of
+tributary runoff volume and position in the shared outfall, not by pro-rata acreage. Phase 3 discharges last
+and carries the largest attenuation duty; volumes were reviewed and fixed at District acceptance, and are
+the fixed planning basis for subsequent phase-level submittals.
+
+Table 4-1. Detention Allocation by Phase
+
+ Phase   Tributary Area (ac)                                 Impervious (%)            Allocated        Detention
+                                                                                       Volume (ac-ft)
+
+ Phase   45.0                                                39                        4.2
+ 1
+
+ Phase   55.0                                                41                        5.8
+ 2
+
+ Phase   40.0                                                42                        6.4
+ 3
+
+ Total   140.0                                               —                         16.4
+ Site
+
+
+Each phase's detention allocation is to be provided within the shared onsite detention facility as that phase is
+constructed. Phase-level improvement plans shall size the applicable basin volume to at least the allocated
+value shown above.
+
+
+
+4.4 Fixed at Acceptance
+
+The detention allocation established in Table 4-1 has been sized to reflect the tributary area, phase acreage and
+assumed impervious cover of each phase at the time of study preparation. The allocations shown are set at the
+time of District acceptance of this study and are not to be adjusted absent formal amendment.
+
+Any proposed change to the detention allocation for any phase — whether by revision of tributary area,
+impervious assumption, hydrologic methodology or storage-indication input — constitutes a change to the
+accepted allocation and shall be processed as a formal amendment to this Master Drainage Study, submitted to
+the Clark County Regional Flood Control District for re-review and re-acceptance in accordance with Section 7.
+
+
+
+                                                  5. OUTFALL
+
+
+5.1 Shared Outfall
+
+The full 140-acre Desert Sage Ranch subdivision discharges to the downstream regional CCRFCD facility
+through a single shared outfall located at the southwest corner of the site. The outfall discharges via an existing
+reinforced concrete pipe stub previously installed by others as part of regional drainage construction.
+Confirmation of downstream capacity has been obtained from the District as part of this study's review.
+
+
+
+5.2 Allowance and Cap
+
+An allowance for the full 140 acres at the shared outfall to the downstream regional facility has been established
+for Desert Sage Ranch, subject to the following cap:
+
+Q100 ≤ 78 cfs at the shared outfall.
+
+The 78 cfs cap represents the maximum permitted 100-year peak discharge from the fully developed 140-acre
+site into the receiving regional facility. Storage-indication routing through the shared onsite detention basin(s) as
+sized in Section 4 attenuates the fully developed peak inflow at the basin(s) to a peak release at or below the 78
+cfs cap.
+
+
+
+5.3 Application to Phase-Level Plans
+
+Because the cap applies to the shared outfall for the full 140-acre site — not to any single phase — phase-level
+improvement plan sets are not to compute a phase-specific outfall discharge. Each phase's contribution is
+routed into the shared detention system, and the shared outfall discharge remains subject to the 78 cfs cap at
+build-out.
+
+
+
+                                            6. PHASING EXHIBIT
+
+The Phasing Exhibit, provided as Appendix E and reproduced at reduced scale below, identifies:
+
+    • The three phase boundaries — Phase 1 (northern), Phase 2 (central), and Phase 3 (southern) —
+    comprising the 140-acre site.
+    • The location of the shared onsite detention basin(s) serving the subdivision.
+    • The offsite tributary corridor along the northern site boundary.
+    • The shared outfall at the southwest corner of the site and its connection to the downstream regional
+    CCRFCD facility.
+    • The phase-boundary storm drain interconnections that link each phase's contributory area to the shared
+    detention system.
+The exhibit is drawn at 1"=200′ on a 24×36 sheet; reference should be made to the full-size exhibit in Appendix
+E for construction of phase-level improvement plans. Phase-level plans shall reflect the boundaries and basin
+locations shown on the exhibit; deviations require formal amendment as set forth in Section 7.
+
+(Phasing Exhibit — see Appendix E.)
+
+
+
+                                               7. CONCLUSION
+
+
+7.1 Summary
+
+This Master Drainage Study establishes the hydrologic and hydraulic basis of design for the 140-acre Desert
+Sage Ranch subdivision. The study:
+
+    • adopts the 100-year, 6-hour and 100-year, 24-hour design storms in accordance with the CCRFCD
+    Hydrologic Criteria and Drainage Design Manual applicable at time of preparation;
+    • delineates tributary areas for the full 140 acres, broken down by the three development phases;
+    • establishes a shared onsite detention approach with fixed volume allocations by phase — Phase 1 at 4.2
+    acre-feet, Phase 2 at 5.8 acre-feet, Phase 3 at 6.4 acre-feet, and total site at 16.4 acre-feet;
+    • confirms an allowance for the full 140 acres at the shared outfall to the downstream regional facility,
+    capped at Q100 = 78 cfs;
+    • provides a phasing exhibit identifying phase boundaries, detention basin locations, offsite tributary corridor
+    and shared outfall.
+
+
+7.2 Basis for Subsequent Design
+
+Upon CCRFCD acceptance, this Master Drainage Study serves as the master planning document for all
+subsequent improvement plan submittals for Desert Sage Ranch, including but not limited to Phase 1, Phase 2
+and Phase 3 grading and drainage plan sets and their supporting hydrology, storm drain and detention
+worksheets. Phase-level design shall be consistent with the tributary breakdown, detention allocation by phase,
+and shared outfall allowance identified herein.
+
+
+
+7.3 Amendments
+
+Changes to the accepted detention allocations set forth in Table 4-1, the outfall allowance set forth in Section 5,
+or the tributary breakdown and phase boundaries set forth in Sections 3 and 6, require formal amendment to this
+study and re-review by the Clark County Regional Flood Control District. Phase-level improvement plans that
+propose to depart from the accepted allocations or allowance shall be preceded by an accepted amendment; no
+phase-level plan set shall be approved on the basis of a departure that has not been separately submitted to
+and accepted by the District.
+
+The CCRFCD acceptance letter dated February 28, 2022 (Appendix F) confirms this requirement and is
+incorporated herein by reference.
+
+
+
+                      APPENDIX F — CCRFCD ACCEPTANCE (REFERENCE)
+Clark County Regional Flood Control District Master Drainage Study Acceptance — Desert Sage Ranch (140
+acres) Letter dated 02/28/2022
+
+Acceptance stamp affixed to the cover sheet of the record set. The acceptance
+correspondence is mounted separately as FCD_MDS_Acceptance_Letter.pdf.
+The accepted document is this Master Drainage Study, Revision 1 dated February 2022.
+
+End of Report — Master Drainage Study, Desert Sage Ranch, 140 acres. Prepared by Sundial Engineering &
+Survey, Job No. 2201-03. Sealed and signed by Jonathan R. Kessler, PE, Nevada PE No. 14203,
+Principal-in-Charge. Original issue December 2021; Revision 1 February 2022; accepted by CCRFCD February
+2022.
+APPENDIX A — RAINFALL DEPTH-DURATION DATA (CCRFCD)
+
+Point rainfall depths for the project location, extracted from the Clark County Regional Flood Control District Hydrologic
+Criteria and Drainage Design Manual. Depths are used with the rainfall-runoff method described in Section 3.2.
+
+ Duration                              2-yr (in)              10-yr (in)             25-yr (in)            100-yr (in)
+ 5 min                                     0.16                    0.26                   0.33                    0.45
+ 15 min                                    0.29                    0.49                   0.62                    0.85
+ 30 min                                    0.40                    0.68                   0.86                    1.18
+ 1 hour                                    0.52                    0.88                   1.11                    1.52
+ 2 hours                                   0.63                    1.07                   1.36                    1.86
+ 3 hours                                   0.70                    1.18                   1.50                    2.05
+ 6 hours                                   0.81                    1.37                   1.74                    2.38
+ 12 hours                                  0.95                    1.60                   2.03                    2.78
+ 24 hours                                  1.09                    1.83                   2.32                    3.18
+
+Governing storm for this study: 100-year, 6-hour, depth 2.38 in. The 100-year, 24-hour depth of 3.18 in. governs volumetric checks of
+the onsite detention facilities.
+APPENDIX B — SUB-BASIN DELINEATION
+
+Sub-basins delineated from the 2021 aerial topographic survey and the approved tentative map grading concept. Phase
+totals reconcile to Table 4-1.
+
+B-1. Phase 1 (northern)
+
+ Sub-basin                           Area (ac)           Impervious (%)                C-factor               Tc (min)
+ 1A                                        11.2                        38                   0.56                    14
+ 1B                                        12.6                        40                   0.58                    15
+ 1C                                        10.4                        39                   0.57                    13
+ 1D                                        10.8                        39                   0.57                    14
+ Phase 1 Total                             45.0                        39                     —                     —
+
+B-2. Phase 2 (central)
+
+ Sub-basin                           Area (ac)           Impervious (%)                C-factor               Tc (min)
+ 2A                                        13.5                        41                   0.59                    15
+ 2B                                        14.8                        42                   0.60                    16
+ 2C                                        13.2                        40                   0.58                    14
+ 2D                                        13.5                        41                   0.59                    15
+ Phase 2 Total                             55.0                        41                     —                     —
+
+B-3. Phase 3 (southern)
+
+ Sub-basin                           Area (ac)           Impervious (%)                C-factor               Tc (min)
+ 3A                                         9.6                        42                   0.60                    12
+ 3B                                        12.4                        44                   0.62                    14
+ 3C                                        10.8                        41                   0.59                    13
+ 3D                                         7.2                        40                   0.58                    11
+ Phase 3 Total                             40.0                        42                     —                     —
+
+Site total 140.0 acres. Phase 3 sub-basin identifiers, areas and C-factors are carried forward without change into the Phase 3
+Hydrology Worksheet prepared for the Phase 3 improvement plan submittal.
+APPENDIX C — RUNOFF COMPUTATION TABULATIONS
+
+Fully developed peak discharges under the 100-year, 6-hour storm, inclusive of the accepted offsite tributary inflow at
+the northern boundary. These are the values summarised in Section 3.4.
+
+C-1. Peak Discharge by Sub-Basin
+
+ Sub-basin                          Area (ac)                 C               i (in/hr)            Q100 (cfs)
+ 1A                                      11.2              0.56                   3.62                    22.7
+ 1B                                      12.6              0.58                   3.52                    25.7
+ 1C                                      10.4              0.57                   3.71                    22.0
+ 1D                                      10.8              0.57                   3.62                    22.3
+ 2A                                      13.5              0.59                   3.52                    28.0
+ 2B                                      14.8              0.60                   3.44                    30.6
+ 2C                                      13.2              0.58                   3.62                    27.7
+ 2D                                      13.5              0.59                   3.52                    28.0
+ 3A                                       9.6              0.60                   4.13                    23.8
+ 3B                                      12.4              0.62                   3.85                    29.6
+ 3C                                      10.8              0.59                   4.00                    25.5
+ 3D                                       7.2              0.58                   4.29                    17.9
+
+C-2. Peak Discharge by Phase
+
+ Phase                           Area (ac)            Sum of sub-basin Q100 (cfs)                  Routed peak to basin (cfs)
+ Phase 1                               45.0                                       92.7                                       86.1
+ Phase 2                               55.0                                     114.3                                      106.4
+ Phase 3                               40.0                                       96.8                                       88.4
+ Site Total                           140.0                                     303.8                                      280.9
+
+Combined Phase 3 inflow to the onsite detention facility, after routing for timing across sub-basins, is 88.4 cfs; this is the value carried
+into the Phase 3 Hydrology Worksheet. Permitted release from the site at the shared outfall is limited to the 78 cfs outfall allowance
+established in Section 5.
+APPENDIX D — STORAGE-INDICATION ROUTING OUTPUT
+
+Reservoir routing of the fully developed inflow hydrographs against the multi-stage outlet works, by the
+storage-indication method. Output establishes the required storage volume per phase tabulated at Table 4-1.
+
+D-1. Routed Results by Phase
+
+ Phase                            Peak inflow (cfs)              Peak outflow (cfs)               Required storage (ac-ft)
+ Phase 1                                        86.1                            21.4                                      4.2
+ Phase 2                                       106.4                            28.7                                      5.8
+ Phase 3                                        88.4                            27.9                                      6.4
+ Site Total                                    280.9                            78.0                                    16.4
+
+D-2. Phase 3 Basin — Stage / Storage / Discharge
+
+ Elevation (ft)                        Storage (ac-ft)              Outflow (cfs)                                       Condition
+ 2,851.00                                         0.00                         0.0                                    Basin bottom
+ 2,853.00                                         1.49                         4.9                                 Low-flow orifice
+ 2,855.00                                         3.26                        12.6                                 Low-flow orifice
+ 2,857.00                                         5.34                        23.1                                    Orifice + weir
+ 2,857.91                                         6.40                        27.9              100-yr WSEL — allocated volume
+ 2,858.50                                         7.12                        41.5                       Emergency spillway crest
+ 2,859.20                                         8.02                          —                                      Top of berm
+
+Design tailwater at the Phase 3 (Line B) outfall connection to the shared conveyance system: elev. 2,857.91 ft, taken at the 100-year
+routed water surface of the receiving facility. This is the tailwater carried into the Phase 3 storm drain hydraulic grade line computation.
+APPENDIX E — PHASING EXHIBIT
+
+Reduced-scale phasing exhibit. Phase boundaries, detention facility locations and the shared outfall are as described in
+Section 6.
+                  N
+                  ^                RAINBOW BLVD.
+                  |          |                                   |
+             =====+==========+===================================+=====
+                  |          |   PHASE 1 (NORTHERN)    45.0 ac   |
+                  |          |   sub-basins 1A / 1B / 1C / 1D    |
+                  |          |            [ BASIN 1 ] 4.2 ac-ft |
+                  |          +-----------------------------------+
+                  |          |   PHASE 2 (CENTRAL)     55.0 ac   |
+                  |          |   sub-basins 2A / 2B / 2C / 2D    |
+                  |          |   [ PARCEL "B" SHARED DETENTION ] |
+                  |          |            5.8 ac-ft              |
+                  |          +-----------------------------------+
+                  |          |   PHASE 3 (SOUTHERN)    40.0 ac   |
+                  |          |   sub-basins 3A / 3B / 3C / 3D    |
+                  |          |   [ PARCEL "E" DETENTION ] 6.4 af |
+                  |          |   100-yr WSEL 2,857.91            |
+             =====+==========+===================================+=====
+                  |                 WINDMILL LN.        |
+                                                        v
+                                        SHARED OUTFALL -- 78 cfs allowance
+                                        to regional facility (TW 2,857.91)
+
+             Site total 140.0 ac       |    Total allocated detention 16.4 ac-ft
+
+Phase boundaries shown are the boundaries of record for the tentative map. Detention volumes shown are the allocations fixed at
+District acceptance and tabulated at Table 4-1.
+

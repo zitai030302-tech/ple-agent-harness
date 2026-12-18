@@ -1,0 +1,318 @@
+         Desert Sage Ranch Phase 2 — Record Drawings (As-Built)
+
+Sundial Engineering & Survey 4720 South Rainbow Boulevard, Suite 210 Las Vegas, NV 89103 (702)
+555-0142 · NV COA #C-3874
+
+Project: Desert Sage Ranch Phase 2 Job No.: 2201-03 Sheet Set: RD-1 through RD-5 Cover Date:
+02/2025 Prepared for: Callaway Land Partners Jurisdiction: Clark County, Nevada (Enterprise,
+unincorporated) Recorded Final Map Reference: NFM-24-0118, recorded 12/23/2024, Book 175, Page 60,
+Clark County Recorder
+
+
+
+                                                Sheet Index
+
+ Sheet                     Title
+
+ RD-1                      Cover Sheet, Sheet Index, General Notes, Record-Drawing Certification
+
+ RD-2                      Phase 2 Storm Drain — Plan and Profile (As-Built)
+
+ RD-3                      Phase 2 Street Plan and Profile — Roadway A and Roadway B (As-Built)
+
+ RD-4                      Phase 2 Street Plan and Profile — Roadway C and Curb Tie-In Details (As-Built)
+
+ RD-5                      South Boundary — Temporary Construction Stub (Phase 3 Connection)
+
+
+
+
+                                         General Notes (RD-1)
+
+   These Record Drawings depict the improvements constructed under Phase 2 of Desert Sage Ranch as of
+   the date of final construction inspection. The set has been marked from the approved construction
+   documents and field-verified against contractor red-lines and County inspection reports.
+
+   Improvements were constructed in conformance with the approved Phase 2 improvement plans, subject
+   only to the minor field deviations shown in red on the individual sheets. Deviations have been reviewed by
+   the Engineer of Record; none affect approved hydraulic capacity, alignment control, or approved subdivision
+   geometry.
+
+   Elevations shown as constructed have been surveyed by Sundial Engineering & Survey field crews and
+   reduced to NAVD88, matching the datum used on the approved plans. Horizontal control is NAD83 State
+   Plane, Nevada East Zone, consistent with the recorded final map (NFM-24-0118).
+
+   Fire access for Phase 2 was reviewed and approved by the Clark County Fire Department. See Capt.
+   Emmett Roark, Fire Plans Examiner, CCFD Phase 2 Access Approval, correspondence dated 06/12/2023
+   (CCFD File No. FPB-2023-0417). The secondary point of access for Phase 2 is provided by the temporary
+   construction stub shown on Sheet RD-5, at the south boundary of the built Phase 2 area, extending into the
+   undeveloped Phase 3 parcel. Approval of this configuration is documented in the referenced CCFD
+   correspondence and is a temporary condition pending development of Phase 3.
+
+   All utility easements, lot lines, and right-of-way limits shown on these Record Drawings are based on the
+   recorded final map (NFM-24-0118). Where a construction line differs from a mapped easement, the
+   mapped easement governs.
+
+   Storm drain as-built inverts, pipe sizes, rim elevations, and structure identifications shown on Sheet RD-2
+   have been verified by field survey after backfill and prior to pavement placement, in accordance with Clark
+    County Public Works Uniform Standard Specification requirements for record drawings.
+
+    Pavement section, curb and gutter, sidewalk, and pavement structural section as constructed match the
+    approved sections on the improvement plans except where noted. Minor curb tie-in deviations at station
+    transitions are shown on Sheet RD-4.
+
+    These Record Drawings are prepared for submission with the Phase 2 improvement acceptance package.
+    They supersede the construction issue set only for purposes of documenting the as-built condition; they
+    are not a design revision and do not release the contractor from any obligation under the improvement
+    agreement.
+
+    Contractor: Mesquite Basin Constructors, LLC (Phase 2 subdivision improvements).
+
+    Owner/Subdivider: Callaway Land Partners, 8880 W. Sunset Road, Suite 400, Las Vegas, NV 89148.
+
+
+
+                                Record-Drawing Certification (RD-1)
+
+I hereby certify that these Record Drawings for Desert Sage Ranch Phase 2 have been prepared under my
+direct supervision from field observations, contractor red-line markups, verified survey data, and Clark County
+construction inspection records, and that they accurately represent the improvements as constructed at the
+completion of Phase 2 construction, subject to the deviations expressly noted in red on the individual sheets.
+
+_________________________________ Wendell G. Hoback, P.E. Field Engineer of Record — Phase 2
+Sundial Engineering & Survey Nevada Professional Engineer Date: 02/17/2025
+
+[PE SEAL]
+
+_________________________________ Ilse Rodriguez, P.L.S. Surveyor of Record — Phase 2 As-Built
+Survey Sundial Engineering & Survey Date: 02/17/2025
+
+[PLS SEAL]
+
+
+
+                Sheet RD-2 — Phase 2 Storm Drain, Plan and Profile (As-Built)
+
+Scope of sheet. This sheet records the as-constructed condition of the Phase 2 storm drain trunk from the
+upstream terminal manhole at the north end of Phase 2 (Structure SD-12) to the outfall at the Phase 2
+detention basin (Structure SD-1), together with the lateral inlets serving Roadways A, B, and C.
+
+Plan view (top of sheet). The Phase 2 collection system is a single 24-inch and 30-inch reinforced concrete
+pipe trunk extending north-to-south along the centerline of Roadway A, with 18-inch RCP laterals at each
+intersection. All pipe sizes and alignments were constructed per the approved plans. Manhole and catch basin
+identifications have been retained from the improvement plan set (SD-1 through SD-14, CB-1 through
+CB-22).
+
+Profile view (bottom of sheet). Rim and invert elevations recorded by field survey after completion of pipe
+laying, with structures verified by dropping a rod inside the completed structure and shooting the invert. Values
+are tabulated below and annotated on the profile.
+
+As-built invert and rim elevations — trunk line.
+ Structure   Type          Station    Rim (Plan)   Rim          Inv       In Inv        In Inv    Out Inv     Out
+                                                   (As-Built)   (Plan)       (As-Built)    (Plan)     (As-Built)
+
+ SD-12       48" MH        10+00.00   2850.26      2850.24      —            —            2843.81     2843.77
+
+ SD-11       60" MH        11+42.15   2849.06      2849.04      2843.06      2843.02      2842.96     2842.90
+
+ SD-10       Type G CB     12+70.00   2847.81      2847.83      2842.11      2842.06      2842.01     2841.96
+
+ SD-9        60" MH        14+05.60   2846.36      2846.34      2841.36      2841.31      2841.26     2841.20
+
+ SD-8        60" MH        15+80.00   2844.86      2844.82      2840.16      2840.09      2840.06     2839.98
+
+ SD-7        Type G CB     17+22.40   2843.51      2843.54      2839.31      2839.24      2839.21     2839.15
+
+ SD-6        60" MH        18+90.00   2842.06      2842.01      2838.16      2838.09      2838.06     2837.98
+
+ SD-5        72" MH        20+45.00   2840.56      2840.51      2836.91      2836.83      2836.81     2836.72
+
+ SD-4        72" MH        22+18.30   2839.01      2838.95      2835.31      2835.22      2835.21     2835.11
+
+ SD-3        72" MH        23+90.00   2837.61      2837.57      2833.71      2833.61      2833.61     2833.50
+
+ SD-2        Headwall      25+40.00   —            —            2831.86      2831.75      2831.76     2831.64
+
+ SD-1        Outfall    to 25+80.00   —            —            2830.81      2830.67      —           —
+             basin
+
+
+Deviations noted in red.
+
+    • RED NOTE 1 (Sta. 15+80 to 17+22): Trunk invert lowered by an average of 0.07 ft below approved profile
+    between SD-8 and SD-7. Deviation results from tighter bell-and-spigot joint gap achieved by contractor.
+    Constructed slope 0.61% versus approved 0.60%. Reviewed by EOR; hydraulic grade line unaffected.
+    • RED NOTE 2 (Sta. 18+90): Manhole SD-6 shifted 0.9 ft south of plan station to clear a conflicting Phase
+    2 sanitary sewer lateral discovered during pothole. Alignment adjusted accordingly; no change to invert or
+    pipe size.
+    • RED NOTE 3 (Sta. 22+18, structure SD-4): Rim elevation constructed 0.06 ft below plan to match final
+    pavement grade following a superelevation smoothing pass. No change to invert.
+    • RED NOTE 4 (Sta. 25+40, headwall): Outfall headwall wing wall constructed with an additional 6 inches
+    of embedment into the basin side slope; approved by inspector on 01/22/2025 inspection.
+
+Lateral connections. Roadway B laterals (CB-8 through CB-12) and Roadway C laterals (CB-15 through
+CB-22) tie into the trunk at manholes SD-9, SD-7, SD-5, and SD-3 as shown. All lateral invert drops match
+the approved profile within 0.05 ft; individual lateral inverts are tabulated on Sheet RD-2 (right margin).
+
+Basin. The Phase 2 detention basin (dedicated tract at south end of subdivision) is a separate record drawing
+(see Phase 2 Basin As-Built, filed under the Phase 2 improvement acceptance package). Sheet RD-2 ends at
+the SD-1 outfall.
+
+
+
+  Sheet RD-3 — Phase 2 Street Plan and Profile (Roadway A and Roadway B), As-Built
+
+Roadway A — north-south collector, stationing south to north: Sta. 10+00 at the south
+boundary to Sta. 25+80 at the north boundary.
+Plan view records the as-constructed centerline alignment, right-of-way lines per recorded final map
+NFM-24-0118, edge of pavement, curb and gutter, sidewalk, and driveway apron locations at each Phase 2
+lot. Alignment as constructed matches the approved horizontal control within staked tolerances at every PC, PT,
+and BC.
+
+Profile view shows centerline finish grade as constructed against the approved design profile. Vertical curves
+labelled VC-A1 (Sta. 12+50 to 13+50, K = 30) and VC-A2 (Sta. 20+00 to 21+00, K = 32) constructed as
+designed.
+
+As-built centerline grade check points — Roadway A.
+
+ Station   Plan Grade                                        As-Built Grade            ∆ (ft)
+
+ 10+00     2850.76                                           2850.75                   −0.01
+
+ 12+50     2849.01                                           2849.02                   +0.01
+
+ 15+00     2847.06                                           2847.07                   +0.01
+
+ 17+50     2844.91                                           2844.88                   −0.03
+
+ 20+00     2843.06                                           2843.04                   −0.02
+
+ 22+50     2840.81                                           2840.79                   −0.02
+
+ 25+00     2838.66                                           2838.64                   −0.02
+
+ 25+80     2837.91                                           2837.90                   −0.01
+
+
+All deviations within Clark County Public Works USS pavement grade tolerance of ±0.05 ft.
+
+Roadway B — east-west local, Sta. 40+00 to 45+20.
+
+Roadway B constructed as designed. Curb returns at the Roadway A/Roadway B intersection (Sta. 15+80 A /
+Sta. 40+00 B) constructed with 25-ft return radii per the approved plan. Wheelchair ramps constructed to
+current PROWAG detectable warning standards; contractor red-line noted correction from the initial ramp cast
+at NW corner where cross slope was found to exceed 2.0% and was removed and replaced (see punch item
+RB-07, closed 12/18/2024).
+
+Pavement structural section — as constructed, both roadways.
+
+    • 3.0" Type III plantmix bituminous surface course
+    • 4.0" Type II plantmix bituminous base course
+    • 8.0" Type II aggregate base
+    • Subgrade compacted to 95% modified Proctor per geotechnical report
+
+Section confirmed by County density testing; test reports referenced in Phase 2 inspection records.
+
+Deviations noted in red.
+
+    • RED NOTE 5 (Roadway A, Sta. 17+50): Centerline finish grade constructed 0.03 ft below plan, within
+    tolerance. Adjustment made to preserve smooth vertical transition into VC-A1.
+    • RED NOTE 6 (Roadway B, Sta. 42+15): Sidewalk cross slope corrected in the field from an initial 2.4%
+    pour to 1.8% by grind and replacement of one 20-ft panel. Reflected in as-built.
+ Sheet RD-4 — Phase 2 Street Plan and Profile (Roadway C) and Curb Tie-In As-Builts
+
+Roadway C — east-west local, Sta. 50+00 to 54+80.
+
+Constructed as designed. Cul-de-sac at Sta. 54+80 built with a 45-ft radius per the approved plan; centerline
+grade at bulb held at 2839.16, matching plan within 0.02 ft.
+
+Curb tie-in details.
+
+The following curb and gutter tie-ins from Phase 2 construction to previously constructed elements are
+recorded on this sheet:
+
+    • Tie-in T-1: Roadway A at collector connection (Windmill Ln.). Curb and gutter tied to existing offsite
+    curb constructed and inspected under a separate County offsite improvement package. Elevation
+    transition constructed over a 12-ft grind-and-pave taper; no vertical bump.
+    Detail retained from approved plan sheet C-7.
+    • Tie-in T-2: Roadway B east terminus at temporary barricade. Curb and gutter constructed to a
+    compliant Type 3 barricade at the east right-of-way line where Roadway B stubs to a future phase (not
+    built under Phase 2). Barricade installed with reflectorized panels per MUTCD.
+    • Tie-in T-3: Roadway A south terminus at temporary construction stub, Sta. 10+00. Curb and gutter
+    transitions from Roadway A cross section to a temporary asphalt taper at the north edge of built Phase 2
+    area — see Sheet RD-5.
+
+Pavement structural section — Roadway C: as Roadway A/B, above.
+
+Deviations noted in red.
+
+    • RED NOTE 7 (Roadway C, cul-de-sac): One catch basin (CB-21) rotated 12 degrees clockwise from
+    plan orientation to clear a water service tap. No effect on grade or capacity.
+    • RED NOTE 8 (Tie-in T-1): Longitudinal joint between new Phase 2 curb and existing offsite curb sealed
+    with a hot-pour joint sealant not shown on plans but required by County inspector for durability. Accepted
+    on 01/29/2025 inspection.
+
+
+
+   Sheet RD-5 — South Boundary: Temporary Construction Stub (Phase 3 Connection)
+
+Location and purpose.
+
+At the south boundary of the built Phase 2 area, at the south terminus of Roadway A (Sta. 10+00, matching the
+north subdivision line of the Phase 2 built area as shown on recorded final map NFM-24-0118), a
+TEMPORARY CONSTRUCTION STUB — PHASE 3 CONNECTION has been constructed. The temporary
+construction stub extends south from Sta. 10+00 into the currently undeveloped Phase 3 parcel and provides the
+secondary point of access for Phase 2 while Phase 3 remains undeveloped.
+
+As-built configuration.
+
+    • Extends approximately 180 feet north of the built Phase 2 curb line into the Phase 3 remainder parcel,
+    terminating at a graded gravel turnaround inside the Phase 3 area.
+    • Constructed cross section: 24 feet of driving surface, asphalt paved to Roadway A pavement structural
+    section, without curb and gutter or sidewalk; graded shoulders both sides.
+    • Grade tied to Roadway A at Sta. 10+00 (elevation 2850.75 as constructed) and falls approximately 0.8% to
+    the north over the 180-ft length.
+    • Constructed on the Phase 3 parcel with the consent of Callaway Land Partners, as owner of the Phase 3
+    remainder, under a construction license reflected in the Phase 2 improvement agreement package.
+
+Signage and marking as constructed.
+
+    • Type 3 barricade with reflectorized panels installed at the north end of the stub at the entry to the graded
+    turnaround.
+    • "NO OUTLET" sign (MUTCD W14-2) posted at Sta. 10+00 on Roadway A, facing traffic entering the stub
+    from the south.
+    • "EMERGENCY / CONSTRUCTION ACCESS ONLY" placard posted on the barricade at the north
+    terminus.
+    • Reflective delineators at 50-ft intervals along both edges of the stub.
+
+Status designation.
+
+This element is expressly designated TEMPORARY on the record drawing. It exists to provide the secondary
+point of access for Phase 2 during the interval that the Phase 3 parcel remains undeveloped. Removal and
+replacement with the Phase 3 improvement package is anticipated at Phase 3 buildout; disposition of the
+constructed section at that time will be handled under the Phase 3 improvement plans and is outside the scope
+of this record set.
+
+Reference to fire access approval.
+
+The temporary construction stub was reviewed by the Clark County Fire Department in advance of Phase 2
+construction. See Phase 2 fire access approval issued by Capt. Emmett Roark, Fire Plans Examiner, CCFD,
+correspondence dated 06/12/2023 (CCFD File No. FPB-2023-0417). That correspondence, together with the
+marked access exhibit accompanying it, is the operative fire access approval for Phase 2 and is filed under
+Correspondence/Agency in the Phase 2 record.
+
+Deviations noted in red.
+
+    • RED NOTE 9 (Stub Sta. 10+00 to 11+80): Stub centerline holds Roadway A centerline projection through
+    the transition; north 40 feet of stub graded 0.3 ft high relative to preliminary blueline to shed water back into
+    the Phase 2 catch basin at CB-1 rather than pond on Phase 3 ground. Approved by inspector 02/04/2025.
+    • RED NOTE 10 (North terminus turnaround): Graded turnaround increased from 40-ft diameter shown
+    on the construction sketch to 50-ft diameter to accommodate CCFD ladder truck turning template
+    confirmed at pre-construction meeting. Constructed as increased.
+
+
+End of set — Sheets RD-1 through RD-5.
+
+Sundial Engineering & Survey · Job No. 2201-03 · Desert Sage Ranch Phase 2 — Record Drawings (As-Built)
+· 02/2025
+

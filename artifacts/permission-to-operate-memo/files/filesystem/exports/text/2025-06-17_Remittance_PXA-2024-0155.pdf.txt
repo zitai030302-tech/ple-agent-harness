@@ -1,0 +1,29 @@
+FILE: /filesystem/Queue/Remittances/2025-06-17_Remittance_PXA-2024-0155.pdf
+PAGES: 1
+--- PAGE 1 ---
+HARBORSTONE COMMERCIAL BANK
+Remittance Advice
+Date: 06/17/2025  ·  Advice no. RA-2025-041907
+To: Alleniom Utilities — Accounts Receivable
+EIN 36-4820917
+On behalf of: Grantsford Industrial Park LP (customer account 55-731408)
+Reference
+Description
+Invoice date
+Amount
+PXA-2024-0155
+— DER construction
+WO
+Interconnection construction work
+order — settlement
+04/09/2025
+$22,750.00
+TOTAL REMITTED
+$22,750.00
+Payment method: ACH  ·  Value date: 06/17/2025  ·  Trace number: 021000021-HRBS-4489026175
+Notes: Full settlement of construction work-order balance.
+Please apply to the work order referenced above.
+payments.ops@harborstonebank.com
+Harborstone Commercial Bank  ·  Corporate Payments Operations  ·  1440 Charter Way, Halston, Alleron 02HA  · 
+4200 Veldmere Boulevard, Halston, Alleron 01HA
+

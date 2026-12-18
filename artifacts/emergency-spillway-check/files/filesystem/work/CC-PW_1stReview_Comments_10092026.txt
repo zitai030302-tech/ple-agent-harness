@@ -1,0 +1,272 @@
+                            CLARK COUNTY PUBLIC WORKS
+
+                                    Development Review Division
+
+500 S. Grand Central Parkway, 3rd Floor · Las Vegas, Nevada 89155 Telephone: (702) 455-6000 ·
+www.clarkcountynv.gov/publicworks
+
+
+October 9, 2026
+
+Max Braddock, PM Sundial Engineering & Survey 4720 S. Rainbow Blvd., Suite 210 Las Vegas, NV 89103
+
+RE: Desert Sage Ranch Phase 3 — First-Round Plan Check Comments Improvement Plans: IP-26-100288
+Final Map: FM-26-100290 First Submittal Received: 08/21/2026 Related Tentative Map: TM-22-500041 APN:
+177-27-201-001
+
+Dear Mr. Braddock:
+
+Development Review has completed the first-round plan check of the Desert Sage Ranch Phase 3 improvement
+plan set (Sheets C-1 through C-9), the associated final map, and the supporting studies transmitted with the
+08/21/2026 submittal. The plans have been circulated to Grading and Drainage, Landscape, Fire Access (via
+the Clark County Fire Department), Utilities (via the appropriate purveyors), and Mapping (via the County
+Surveyor).
+
+Comments are organized in two parts:
+
+    • General Comments are binding and must be resolved before Public Works can recommend approval.
+    Please respond to each item in the Response column and return the annotated matrix with the resubmittal
+    package. Where a comment calls for a plan revision, mark the corresponding sheet with a revision triangle
+    and update the revision block.
+    • Advisory Comments are informational only and do not require a written response. They are provided so
+    that the design team is aware of items the reviewer noted that may affect future submittals, construction
+    inspection, or acceptance.
+
+The next submittal should include (i) the annotated comment matrix, (ii) a red-lined set showing every change,
+(iii) a clean set of revised sheets, and (iv) any revised or reissued supporting documents referenced below.
+Please cite this letter by its application numbers on the transmittal.
+
+If any comment is unclear or the design team believes an alternative approach is warranted, please contact the
+undersigned before resubmittal to discuss.
+
+
+
+                                        GENERAL COMMENTS
+
+Response to each item is required. Items must be resolved before plan approval.
+
+
+
+Grading and Drainage
+Item   Comment                                                                                        Response
+
+G-1    Provide a grading and drainage narrative on Sheet C-1 identifying design storm,
+       hydrologic method, tributary areas, and outfall in a form consistent with the approved
+       master drainage study for the subdivision. Cross-reference the master study by title and
+       date on the cover sheet.
+
+G-2    Show existing contours at 1-foot interval a minimum of 50 feet beyond the boundary on
+       Sheets C-4 through C-7. Contours currently terminate at the boundary and do not permit
+       verification of offsite tie-in along the north and east limits.
+
+G-3    The basin summary block on Sheet C-9 shall state the required allocation, the volume
+       provided, and reference the governing accepted district study by title and date.
+
+G-4    The emergency spillway shown on Sheet C-9 lacks freeboard dimensioning and
+       downstream apron details. Provide sizing calculations, spillway section, and erosion
+       protection consistent with the RFCD Hydrologic Criteria and Drainage Design Manual.
+
+G-5    Storm drain plan and profile (Sheet C-8): show hydraulic and energy grade lines through
+       all structures for the design storm. Confirm minimum cover over the pipe at Sta. 4+80
+       (currently scales at approximately 2.6 feet against a 3.0-foot minimum for the pipe class
+       shown).
+
+G-6    Provide inlet capacity calculations for each on-grade and sag inlet. The gutter spread at
+       the low point at Windmill Ln. and Desert Sage Pkwy. appears to exceed the half-street
+       width
+       criterion in the Uniform Standard Drawings. Revise as required.
+G-7    Show the tie-in to the Phase 2 temporary construction stub at the north boundary on
+       Sheets C-4 and C-8. Include a note and detail addressing removal of the temporary end
+       structure, matching of inverts, and restoration of pavement in the Phase 2 right-of-way.
+
+G-8    Erosion and sediment control plan is not included in this submittal. Provide a
+       stand-alone ESC sheet consistent with the Construction Site BMP Manual and identify
+       coverage under NDEP General Permit NVR100000 and provide the applicable NOI
+       number.
+
+
+
+
+Landscape
+
+Item   Comment                                                                                        Response
+
+L-1    Landscape sheets L-1 through L-4 must be sealed by the landscape architect of record
+       on the resubmittal. Current sheets bear an unsigned seal block.
+
+L-2    Provide the turf classification analysis and supporting tabulation required by the
+       applicable code standard and SNWA guidance for turf areas within the common-area
+       park. Include area, category, and configuration for each turf hydrozone.
+
+L-3    The compliance note on Sheet L-1 shall be revised to cite the applicable code standard
+       and to address the functional turf classification requirements of Title 30 sec. 30.64.030(j)
+       for all turf areas within common-area parcels. Provide the revised note with the
+       resubmittal.
+
+L-4    Street frontage planting shall meet the Title 30 ch. 30.64 standard of one (1) tree per
+       twenty (20) linear feet of street frontage. Based on 4,160 linear feet of frontage, 208
+       trees are required; 58 trees are shown. Provide revised planting plan and a revised
+       annual irrigation demand with the resubmittal.
+
+L-5    Streetscape sections on Sheet L-2 do not dimension the setback of planting from face of
+       curb. Confirm no turf is placed within ten (10) feet of a street or curb per Title 30 sec.
+       30.64.030(j) and dimension the desert-planting strip on each typical section.
+ Item       Comment                                                                                      Response
+
+ L-6        Update the plant schedule on Sheet L-1 so that quantities in the schedule match the
+            quantities plotted on the plan. Current schedule totals do not agree with the graphic
+            count on L-2 and L-3.
+
+
+
+
+Fire Access
+
+ Item       Comment                                                                                      Response
+
+ F-1        Confirm that the Phase 3 improvement plan provides a permanent second point of
+            access satisfying current CCFD two-point access requirements for the Phase 3 buildout
+            condition. Document the basis for compliance and reference all applicable prior CCFD
+            correspondence. Show the proposed alignment, cross-section, and connection to the
+            arterial network on Sheet C-2.
+
+ F-2        Provide fire apparatus turning-movement exhibits at the two proposed cul-de-sac
+            terminations at the east limit. Cul-de-sac inside radius appears to be less than the
+            45-foot minimum for the apparatus template.
+
+ F-3        Show fire hydrant locations, spacing, and flow assumptions on the wet utility plans
+            prepared under separate cover. Maximum
+            spacing along interior residential streets shall not exceed 500 feet, with hydrants within
+            250 feet of the farthest lot corner.
+ F-4        Provide the required "NO PARKING – FIRE LANE" signage plan for all street segments
+            narrower than 32 feet face-to-face and for all designated aerial apparatus access at the
+            common-area park.
+
+
+
+
+Utilities
+
+ Item       Comment                                                                                      Response
+
+ U-1        Include the composite dry utility plan under the same cover as the improvement plan set
+            at resubmittal, or reference it by title and date on Sheet C-1. The joint-trench alignment
+            along the north boundary must be shown on the storm drain plan so that conflicts with
+            the recorded dry utility easement across the Phase 3 remainder are apparent and
+            resolved.
+
+ U-2        Provide current will-serve and capacity confirmation letters from all applicable utility
+            agencies with the resubmittal package. The reviewer must be able to confirm that all
+            agency confirmations are current at the time of plan approval.
+
+ U-3        Show sewer main size, slope, and rim/invert elevations at every manhole on the wet
+            utility plans prepared under separate cover, and cross-reference them on the improvement
+            plan set.
+ U-4        Confirm minimum horizontal separation of ten (10) feet between the water main and the
+            sanitary sewer main, and vertical separation of eighteen (18) inches at all crossings,
+            consistent with the Uniform Design and Construction Standards for Potable Water
+            Distribution Systems (Southern Nevada). Callout the crossings at Sta. 3+15 and Sta.
+            7+90 of Desert Sage Pkwy.
+
+ U-5        Confirm that the improvement plan base file incorporates all easements and dedications
+            of record affecting the Phase 3 remainder parcel. Where the storm drain or other
+            proposed improvement is in the vicinity of an easement of record, demonstrate
+            coordination with the affected grantees on the resubmittal.
+Mapping
+
+ Item    Comment                                                                                        Response
+
+ M-1     The final map for Phase 3 is a successive final map in the TM-22-500041 series.
+         Applicant is advised to confirm the applicable presentation deadline under NRS 278.360
+         with Comprehensive Planning and to schedule the recordation with adequate margin
+         before that deadline. Failure to timely present the map terminates all proceedings
+         relating to the subdivision.
+
+ M-2     Show all easements of record on the boundary and interior sheets. Confirm the base file
+         has been updated to reflect all recorded instruments affecting the Phase 3 remainder
+         parcel; identify the source recording reference for each easement plotted.
+
+ M-3     Basis of Bearings statement on Sheet 1 does not match the Basis of Bearings on the
+         Phase 1 & 2 recorded map. Reconcile and revise.
+
+ M-4     Provide preliminary title report of current date (within six (6) months of resubmittal) with
+         the resubmittal package. The Schedule B exceptions must be plotted on the map or
+         addressed in a written response.
+
+ M-5     Owner's Certificate and Dedication block must be completed with the current authorized
+         signatory for Callaway Land Partners; the notary acknowledgment shall be in the current
+         statutory form for Nevada.
+
+ M-6     County Surveyor's Certificate, Zoning Approval, Division of Water Resources approval,
+         and Southern Nevada Health District certificate blocks are shown but not addressed.
+         These will be routed for signature after technical review; ensure spacing and format
+         match current County templates.
+
+ M-7     Provide closure sheets and geometric calculations for review by the County Surveyor.
+         Lot closure precision shall meet the standard set in the Clark County Land Surveyor's
+         Manual. Include a curve and line table cross-referenced to the map faces.
+
+
+
+
+                                             ADVISORY COMMENTS
+
+For information only. No written response required.
+
+ Item    Comment                                                                                        Response
+
+ A-1     The recorded dry utility easement along the north boundary of the Phase 3 remainder (informational)
+         parcel is a private easement in favor of the utility grantees named on the recorded map.
+         Any request to modify or vacate the easement is a separate process from the
+         improvement plan and final map applications and would require the joinder of the utility
+         grantees.
+
+ A-2     Applicant is reminded that acceptance of Phase 3 improvements is a separate action (informational)
+         from recordation of the final map. The improvement plan approval, security posting,
+         permit, construction, and inspection sequence is set out in the current Public Works
+         Development Handbook.
+
+ A-3     Applicant is reminded to review applicable conditions of approval before resubmitting (informational)
+         landscape revisions. Any revision that materially changes the approved plan character
+         may require additional process steps before plan approval can proceed. Applicant is
+         encouraged to coordinate with Comprehensive Planning ahead of the resubmittal.
+
+ A-4     Applicant should confirm that all utility capacity confirmation letters are current at the (informational)
+         time of plan approval.
+ Item     Comment                                                                                Response
+
+ A-5      Applicant should verify current NDEP NVR100000 authorization status for Phase 3 prior (informational)
+          to commencing grading. The current cycle of the general permit does not itself establish
+          or cancel site-specific coverage.
+
+ A-6      Applicant is reminded that the engineer's estimate of probable cost forms the basis of (informational)
+          the performance security to be posted prior to permit issuance. Provide the current
+          itemized estimate with the resubmittal so the surety amount can be confirmed at
+          approval.
+
+
+
+
+Resubmittal Instructions
+
+Resubmittals shall be delivered to the Development Review counter at 500 S. Grand Central Parkway, 3rd
+Floor, marked with both application numbers (IP-26-100288 and FM-26-100290) on the transmittal. Digital sets
+shall be submitted through the ePlans portal in accordance with the current file-naming convention.
+
+Comments carried forward from this letter that are not addressed at resubmittal will be repeated in the
+second-round comment matrix. Second-round review is generally completed within twenty (20) business days of
+receipt of a complete resubmittal, subject to workload.
+
+Please direct technical questions on this letter to the undersigned.
+
+Respectfully,
+
+
+
+Dale Yeoman, PE Civil Plans Examiner Clark County Public Works — Development Review Direct: (702)
+555-4110 Email: dale.yeoman@clarkcountynv.gov Nevada PE #17832
+
+cc: File — IP-26-100288 / FM-26-100290 Clark County Comprehensive Planning (O. Marchetti) Clark County
+Fire Department (Capt. E. Roark) Clark County Water Reclamation District (V. Alarid) Regional Flood Control
+District Callaway Land Partners (G. Nokes)
+

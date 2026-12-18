@@ -1,0 +1,35 @@
+FILE: /filesystem/Queue/Withdrawal_Notice_Log.xlsx
+SHEETS: Withdrawal Notice Log
+--- SHEET Withdrawal Notice Log state=visible max=34x8 ---
+Withdrawal Notice Log |  |  |  |  |  |  | 
+Alleniom Utilities — DER Interconnection Program |  |  |  |  |  | Holidays | 
+Interconnection Studies Queue Administration |  |  |  |  |  | 2025-05-26T00:00:00 | Memorial Day
+ |  |  |  |  |  | 2025-06-19T00:00:00 | Juneteenth
+Register: | Notices of Impending Withdrawal/Cancellation (Tariff §12.4) |  |  |  |  | 2025-07-04T00:00:00 | Independence Day
+Maintained by: | Interconnection Studies — M. Vellanki |  |  |  |  |  | 
+Source system: | ICQ (Interconnection Queue) — Notices module |  |  |  |  |  | 
+As of: | 2025-07-14T00:00:00 |  |  |  |  |  | 
+Doc no.: | ICQ-WNL-STANDING |  |  |  |  |  | 
+Rev: | 2025.28 |  |  |  |  |  | 
+Owner: | Meera Vellanki |  |  |  |  |  | 
+Notices Register |  |  |  |  |  |  | 
+Project ID | Prepared Date | Sent Date | Method | Response Deadline |  |  | 
+PXA-2024-0161 | 2025-04-17T00:00:00 | 2025-04-22T00:00:00 | certified mail | =WORKDAY(C15,30,$G$3:$G$5) |  |  | 
+PXA-2024-0182 | 2025-04-24T00:00:00 | 2025-04-29T00:00:00 | certified mail | =WORKDAY(C16,30,$G$3:$G$5) |  |  | 
+PXA-2024-0224 | 2025-05-01T00:00:00 | 2025-05-06T00:00:00 | email | =WORKDAY(C17,30,$G$3:$G$5) |  |  | 
+PXA-2024-0267 | 2025-05-12T00:00:00 | 2025-05-15T00:00:00 | certified mail | =WORKDAY(C18,30,$G$3:$G$5) |  |  | 
+PXA-2024-0301 | 2025-05-22T00:00:00 | 2025-05-27T00:00:00 | email | =WORKDAY(C19,30,$G$3:$G$5) |  |  | 
+PXA-2024-0388 | 2025-05-12T00:00:00 |  | certified mail |  |  |  | 
+PXA-2024-0447 | 2025-05-20T00:00:00 |  | certified mail |  |  |  | 
+PXA-2024-0512 | 2025-06-04T00:00:00 | 2025-06-09T00:00:00 | certified mail | =WORKDAY(C22,30,$G$3:$G$5) |  |  | 
+PXA-2025-0033 | 2025-06-10T00:00:00 | 2025-06-15T00:00:00 | email | =WORKDAY(C23,30,$G$3:$G$5) |  |  | 
+PXA-2025-0074 | 2025-06-17T00:00:00 | 2025-06-22T00:00:00 | certified mail | =WORKDAY(C24,30,$G$3:$G$5) |  |  | 
+PXA-2025-0092 | 2025-06-24T00:00:00 |  | email |  |  |  | 
+PXA-2025-0119 | 2025-07-02T00:00:00 |  | certified mail |  |  |  | 
+Legend |  |  |  |  |  |  | 
+Column | Definition |  |  |  |  |  | 
+Project ID | ICQ application identifier |  |  |  |  |  | 
+Prepared Date | Date the notice was drafted and packaged by Interconnection Studies |  |  |  |  |  | 
+Sent Date | Date the notice was released to the applicant of record |  |  |  |  |  | 
+Method | Delivery channel of record (certified mail or email) |  |  |  |  |  | 
+Response Deadline | Sent Date + 30 business days per Tariff §12.4; excludes Memorial Day (05/26/2025), Juneteenth (06/19/2025), Independence Day (07/04/2025) |  |  |  |  |  | 

@@ -1,0 +1,1 @@
+The model endpoint became unavailable before a final summary could be written; the deliverables on disk are the submission.
