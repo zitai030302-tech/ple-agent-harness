@@ -20,4 +20,9 @@ install: >-
 serve: /opt/harness/venv/bin/python {src}/serve.py
 env:
   COMPACT_AT_TOKENS: "100000"
-  AGENT_BUDGET_SEC: "16200"
+  # 2 h work budget (was 16200 = 4.5 h). Evidence: official top model/harness
+  # pairs average 40-90 min/task; our dev runs averaged 2.72 h/task with a
+  # negative score-vs-time correlation (r=-0.35), i.e. extra hours were spent
+  # re-reading, not scoring. A/B subset run must validate before final freeze;
+  # revert to 16200 if scores drop. Code default stays 16200; this env wins.
+  AGENT_BUDGET_SEC: "7200"

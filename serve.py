@@ -35,6 +35,7 @@ instead of at the task deadline. `0` disables the cap.
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import os
 import posixpath
@@ -183,6 +184,347 @@ def should_gate(gated: bool, budget_left: float) -> bool:
   return not gated and budget_left >= 600
 
 
+# --- Iteration round 2 (2026-12-19): harness-side deterministic deliverable
+# hard check + input digest injection. Motivated by competitor research
+# (input translation / conflict scan / deterministic checkers) and our own
+# empty-delivery zero (seismic-diaphragm-shear) despite the soft gate above:
+# the agent's self-report is not evidence, so the harness execs in the task
+# container itself. Both features are env-switchable for A/B runs
+# (PLE_HARD_GATE=0 / PLE_DIGEST=0) and degrade to the old behaviour on any
+# failure.
+HARD_GATE = os.environ.get("PLE_HARD_GATE", "1") not in ("0", "false", "False")
+DIGEST_ENABLED = os.environ.get("PLE_DIGEST", "1") not in ("0", "false", "False")
+DIGEST_MAX_CHARS = int(os.environ.get("PLE_DIGEST_MAX_CHARS", "40000"))
+MAX_GATE_BOUNCES = 2
+
+_DELIVERABLE_EXTS = (
+    "pdf|docx|xlsx|xls|csv|tsv|zip|ifc|ifczip|dxf|dwg|json|md|txt|png|"
+    "jpg|jpeg|py|pptx|xml|html|step|stp|iges|igs"
+)
+_PATH_RE = re.compile(
+    r"(?<![\w@.-])("
+    r"(?:/[\w.@+~-]+)+"
+    r"|(?:[\w.@+~-]+/)+[\w.@+~-]+"
+    r"|[\w][\w.@+~-]*\.(?:" + _DELIVERABLE_EXTS + r")"
+    r")(?![\w-])",
+    re.I,
+)
+# Words that mark a path in the instruction as something to produce (as
+# opposed to an input file that merely gets mentioned). Input paths that
+# slip through are harmless: they exist, so the hard check passes them.
+_PRODUCE_RE = re.compile(
+    r"deliver|output|submit|submission|save|write|create|produce|provide|"
+    r"named|upload|export|generate|prepare|required|place|store|put\b|"
+    r"file called|report to|memo to",
+    re.I,
+)
+_MCP_CLAIM_RE = re.compile(
+    r"\bMCP\b|app state|submitted (via|through|in) the|"
+    r"entered (via|through|in) the|recorded in the (app|system|portal)",
+    re.I,
+)
+
+
+def parse_deliverable_paths(
+    text: str, *, keyword_only: bool = False, cap: int = 24
+) -> list[str]:
+  """Extracts plausible deliverable file paths from instruction/summary text.
+
+  Args:
+    text: Task instruction or the agent's finish summary.
+    keyword_only: Keep only paths near produce/output wording (used for the
+      instruction, which also names many input files).
+    cap: Maximum paths returned.
+
+  Returns:
+    Deduplicated paths in order of appearance. Globs, placeholders, URLs
+    and bare version-like tokens are excluded.
+  """
+  out: list[str] = []
+  for m in _PATH_RE.finditer(text or ""):
+    path = m.group(1).strip("`'\".,;:()[]")
+    if (
+        not path
+        or path in out
+        or any(c in path for c in "*{}<>$|")
+        or path.lower().startswith(("http", "www."))
+        or re.fullmatch(r"[\d.]+", path)
+        or path.rsplit(".", 1)[-1].lower() in ("com", "org", "net", "io")
+        or "://" in text[max(0, m.start() - 12):m.start() + 2]
+        or any(seg.rsplit(".", 1)[-1].lower() in ("com", "org", "net", "io")
+               for seg in path.split("/")[:-1])
+    ):
+      continue
+    if keyword_only:
+      window = text[max(0, m.start() - 200):m.start()]
+      if not _PRODUCE_RE.search(window):
+        continue
+    out.append(path)
+    if len(out) >= cap:
+      break
+  return out
+
+
+# Run inside the task container (stdlib only) via `session.exec`. Reads a
+# base64 JSON config {paths, since} from argv[1] and prints one JSON line:
+# per-path existence/size/zip-CRC verdicts plus recently modified files.
+HARD_CHECK_SCRIPT = r"""
+import base64, json, os, sys, zipfile
+cfg = json.loads(base64.b64decode(sys.argv[1]))
+checked = []
+for p in cfg["paths"]:
+    info = {"path": p, "exists": False, "size": 0, "is_dir": False,
+            "entries": 0, "zip_ok": None}
+    try:
+        st = os.stat(p)
+        info["exists"] = True
+        info["size"] = st.st_size
+        info["is_dir"] = os.path.isdir(p)
+        if info["is_dir"]:
+            info["entries"] = len(os.listdir(p))
+        elif p.lower().endswith((".zip", ".xlsx", ".docx", ".pptx")):
+            try:
+                with zipfile.ZipFile(p) as z:
+                    info["zip_ok"] = z.testzip() is None
+            except Exception:
+                info["zip_ok"] = False
+    except OSError:
+        pass
+    checked.append(info)
+recent, seen = [], 0
+for root, dirs, files in os.walk("."):
+    dirs[:] = [d for d in dirs if d not in
+               (".git", "__pycache__", "node_modules", ".venv")]
+    if root.count(os.sep) > 7:
+        dirs[:] = []
+        continue
+    for name in files:
+        seen += 1
+        if seen > 30000:
+            break
+        fp = os.path.join(root, name)
+        try:
+            st = os.stat(fp)
+        except OSError:
+            continue
+        if st.st_size > 0 and st.st_mtime >= cfg["since"] - 120:
+            recent.append({"path": fp[2:] if fp.startswith("./") else fp,
+                           "size": st.st_size, "mtime": st.st_mtime})
+recent.sort(key=lambda r: -r["mtime"])
+print(json.dumps({"checked": checked, "recent": recent[:30]}))
+"""
+
+
+def evaluate_hard_check(
+    data: dict[str, Any], named_paths: list[str], summary: str
+) -> tuple[bool, str]:
+  """Judges a hard-check result and formats the report for the agent.
+
+  Args:
+    data: Parsed JSON from HARD_CHECK_SCRIPT.
+    named_paths: Paths the instruction/summary claim as deliverables.
+    summary: The agent's finish summary (for MCP-delivery claims).
+
+  Returns:
+    (ok, report). ok is False when a named path is missing/empty/corrupt,
+    or when nothing is named and no recent non-empty file exists (unless
+    the summary credibly claims delivery through an MCP app, which leaves
+    no file -- seen in dev runs scoring 0.955 with zero files).
+  """
+  problems: list[str] = []
+  lines = ["Harness deliverable check (run by the harness itself in the "
+           "container; this is measured, not your self-report):"]
+  checked = {c["path"]: c for c in data.get("checked") or []}
+  for path in named_paths:
+    c = checked.get(path) or {}
+    if not c.get("exists"):
+      problems.append(f"MISSING: {path}")
+      lines.append(f"- MISSING (does not exist): {path}")
+    elif c.get("is_dir") and not c.get("entries"):
+      problems.append(f"EMPTY DIR: {path}")
+      lines.append(f"- EMPTY DIRECTORY: {path}")
+    elif not c.get("is_dir") and not c.get("size"):
+      problems.append(f"EMPTY: {path}")
+      lines.append(f"- EMPTY FILE (0 bytes): {path}")
+    elif c.get("zip_ok") is False:
+      problems.append(f"CORRUPT ZIP: {path}")
+      lines.append(f"- CORRUPT (zip CRC/open failed): {path}")
+    else:
+      lines.append(f"- OK: {path} ({c.get('size', 0)} bytes)")
+  recent = data.get("recent") or []
+  if recent:
+    lines.append("Recently modified non-empty files:")
+    lines += [f"- {r['path']} ({r['size']} bytes)" for r in recent[:10]]
+  if not named_paths and not recent:
+    if _MCP_CLAIM_RE.search(summary or ""):
+      lines.append(
+          "No deliverable files found, but your summary claims delivery "
+          "through the task's app/MCP state; accepting that claim.")
+    else:
+      problems.append("no deliverable named and no recent files")
+      lines.append(
+          "- No deliverable path was named in your summary and no "
+          "recently modified non-empty file exists in the working tree.")
+  if problems:
+    lines.append(
+        "Do not finish yet. Create/fix the deliverable file(s) at the "
+        "exact required path(s) above (or, if delivery is through the "
+        "task's MCP app state rather than files, say so explicitly), "
+        "verify with ls -l, then finish again with a summary naming "
+        "each delivered path.")
+  return not problems, "\n".join(lines)
+
+
+# Input digest: stdlib-only scan run in the container at task start. Gives
+# the model the file census, small tables in full, verbatim conflict lines
+# (superseded/RFI/record-set/...), rule lines (shall/must/limits), PDF first
+# pages when pdftotext exists, DXF layer/label census and xlsx sheet names.
+# Every section is capped and failure-isolated; the harness clips the total.
+DIGEST_SCRIPT = r"""
+import collections, os, re, shutil, subprocess, sys, zipfile
+
+CONFLICT = re.compile(
+    r"superseded|differ|record set|not for construction|\bvoid\b|addendum|"
+    r"errata|governing|prevails|as[- ]built|erected|replaced by|do not use|"
+    r"obsolete|\bRFI\b", re.I)
+RULE = re.compile(
+    r"\bshall\b|\bmust\b|required|minimum|maximum|not exceed|at least|"
+    r"at most|\u2264|\u2265|tolerance|shall not", re.I)
+SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv"}
+files = []
+for root, dirs, names in os.walk("."):
+    dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")]
+    if root.count(os.sep) > 6:
+        dirs[:] = []
+        continue
+    for n in names:
+        fp = os.path.join(root, n)
+        try:
+            files.append((fp[2:] if fp.startswith("./") else fp,
+                          os.path.getsize(fp)))
+        except OSError:
+            pass
+        if len(files) >= 5000:
+            break
+files.sort()
+out = []
+counts = collections.Counter(
+    os.path.splitext(f)[1].lower() or "(none)" for f, _ in files)
+out.append("== File census: %d files, %.1f MB ==" % (
+    len(files), sum(s for _, s in files) / 1e6))
+out.append("by extension: " + ", ".join(
+    "%s x%d" % kv for kv in counts.most_common(20)))
+out.append("\n".join("%s (%d B)" % (f, s) for f, s in files[:120]))
+if len(files) > 120:
+    out.append("... and %d more files" % (len(files) - 120))
+
+conflict, rule, seen_lines = [], [], set()
+def scan(source, text):
+    for i, line in enumerate(text.splitlines(), 1):
+        line = line.strip()
+        if not line or len(line) > 300 or line in seen_lines:
+            continue
+        if CONFLICT.search(line) and len(conflict) < 70:
+            seen_lines.add(line)
+            conflict.append("%s:%d: %s" % (source, i, line[:240]))
+        elif RULE.search(line) and len(rule) < 70:
+            seen_lines.add(line)
+            rule.append("%s:%d: %s" % (source, i, line[:240]))
+
+def read_text(path, limit):
+    try:
+        with open(path, "rb") as fh:
+            data = fh.read(limit)
+    except OSError:
+        return ""
+    if b"\0" in data[:4096]:
+        return ""
+    return data.decode("utf-8", "replace")
+
+tables, table_chars = [], 0
+for f, size in files:
+    ext = os.path.splitext(f)[1].lower()
+    if ext in (".md", ".txt", ".csv", ".tsv", ".json", ".xml") and size <= 300000:
+        text = read_text(f, 300000)
+        if text:
+            scan(f, text)
+            if ext in (".csv", ".tsv", ".md", ".txt") and size <= 16000 \
+                    and table_chars < 12000:
+                tables.append("--- %s ---\n%s" % (f, text[:4000]))
+                table_chars += min(len(text), 4000)
+
+pdf_texts = []
+if shutil.which("pdftotext"):
+    pdfs = [f for f, _ in files if f.lower().endswith(".pdf")][:6]
+    total = 0
+    for f in pdfs:
+        try:
+            r = subprocess.run(
+                ["pdftotext", "-f", "1", "-l", "6", "-layout", f, "-"],
+                capture_output=True, timeout=10)
+            text = r.stdout.decode("utf-8", "replace")
+        except Exception:
+            text = ""
+        if text.strip():
+            scan(f + " (pdf)", text)
+            if total < 8000:
+                pdf_texts.append("--- %s (first pages) ---\n%s"
+                                 % (f, text[:2000]))
+                total += min(len(text), 2000)
+
+dxf_notes = []
+for f, size in [x for x in files if x[0].lower().endswith(".dxf")][:3]:
+    if size > 5000000:
+        continue
+    text = read_text(f, 5000000)
+    if not text:
+        continue
+    lines = text.splitlines()
+    entities, layers, labels = collections.Counter(), collections.Counter(), []
+    entity = ""
+    for i in range(0, len(lines) - 1, 2):
+        code, value = lines[i].strip(), lines[i + 1].strip()
+        if code == "0":
+            entity = value
+            entities[value] += 1
+        elif code == "8" and value:
+            layers[value] += 1
+        elif code == "1" and entity in ("TEXT", "MTEXT", "ATTRIB") \
+                and value and len(labels) < 40:
+            labels.append(value[:80])
+    dxf_notes.append(
+        "%s: entities %s; layers %s; labels %s" % (
+            f, dict(entities.most_common(12)),
+            dict(layers.most_common(20)), labels))
+
+xlsx_notes = []
+for f, _ in [x for x in files if x[0].lower().endswith(".xlsx")][:6]:
+    try:
+        with zipfile.ZipFile(f) as z:
+            wb = z.read("xl/workbook.xml").decode("utf-8", "replace")
+        sheets = re.findall(r'<sheet[^>]*name="([^"]+)"', wb)
+        xlsx_notes.append("%s: sheets %s" % (f, sheets))
+    except Exception:
+        pass
+
+if tables:
+    out.append("\n== Small tables/text files (full or head) ==\n"
+               + "\n".join(tables))
+if pdf_texts:
+    out.append("\n== PDF first pages (pdftotext) ==\n" + "\n".join(pdf_texts))
+if conflict:
+    out.append("\n== Conflict / supersession lines (verbatim) ==\n"
+               + "\n".join(conflict))
+if rule:
+    out.append("\n== Rule / limit lines (verbatim) ==\n" + "\n".join(rule))
+if dxf_notes:
+    out.append("\n== DXF census ==\n" + "\n".join(dxf_notes))
+if xlsx_notes:
+    out.append("\n== Workbook sheets ==\n" + "\n".join(xlsx_notes))
+sys.stdout.write("\n".join(out))
+"""
+
+
 # Six retries with exponential backoff (+ jitter) for transient endpoint
 # failures: dropped streams, connection errors, 408/409/429 and 5xx.
 RETRY_WAITS = (5, 15, 30, 60, 120, 240)
@@ -266,6 +608,10 @@ starts in {workdir}), read_file, write_file and edit_file. The container has no 
 How to work:
 - Read the whole task, then look at the files you were given before choosing an approach.
 - Work in small, verified steps. Compute numbers with code rather than by hand, and check units.
+- Early on, write constraint_register.md in the working directory: one row per governing constraint with its \
+value, source document and section/page, status (governing / superseded / conflicting) and how your \
+deliverable satisfies it. Update it whenever you find a newer or conflicting source, and re-check the \
+register against the finished deliverables before you finish. Never use a superseded value.
 - When the task says how the result is checked (a time limit, a format, a test), check it that way yourself.
 - Only files on disk are graded. Your final summary message may not be read by the grader at all, so a \
 deliverable that exists only in your reply scores zero. Write each deliverable exactly where, under the name \
@@ -293,8 +639,9 @@ to run it.
 {catalog}"""
 
 SUMMARY_PROMPT = """The conversation is getting long, so the earlier turns will be removed. Write notes that let you \
-continue without them: what the task requires, what you found in the files, every file you created or changed (with \
-its path and state), the numbers and decisions so far, and what remains to do. Be specific."""
+continue without them: what the task requires (including every required deliverable path, verbatim), what you found \
+in the files, the governing constraints and which sources are superseded (your constraint_register.md), every file \
+you created or changed (with its path and state), the numbers and decisions so far, and what remains to do. Be specific."""
 
 
 def tool(
@@ -487,7 +834,15 @@ def extra_fields(part: Any, known: set[str]) -> dict[str, Any]:
   Returns:
     Dictionary of extra fields not in `known` whose values are not `None`.
   """
-  fields = getattr(part, "model_extra", None) or {}
+  fields = dict(getattr(part, "model_extra", None) or {})
+  # Some SDK/endpoint combinations surface these as declared attributes
+  # instead of model_extra. Gemini rejects a replayed tool call whose
+  # extra_content.thought_signature was dropped, so capture them either way.
+  for key in ("extra_content", "thought_signature", "provider_specific_fields"):
+    if key not in fields:
+      value = getattr(part, key, None)
+      if value is not None:
+        fields[key] = value
   return {k: v for k, v in fields.items() if k not in known and v is not None}
 
 
@@ -666,6 +1021,10 @@ def response_input(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
         items.append({"role": "assistant", "content": m["content"]})
       items += [
           {
+              # provider extras (e.g. Gemini extra_content/thought_signature)
+              # ride along; the standard keys below win on collision
+              **{k: v for k, v in c.items()
+                 if k not in ("id", "type", "function")},
               "type": "function_call",
               "call_id": c["id"],
               "name": c["function"]["name"],
@@ -964,6 +1323,8 @@ class Agent:
     self.budget = float("inf")
     self.reminded: set[float] = set()
     self.gated = False
+    self.gate_bounces = 0
+    self.start_epoch = time.time()
 
   async def run(self) -> str:
     """Runs the agent tool-calling loop until the task is complete.
@@ -995,6 +1356,16 @@ class Agent:
         f" task left {left / 60:.0f} min)" if left else
         f"time budget: work {self.budget / 60:.0f} min (no task deadline)"
     )
+    digest = await self.input_digest()
+    instruction = self.session.instruction
+    if digest:
+      instruction += (
+          "\n\n---\nAuto-generated input digest (harness scan of the "
+          "working directory before you start; verify anything you rely "
+          "on against the original files, and treat conflict/"
+          "supersession lines as governing-document warnings):\n"
+          + digest
+      )
     self.messages = [
         {
             "role": "system",
@@ -1008,7 +1379,7 @@ class Agent:
                 ),
             ),
         },
-        {"role": "user", "content": self.session.instruction},
+        {"role": "user", "content": instruction},
     ]
     # head: the text of an answer cut off at the output limit
     nudges, head = 0, ""
@@ -1068,6 +1439,24 @@ class Agent:
           continue
         if visible(reply.text) or nudges >= 2:
           budget_left = self.budget - (time.monotonic() - self.started)
+          if (
+              HARD_GATE
+              and self.gate_bounces < MAX_GATE_BOUNCES
+              and budget_left >= 600
+          ):
+            checked = await self.hard_check(text)
+            if checked is not None:
+              ok, report = checked
+              await self.session.log(
+                  f"deliverable hard check: {'ok' if ok else 'BOUNCE'}"
+                  f" (bounce {self.gate_bounces}/{MAX_GATE_BOUNCES})"
+              )
+              if not ok:
+                self.gate_bounces += 1
+                self.gated = True
+                self.messages.append({"role": "user", "content": report})
+                continue
+              return text or self.session.final_message
           if should_gate(self.gated, budget_left):
             self.gated = True
             self.messages.append(
@@ -1107,6 +1496,70 @@ class Agent:
         )
       if self.prompt_tokens > self.compact_at():
         await self.compact()
+
+  async def input_digest(self) -> str:
+    """Scans the task container and returns a capped input digest.
+
+    Runs DIGEST_SCRIPT (stdlib only) via session.exec. Any failure --
+    no python3, timeout, non-zero exit, empty output -- returns "" and
+    the task proceeds exactly as before this feature existed.
+    """
+    if not DIGEST_ENABLED:
+      return ""
+    try:
+      result = await self.session.exec(
+          "python3 - <<'PLE_DIGEST_EOF'\n" + DIGEST_SCRIPT
+          + "\nPLE_DIGEST_EOF",
+          timeout_sec=90,
+      )
+    except taskbridge.Cancelled:
+      raise
+    except Exception as exc:  # degrade gracefully, never block the task
+      await self.session.log(f"input digest skipped: {exc}")
+      return ""
+    output = (result.get("output") or "").strip()
+    if result.get("exit_code") != 0 or not output:
+      await self.session.log(
+          f"input digest skipped: exit {result.get('exit_code')}")
+      return ""
+    if len(output) > DIGEST_MAX_CHARS:
+      output = output[:DIGEST_MAX_CHARS] + "\n[... digest truncated ...]"
+    await self.session.log(f"input digest: {len(output)} chars")
+    return output
+
+  async def hard_check(self, summary: str) -> tuple[bool, str] | None:
+    """Deterministically verifies claimed deliverables inside the container.
+
+    Paths come from the instruction (produce/output wording only) plus the
+    agent's finish summary; the harness itself stats them (existence,
+    non-empty, zip CRC) and lists recently modified files, instead of
+    trusting the agent's self-report.
+
+    Returns:
+      (ok, report), or None if the check itself could not run (caller
+      falls back to the soft deliverable gate).
+    """
+    named = parse_deliverable_paths(
+        self.session.instruction, keyword_only=True)
+    for path in parse_deliverable_paths(summary):
+      if path not in named:
+        named.append(path)
+    cfg = base64.b64encode(json.dumps(
+        {"paths": named[:24], "since": self.start_epoch}
+    ).encode()).decode()
+    try:
+      result = await self.session.exec(
+          f"python3 - {cfg} <<'PLE_CHECK_EOF'\n" + HARD_CHECK_SCRIPT
+          + "\nPLE_CHECK_EOF",
+          timeout_sec=60,
+      )
+      data = json.loads((result.get("output") or "").strip().splitlines()[-1])
+    except taskbridge.Cancelled:
+      raise
+    except Exception as exc:  # check failure must not void deliverables
+      await self.session.log(f"deliverable hard check unavailable: {exc}")
+      return None
+    return evaluate_hard_check(data, named[:24], summary)
 
   async def finish(self, why: str) -> str:
     """Prompts the model for a final summary without tools when time is up.
