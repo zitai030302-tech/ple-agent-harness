@@ -27,9 +27,11 @@ for Claude, GLM, GPT-6 and DeepSeek-V4, `high` for other models), and
 `AGENT_BUDGET_SEC` (default `16200`): the agent's own work budget. The
 official per-task limit is 6 h, but an agent that works right up to it
 risks being cut off mid-deliverable (and CI jobs may cap lower), so the
-harness plans to finish inside its budget: graded reminders at 50/75/90%
-of the budget, wrap-up from 75%, and a graceful finish at the budget
-instead of at the task deadline. `0` disables the cap.
+harness plans to finish inside its budget: an early skeleton-deliverable
+checkpoint (~12% of the budget, capped at 15 min; harness-verified at
+25%), graded reminders at 50/75/90%, wrap-up from 75%, and a graceful
+finish at the budget instead of at the task deadline. `0` disables the
+cap.
 """
 
 from __future__ import annotations
@@ -84,7 +86,29 @@ AGENT_BUDGET_SEC = float(os.environ.get("AGENT_BUDGET_SEC", "16200"))
 DEADLINE_RESERVE_SEC = 1800
 # Graded time reminders, as (fraction of work budget, message). The 75%
 # one is the soft deadline: stop exploring and finish the deliverables.
+# The first (round 3, 2026-12-19) is the skeleton checkpoint: dev runs
+# lost whole tasks when the model endpoint died before any deliverable
+# file existed, and the finish-time hard gate cannot help a run that
+# never reaches a voluntary finish. Its threshold is not purely
+# fractional -- see skeleton_threshold().
+SKELETON_FRACTION = 0.12
+SKELETON_MAX_SEC = 900.0  # 15 min, however large the budget
+SKELETON_CHECK_FRACTION = 0.25
+SKELETON_REMINDER = (
+    "Skeleton checkpoint: write a complete skeleton version of EVERY"
+    " deliverable to its exact required path NOW -- correct format,"
+    " full structure (headings, tables, sheets, sections), and your"
+    " best current values or clearly-marked estimates where numbers"
+    " are not yet final. It must be a valid, submittable file, not a"
+    " placeholder or a script that would generate one. Then keep"
+    " improving those same files in place. If the model endpoint or"
+    " the run dies later, whatever is on disk is the submission, so"
+    " an early skeleton is the difference between partial credit and"
+    " zero. Verify each skeleton file with ls -l before continuing"
+    " your analysis."
+)
 TIME_REMINDERS = (
+    (SKELETON_FRACTION, SKELETON_REMINDER),
     (
         0.5,
         "Half your time budget is used. Make sure a complete, submittable"
@@ -134,10 +158,54 @@ def work_budget(left: float | None, cap: float = AGENT_BUDGET_SEC) -> float:
   return max(60.0, min(candidates))
 
 
+def skeleton_threshold(budget: float) -> float:
+  """Elapsed seconds at which the skeleton checkpoint reminder fires.
+
+  12% of the work budget, capped at 15 minutes so a large budget does
+  not postpone the first on-disk deliverable; an unlimited budget
+  still gets the 15-minute checkpoint. A non-positive budget (should
+  not happen; `work_budget` floors at 60) fires immediately.
+
+  Args:
+    budget: Work budget in seconds (see `work_budget`).
+
+  Returns:
+    Threshold in elapsed seconds.
+  """
+  if budget == float("inf"):
+    return SKELETON_MAX_SEC
+  if budget <= 0:
+    return 0.0
+  return min(SKELETON_FRACTION * budget, SKELETON_MAX_SEC)
+
+
+def skeleton_check_threshold(budget: float) -> float:
+  """Elapsed seconds at which the harness verifies the skeleton on disk.
+
+  25% of the work budget; 30 minutes for an unlimited budget, so the
+  check still happens when no cap binds.
+
+  Args:
+    budget: Work budget in seconds (see `work_budget`).
+
+  Returns:
+    Threshold in elapsed seconds.
+  """
+  if budget == float("inf"):
+    return 2 * SKELETON_MAX_SEC
+  if budget <= 0:
+    return 0.0
+  return SKELETON_CHECK_FRACTION * budget
+
+
 def reminders_due(
     elapsed: float, budget: float, sent: set[float]
 ) -> list[tuple[float, str]]:
   """Time reminders whose threshold has passed and not yet been sent.
+
+  The skeleton reminder uses `skeleton_threshold` (fractional, capped
+  at 15 min, fires even with an unlimited budget); the rest are plain
+  fractions of a finite budget.
 
   Args:
     elapsed: Seconds since the agent started working.
@@ -148,10 +216,16 @@ def reminders_due(
     `(fraction, message)` pairs to inject now, in order.
   """
   due = []
-  if budget == float("inf") or budget <= 0:
-    return due
   for fraction, message in TIME_REMINDERS:
-    if fraction not in sent and elapsed >= fraction * budget:
+    if fraction in sent:
+      continue
+    if fraction == SKELETON_FRACTION:
+      threshold = skeleton_threshold(budget)
+    elif budget == float("inf") or budget <= 0:
+      continue
+    else:
+      threshold = fraction * budget
+    if elapsed >= threshold:
       sent.add(fraction)
       due.append((fraction, message))
   return due
@@ -193,6 +267,9 @@ def should_gate(gated: bool, budget_left: float) -> bool:
 # (PLE_HARD_GATE=0 / PLE_DIGEST=0) and degrade to the old behaviour on any
 # failure.
 HARD_GATE = os.environ.get("PLE_HARD_GATE", "1") not in ("0", "false", "False")
+# Round 3: early skeleton checkpoint + harness verification at 25%.
+SKELETON_ENABLED = os.environ.get("PLE_SKELETON", "1") not in (
+    "0", "false", "False")
 DIGEST_ENABLED = os.environ.get("PLE_DIGEST", "1") not in ("0", "false", "False")
 DIGEST_MAX_CHARS = int(os.environ.get("PLE_DIGEST_MAX_CHARS", "40000"))
 MAX_GATE_BOUNCES = 2
@@ -375,6 +452,113 @@ def evaluate_hard_check(
   return not problems, "\n".join(lines)
 
 
+# Files that are working notes, not deliverables: their existence does
+# not satisfy the skeleton checkpoint.
+_NON_DELIVERABLE_BASENAMES = frozenset({"constraint_register.md"})
+
+
+def evaluate_skeleton_check(
+    data: dict[str, Any], named_paths: list[str]
+) -> tuple[bool, str]:
+  """Judges whether an early skeleton deliverable exists on disk.
+
+  Args:
+    data: Parsed JSON from HARD_CHECK_SCRIPT.
+    named_paths: Deliverable paths parsed from the instruction.
+
+  Returns:
+    (ok, message). ok when at least one named deliverable exists and
+    is non-empty (or, with no named paths, any recently modified
+    non-empty file that is not just the constraint register). When
+    not ok, message is the urgent reminder to inject.
+  """
+  checked = {c["path"]: c for c in data.get("checked") or []}
+  present = [
+      p for p in named_paths
+      if (checked.get(p) or {}).get("exists")
+      and ((checked.get(p) or {}).get("size")
+           or (checked.get(p) or {}).get("entries"))
+  ]
+  if present:
+    return True, f"skeleton on disk: {', '.join(present)}"
+  recent = [
+      r for r in (data.get("recent") or [])
+      if posixpath.basename(r["path"]) not in _NON_DELIVERABLE_BASENAMES
+  ]
+  if not named_paths and recent:
+    return True, f"skeleton on disk (recent file): {recent[0]['path']}"
+  missing = [p for p in named_paths if p not in present]
+  lines = [
+      "URGENT skeleton checkpoint failed: the harness checked the"
+      " container itself and no deliverable file exists on disk yet."
+      " If this run or the model endpoint dies now, the score is zero"
+      " no matter how much analysis you have done.",
+  ]
+  if missing:
+    lines.append(
+        "Required deliverable path(s) not yet on disk: "
+        + ", ".join(missing) + ".")
+  if recent:
+    lines.append(
+        "Recently modified files (none at a required deliverable"
+        " path): " + ", ".join(r["path"] for r in recent[:5]) + ".")
+  lines.append(
+      "Stop analysing. Right now, write a complete skeleton version"
+      " of every deliverable at its exact required path -- correct"
+      " format and full structure, best current values or"
+      " clearly-marked estimates -- verify with ls -l, then resume"
+      " improving those same files in place.")
+  return False, "\n".join(lines)
+
+
+def compose_final_message(
+    base: str, data: dict[str, Any] | None, named_paths: list[str]
+) -> str:
+  """Builds a final message that states the deliverable paths on disk.
+
+  Used when the run ends without a model-written summary (endpoint
+  death, exhausted retries, time up): some graders read the final
+  message, so it must name what is actually on disk, measured by the
+  harness rather than claimed by the agent.
+
+  Args:
+    base: Existing summary text, or "" if none.
+    data: Parsed JSON from HARD_CHECK_SCRIPT, or None if unavailable.
+    named_paths: Deliverable paths parsed from the instruction.
+
+  Returns:
+    Final message text; `base` unchanged if the disk state is unknown
+    and base is non-empty, else a measured listing (or an explicit
+    statement that no deliverable file was found).
+  """
+  if data is None:
+    return base or (
+        "The run ended before a final summary could be written; any"
+        " deliverables on disk are the submission.")
+  checked = {c["path"]: c for c in data.get("checked") or []}
+  on_disk = [
+      f"{p} ({(checked.get(p) or {}).get('size', 0)} bytes)"
+      for p in named_paths
+      if (checked.get(p) or {}).get("exists")
+      and ((checked.get(p) or {}).get("size")
+           or (checked.get(p) or {}).get("entries"))
+  ]
+  recent = [
+      f"{r['path']} ({r['size']} bytes)"
+      for r in (data.get("recent") or [])
+      if posixpath.basename(r["path"]) not in _NON_DELIVERABLE_BASENAMES
+  ]
+  listing = on_disk or recent[:10]
+  if listing and all(p.split(" (")[0] in base for p in listing):
+    return base
+  if listing:
+    note = "Deliverable file(s) on disk: " + "; ".join(listing) + "."
+  else:
+    note = ("No deliverable file was found on disk when the run ended;"
+            " delivery, if any, is through the task's app/MCP state.")
+  return f"{base}\n{note}".strip() if base else note
+
+
 # Input digest: stdlib-only scan run in the container at task start. Gives
 # the model the file census, small tables in full, verbatim conflict lines
 # (superseded/RFI/record-set/...), rule lines (shall/must/limits), PDF first
@@ -525,9 +709,22 @@ sys.stdout.write("\n".join(out))
 """
 
 
-# Six retries with exponential backoff (+ jitter) for transient endpoint
-# failures: dropped streams, connection errors, 408/409/429 and 5xx.
+# Retries with exponential backoff (+ jitter) for transient failures:
+# dropped streams, connection errors, 408/409/429 and 5xx. Round 3
+# (2026-12-19): dev runs lost whole tasks to endpoint outages that
+# outlasted the old ~8-minute total window, so endpoint-unavailable
+# failures (classify_failure) get a longer schedule totalling ~15
+# minutes of waiting; other transient failures keep the old window.
+# Both are capped by the time left before the reserve (next_retry_wait),
+# so a long window never eats the finish margin.
 RETRY_WAITS = (5, 15, 30, 60, 120, 240)
+ENDPOINT_RETRY_WAITS = (5, 15, 30, 60, 120, 180, 240, 240)
+# Hard caps on cumulative waiting within one complete() call, however
+# Retry-After headers or jitter stretch individual waits.
+RETRY_WAIT_CAPS = {"endpoint": 900.0, "transient": 470.0}
+# Seconds of work-budget time to leave for the retry attempt itself
+# when a wait is truncated by the deadline.
+RETRY_ATTEMPT_MARGIN_SEC = 120.0
 # How endpoints and proxies word a transient failure. Checked before the
 # bad-request type/code: some routers label a dropped upstream stream
 # `invalid_request_error` (seen in dev runs: "stream disconnected before
@@ -540,6 +737,105 @@ TRANSIENT = re.compile(
     r"|gateway timeout|internal (server )?error|server error|try again",
     re.I,
 )
+# The subset of transient wording that means the endpoint itself is
+# unavailable (outage, dropped connection, upstream down), as opposed
+# to a request-scoped transient (rate limit, generic 5xx wording).
+# Only this class gets the long retry window: waiting out an outage
+# is worthwhile, waiting 15 minutes on a rate limit is not. A genuine
+# bad request matches neither TRANSIENT nor this and is never retried
+# unchanged (remedy() gets first chance at 400s in complete()).
+ENDPOINT_DOWN = re.compile(
+    r"disconnect|connection|closed before|stream (closed|ended|error|cut)"
+    r"|reset by peer|broken pipe|eof|upstream|overloaded|unavailable"
+    r"|bad gateway|gateway timeout|service unavailable|no healthy"
+    r"|connection (refused|reset|aborted|closed)|network is unreachable"
+    r"|name resolution|temporary failure in name",
+    re.I,
+)
+# HTTP statuses that mean the endpoint/gateway, not the request, failed.
+_ENDPOINT_STATUSES = frozenset({408, 502, 503, 504})
+
+
+def classify_failure(exc: BaseException) -> str:
+  """Classifies a failed model call for retry-window selection.
+
+  Args:
+    exc: The failure from a model call (already known retryable, or
+      being checked).
+
+  Returns:
+    "endpoint" for endpoint-unavailable failures (connection errors,
+    dropped streams, 408/502/503/504, ENDPOINT_DOWN wording) -- these
+    get ENDPOINT_RETRY_WAITS; "transient" for other retryable
+    failures (429, other 5xx, TRANSIENT wording); "bad_request" for
+    everything else, which must not be retried unchanged.
+  """
+  status = getattr(exc, "status_code", None)
+  if status in _ENDPOINT_STATUSES:
+    return "endpoint"
+  # StreamCut is defined below; match by name to avoid a forward ref.
+  if type(exc).__name__ in ("StreamCut", "APIConnectionError",
+                            "APITimeoutError"):
+    return "endpoint"
+  message = str(exc)
+  if ENDPOINT_DOWN.search(message):
+    return "endpoint"
+  if status == 429 or (isinstance(status, int) and status >= 500):
+    return "transient"
+  if TRANSIENT.search(message):
+    return "transient"
+  return "bad_request"
+
+
+def next_retry_wait(
+    kind: str,
+    attempt: int,
+    *,
+    waited: float = 0.0,
+    left: float | None = None,
+    reserve: float = 0.0,
+    retry_after: float = 0.0,
+    jitter: float = 1.0,
+) -> float | None:
+  """Seconds to wait before the next retry, or None to give up.
+
+  Deadline-aware: a wait never crosses into the reserve, and when the
+  deadline truncates a wait it still leaves RETRY_ATTEMPT_MARGIN_SEC
+  for the retry attempt itself -- sleeping right up to the reserve
+  would leave no time to use the recovered endpoint. Cumulative
+  waiting in one call is capped per failure class.
+
+  Args:
+    kind: classify_failure() result ("endpoint" / "transient").
+    attempt: Retries already waited through (0 = first failure).
+    waited: Cumulative seconds already waited in this call.
+    left: Seconds until the task deadline, or None if unlimited.
+    reserve: Seconds before the deadline to stop working by.
+    retry_after: Endpoint's Retry-After hint in seconds (capped 600).
+    jitter: Multiplier >= 1 applied to the scheduled wait.
+
+  Returns:
+    Wait in seconds (>= 1), or None when the schedule/cap is exhausted
+    or the deadline leaves no room to wait and still attempt.
+  """
+  schedule = ENDPOINT_RETRY_WAITS if kind == "endpoint" else RETRY_WAITS
+  if attempt >= len(schedule):
+    return None
+  wait = schedule[attempt] * jitter
+  if retry_after:
+    wait = max(wait, min(retry_after, 600.0))
+  cap_left = RETRY_WAIT_CAPS.get(kind, RETRY_WAIT_CAPS["transient"]) - waited
+  if cap_left < 1:
+    return None
+  wait = min(wait, cap_left)
+  if left is not None:
+    room = left - reserve - RETRY_ATTEMPT_MARGIN_SEC
+    if room < 1:
+      return None
+    wait = min(wait, room)
+  return max(1.0, wait)
+
+
 # How endpoints word an error saying the conversation no longer fits (xAI's:
 # "maximum prompt length is N but the request contains M tokens"). OpenAI's
 # error for too many tools ("'tools': array too long") does not match.
@@ -617,12 +913,19 @@ register against the finished deliverables before you finish. Never use a supers
 deliverable that exists only in your reply scores zero. Write each deliverable exactly where, under the name \
 and in the format the task asks for. Write it early, then improve it. If the task names an output path, that \
 exact path must hold the finished file; a copy elsewhere does not count.
+- Skeleton first: within about the first 15 minutes (you will be reminded at ~12% of your budget, and the \
+harness itself checks the disk at ~25%), write a complete skeleton version of EVERY deliverable at its exact \
+required path -- correct format, full structure (headings, tables, sheets, sections), best current values or \
+clearly-marked estimates. It must be a valid, submittable file, not a placeholder. Then iterate on those same \
+files in place. Runs die without warning (endpoint outages, cutoffs); whatever is on disk is the submission, \
+so an early skeleton earns partial credit where analysis alone earns zero. Never leave the only copy of your \
+work in this conversation or in a script that has not been run.
 - Produce office and binary formats (docx, xlsx, pdf, ...) with code, such as python3 and the libraries in the \
 container, so they are real files of that format.
 - Before you finish, run ls -l on every deliverable at its required path, confirm each exists and is \
 non-empty, and open every deliverable again to check that it is complete and readable.
 - You have a time budget of about {minutes} minutes; the budget left is shown after the results of your tools, \
-and you will be reminded at 50%, 75% and 90%. Plan to have complete deliverables well before it runs out: a \
+and you will be reminded at the skeleton checkpoint and at 50%, 75% and 90%. Plan to have complete deliverables well before it runs out: a \
 finished, checked result inside the budget beats a better one that is cut off.
 
 When the work is done, answer without calling a tool: a short summary of what you delivered (the path of each file) \
@@ -1324,6 +1627,7 @@ class Agent:
     self.reminded: set[float] = set()
     self.gated = False
     self.gate_bounces = 0
+    self.skeleton_checked = False
     self.start_epoch = time.time()
 
   async def run(self) -> str:
@@ -1393,6 +1697,17 @@ class Agent:
           time.monotonic() - self.started, self.budget, self.reminded
       ):
         self.messages.append({"role": "user", "content": message})
+      if (
+          SKELETON_ENABLED
+          and not self.skeleton_checked
+          and time.monotonic() - self.started
+          >= skeleton_check_threshold(self.budget)
+          and self.budget - (time.monotonic() - self.started) >= 600
+      ):
+        self.skeleton_checked = True
+        urgent = await self.skeleton_check()
+        if urgent:
+          self.messages.append({"role": "user", "content": urgent})
       try:
         reply = await self.complete(head=head)
       except OutOfTime:
@@ -1405,15 +1720,19 @@ class Agent:
       except openai.OpenAIError as exc:
         # Retries exhausted (or a genuinely non-retryable error). End the
         # task normally: the deliverables already on disk are what is
-        # graded, and a harness error must not void them.
+        # graded, and a harness error must not void them. Do not call
+        # finish() here -- the endpoint just proved unavailable, and a
+        # summary call would burn another retry window. Instead the
+        # harness itself measures the disk and the final message names
+        # the deliverable paths actually present.
         await self.session.log(
             f"model endpoint unavailable after retries ({str(exc)[:300]});"
             " finishing with the deliverables on disk"
         )
-        return self.session.final_message or (
-            "The model endpoint became unavailable before a final summary"
-            " could be written; the deliverables on disk are the submission."
-        )
+        return await self.disk_final_message(
+            self.session.final_message
+            or "The model endpoint became unavailable before a final"
+            " summary could be written.")
       arguments = [parse_arguments(call) for call in reply.calls.values()]
       if reply.text or reply.calls:
         # A turn with neither (its output went to hidden reasoning, or a content
@@ -1527,6 +1846,41 @@ class Agent:
     await self.session.log(f"input digest: {len(output)} chars")
     return output
 
+  def named_deliverables(self, summary: str = "") -> list[str]:
+    """Deliverable paths from the instruction plus an optional summary."""
+    named = parse_deliverable_paths(
+        self.session.instruction, keyword_only=True)
+    for path in parse_deliverable_paths(summary):
+      if path not in named:
+        named.append(path)
+    return named[:24]
+
+  async def disk_state(
+      self, named: list[str]
+  ) -> dict[str, Any] | None:
+    """Measures deliverable paths + recent files inside the container.
+
+    Returns:
+      Parsed HARD_CHECK_SCRIPT JSON, or None if the check itself could
+      not run (callers degrade gracefully; a failed check must never
+      void deliverables already on disk).
+    """
+    cfg = base64.b64encode(json.dumps(
+        {"paths": named, "since": self.start_epoch}
+    ).encode()).decode()
+    try:
+      result = await self.session.exec(
+          f"python3 - {cfg} <<'PLE_CHECK_EOF'\n" + HARD_CHECK_SCRIPT
+          + "\nPLE_CHECK_EOF",
+          timeout_sec=60,
+      )
+      return json.loads((result.get("output") or "").strip().splitlines()[-1])
+    except taskbridge.Cancelled:
+      raise
+    except Exception as exc:  # check failure must not void deliverables
+      await self.session.log(f"disk state check unavailable: {exc}")
+      return None
+
   async def hard_check(self, summary: str) -> tuple[bool, str] | None:
     """Deterministically verifies claimed deliverables inside the container.
 
@@ -1539,27 +1893,40 @@ class Agent:
       (ok, report), or None if the check itself could not run (caller
       falls back to the soft deliverable gate).
     """
-    named = parse_deliverable_paths(
-        self.session.instruction, keyword_only=True)
-    for path in parse_deliverable_paths(summary):
-      if path not in named:
-        named.append(path)
-    cfg = base64.b64encode(json.dumps(
-        {"paths": named[:24], "since": self.start_epoch}
-    ).encode()).decode()
-    try:
-      result = await self.session.exec(
-          f"python3 - {cfg} <<'PLE_CHECK_EOF'\n" + HARD_CHECK_SCRIPT
-          + "\nPLE_CHECK_EOF",
-          timeout_sec=60,
-      )
-      data = json.loads((result.get("output") or "").strip().splitlines()[-1])
-    except taskbridge.Cancelled:
-      raise
-    except Exception as exc:  # check failure must not void deliverables
-      await self.session.log(f"deliverable hard check unavailable: {exc}")
+    named = self.named_deliverables(summary)
+    data = await self.disk_state(named)
+    if data is None:
       return None
-    return evaluate_hard_check(data, named[:24], summary)
+    return evaluate_hard_check(data, named, summary)
+
+  async def skeleton_check(self) -> str | None:
+    """Verifies the early skeleton deliverable exists; urgent text if not.
+
+    Runs once at ~25% of the budget (see run()). Degrades to None --
+    no injection -- when the check itself cannot run, so a broken
+    exec path never spams or blocks the agent.
+
+    Returns:
+      Urgent reminder to inject, or None if a skeleton is on disk or
+      the check was unavailable.
+    """
+    named = self.named_deliverables()
+    data = await self.disk_state(named)
+    if data is None:
+      return None
+    ok, message = evaluate_skeleton_check(data, named)
+    await self.session.log(f"skeleton check: {message.splitlines()[0]}")
+    return None if ok else message
+
+  async def disk_final_message(self, base: str) -> str:
+    """Final message naming the deliverables measured on disk.
+
+    For endings without a model-written summary (endpoint death,
+    exhausted retries): measures the container itself, no model call.
+    """
+    named = self.named_deliverables(base)
+    data = await self.disk_state(named)
+    return compose_final_message(base, data, named)
 
   async def finish(self, why: str) -> str:
     """Prompts the model for a final summary without tools when time is up.
@@ -1591,7 +1958,11 @@ class Agent:
       )
     except (CutOff, openai.OpenAIError, OutOfTime):
       text = ""
-    return text or self.session.final_message
+    if text:
+      return text
+    # No model summary (endpoint down / out of time): name what the
+    # harness measures on disk instead of returning a bare fragment.
+    return await self.disk_final_message(self.session.final_message)
 
   async def connect_mcp(self) -> str:
     """Connects to the task's MCP servers and registers their tools.
@@ -1724,7 +2095,8 @@ class Agent:
         reason.
     """
     reserve = self.finish_margin if reserve is None else reserve
-    waits = iter(RETRY_WAITS)
+    attempt = 0  # retries already waited through in this call
+    waited = 0.0  # cumulative seconds waited in this call
     while True:
       try:
         reply = await self.stream(self.messages, tool_choice, reserve, head)
@@ -1751,24 +2123,34 @@ class Agent:
       # a connection error, a timeout, or a stream that errored or ended early
       except (openai.APIError, StreamCut) as exc:
         failure = exc
-      wait = next(waits, None)
-      if wait is None:
-        raise failure
-      wait = wait * (1 + random.random() / 4)  # jitter, avoid lockstep
+      # Endpoint-unavailable failures get the long (~15 min) window;
+      # other transient failures the shorter one. A bad request never
+      # reaches here unchanged: 400s above either remedy() or raise.
+      kind = classify_failure(failure)
       headers = getattr(getattr(failure, "response", None), "headers", {})
       try:
-        wait = max(wait, min(float(headers.get("retry-after", 0)), 600))
+        retry_after = float(headers.get("retry-after", 0) or 0)
       except (TypeError, ValueError):
-        pass
+        retry_after = 0.0
       left = self.session.time_left()
-      if left is not None and left - wait < reserve:
-        await self.session.log(
-            f"model call failed ({str(failure)[:300]}); no time left to wait"
-            f" {wait:.0f}s"
-        )
-        raise OutOfTime(str(failure)[:300]) from failure
+      wait = next_retry_wait(
+          kind, attempt, waited=waited, left=left, reserve=reserve,
+          retry_after=retry_after,
+          jitter=1 + random.random() / 4)  # jitter, avoid lockstep
+      if wait is None:
+        if left is not None and left - reserve < RETRY_ATTEMPT_MARGIN_SEC:
+          await self.session.log(
+              f"model call failed ({str(failure)[:300]}); no time left"
+              " to wait and retry"
+          )
+          raise OutOfTime(str(failure)[:300]) from failure
+        raise failure
+      attempt += 1
+      waited += wait
       await self.session.log(
-          f"model call failed ({str(failure)[:300]}); again in {wait:.0f}s"
+          f"model call failed ({kind}: {str(failure)[:300]});"
+          f" again in {wait:.0f}s (retry {attempt},"
+          f" waited {waited:.0f}s in this call)"
       )
       await asyncio.sleep(wait)
 
