@@ -126,7 +126,7 @@ jobs:
         env:
           MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
           UPSTREAM_BASE_URL: https://api-router.verdent.ai/v1
-          MODEL_MAP: claude-opus-5-5=gpt-6.2-astra,claude-opus-5-5-judge=gpt-6.3-astra
+          MODEL_MAP: claude-opus-5-5=gpt-6.3-astra,claude-opus-5-5-judge=gpt-6.3-astra
           PROXY_PORT: "4000"
         run: |
           nohup python3 entry/ci/model_proxy.py > proxy.log 2>&1 &
