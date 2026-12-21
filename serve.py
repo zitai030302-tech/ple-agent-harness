@@ -273,6 +273,26 @@ SKELETON_ENABLED = os.environ.get("PLE_SKELETON", "1") not in (
 DIGEST_ENABLED = os.environ.get("PLE_DIGEST", "1") not in ("0", "false", "False")
 DIGEST_MAX_CHARS = int(os.environ.get("PLE_DIGEST_MAX_CHARS", "40000"))
 MAX_GATE_BOUNCES = 2
+# IFC oracle (2026-12-21): harness-side deterministic parse/schema/clash
+# check on .ifc deliverables with bounded repair rounds and monotone
+# snapshot rollback. The checker source (ifc_oracle.py beside this file)
+# is streamed into the container over exec stdin on every call, so the
+# agent cannot edit the oracle it is graded by. PLE_IFC_ORACLE=0 ablates.
+IFC_ORACLE_ENABLED = os.environ.get("PLE_IFC_ORACLE", "1") not in (
+    "0", "false", "False")
+IFC_MAX_ROUNDS = int(os.environ.get("PLE_IFC_ROUNDS", "3"))
+
+
+def _ifc_oracle_source() -> str:
+  try:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "ifc_oracle.py")) as fh:
+      return fh.read()
+  except OSError:
+    return ""
+
+
+IFC_ORACLE_SOURCE = _ifc_oracle_source() if IFC_ORACLE_ENABLED else ""
 
 _DELIVERABLE_EXTS = (
     "pdf|docx|xlsx|xls|csv|tsv|zip|ifc|ifczip|dxf|dwg|json|md|txt|png|"
@@ -1629,6 +1649,11 @@ class Agent:
     self.gate_bounces = 0
     self.skeleton_checked = False
     self.start_epoch = time.time()
+    # IFC oracle state: repair rounds used, best score tuple seen, and
+    # the in-container snapshot dir (path never disclosed to the agent).
+    self.ifc_rounds = 0
+    self.ifc_best: tuple | None = None
+    self.ifc_snap = f"/tmp/.ple_ifc_{random.getrandbits(48):012x}"
 
   async def run(self) -> str:
     """Runs the agent tool-calling loop until the task is complete.
@@ -1775,6 +1800,10 @@ class Agent:
                 self.gated = True
                 self.messages.append({"role": "user", "content": report})
                 continue
+              bounce = await self.ifc_oracle_gate(text, budget_left)
+              if bounce:
+                self.messages.append({"role": "user", "content": bounce})
+                continue
               return text or self.session.final_message
           if should_gate(self.gated, budget_left):
             self.gated = True
@@ -1898,6 +1927,95 @@ class Agent:
     if data is None:
       return None
     return evaluate_hard_check(data, named, summary)
+
+  async def _ifc_exec(self, cfg: dict) -> dict | None:
+    """Runs ifc_oracle.py inside the container; None on any failure."""
+    if not IFC_ORACLE_SOURCE:
+      return None
+    encoded = base64.b64encode(json.dumps(cfg).encode()).decode()
+    try:
+      result = await self.session.exec(
+          f"python3 - {encoded} <<'PLE_IFC_EOF'\n" + IFC_ORACLE_SOURCE
+          + "\nPLE_IFC_EOF",
+          timeout_sec=180,
+      )
+      return json.loads((result.get("output") or "").strip().splitlines()[-1])
+    except taskbridge.Cancelled:
+      raise
+    except Exception as exc:  # oracle failure must not void deliverables
+      await self.session.log(f"ifc oracle unavailable: {exc}")
+      return None
+
+  async def ifc_oracle_gate(
+      self, summary: str, budget_left: float) -> str | None:
+    """Deterministic IFC check + bounded repair + monotone rollback.
+
+    Triggers only when a named deliverable is an .ifc/.ifczip file.
+    Returns a structured repair report to inject (agent keeps working),
+    or None to accept the finish. The first checked state is snapshotted
+    (V0); a later state scoring worse than the best snapshot is rolled
+    back before finishing, so repair rounds can never make the
+    delivered IFC worse by the oracle's lexicographic score
+    (missing, fatal, clashes, -products, no_body).
+    """
+    if not IFC_ORACLE_SOURCE:
+      return None
+    paths = [p for p in self.named_deliverables(summary)
+             if p.lower().endswith((".ifc", ".ifczip"))]
+    if not paths:
+      return None
+    report = await self._ifc_exec({"action": "check", "paths": paths})
+    if report is None:
+      return None
+    score = tuple(report.get("score") or ())
+    await self.session.log(
+        f"ifc oracle: score={score} ok={report.get('ok')} "
+        f"round={self.ifc_rounds}/{IFC_MAX_ROUNDS}")
+    if self.ifc_best is None or score < self.ifc_best:
+      await self._ifc_exec(
+          {"action": "snapshot", "paths": paths, "snap": self.ifc_snap})
+      self.ifc_best = score
+    elif score > self.ifc_best:
+      # Regression: restore the best snapshot and accept that delivery.
+      await self._ifc_exec(
+          {"action": "rollback", "paths": paths, "snap": self.ifc_snap})
+      await self.session.log(
+          f"ifc oracle: rolled back regression {score} -> {self.ifc_best}")
+      return None
+    if report.get("ok"):
+      return None
+    if self.ifc_rounds >= IFC_MAX_ROUNDS or budget_left < 600:
+      return None
+    self.ifc_rounds += 1
+    # format_report lives in ifc_oracle.py (container side); replicate
+    # its contract here from the JSON report to avoid importing it.
+    lines = [
+        "Harness IFC oracle check (deterministic, run by the harness on "
+        "the deliverable file(s) -- not your self-report), repair round "
+        f"{self.ifc_rounds}/{IFC_MAX_ROUNDS}:",
+        f"- score (missing, fatal, clashes, -products, no_body) = "
+        f"{score}; lower is better and the harness keeps the "
+        "best-scoring snapshot, rolling back any regression.",
+    ]
+    for f in report.get("files") or []:
+      lines.append(
+          f"- {f.get('path')}: {f.get('entities', 0)} entities, "
+          f"{f.get('products', 0)} products, "
+          f"{f.get('clash_count', 0)} bounding-box clash(es), "
+          f"{f.get('no_body_count', 0)} product(s) without solid Body.")
+      lines += [f"  FATAL: {m}" for m in f.get("fatal") or []]
+      lines += [f"  NO BODY: {m}" for m in (f.get("no_body") or [])[:10]]
+      lines += [f"  CLASH: {a}  <->  {b}"
+                for a, b in (f.get("clashes") or [])[:15]]
+    lines.append(
+        "Fix these in the deliverable IFC itself (reroute/offset "
+        "clashing elements, add real solid Body representations, repair "
+        "dangling references). Do not merge distinct segments/elements "
+        "into one element to reduce the clash count -- product "
+        "inventory is part of the score and a drop counts as a "
+        "regression. Keep every required element; then finish again "
+        "with a summary naming the delivered path.")
+    return "\n".join(lines)
 
   async def skeleton_check(self) -> str | None:
     """Verifies the early skeleton deliverable exists; urgent text if not.
